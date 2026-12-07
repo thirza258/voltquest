@@ -23,6 +23,11 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://voltquest:${POSTGRES_PASSWORD:-voltquest}@db:5432/voltquest
       JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      # production refuses to start with a missing, published or short JWT_SECRET
+      APP_ENV: ${APP_ENV:-development}
+      # the API is reachable only through the web container's nginx, which sets X-Real-IP
+      TRUST_PROXY_HEADERS: "true"
+      LOG_FORMAT: ${LOG_FORMAT:-text}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
       CONTENT_DIR: /content
       PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:8080}

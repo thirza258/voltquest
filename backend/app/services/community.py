@@ -7,10 +7,7 @@ replies keeps the thread readable with an empty body, because the replies are ot
 
 from __future__ import annotations
 
-from collections import deque
 from datetime import timedelta
-from threading import Lock
-from time import monotonic
 
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
@@ -18,7 +15,8 @@ from sqlalchemy.orm import Session, selectinload
 from app.db.models import DiscussionPost, DiscussionThread, Player, Project, utcnow
 from app.domain import community as rules
 from app.domain import xp
-from app.domain.errors import Conflict, InvalidInput, NotFound, PermissionDenied, TooManyRequests
+from app.domain.errors import Conflict, InvalidInput, NotFound, PermissionDenied
+from app.domain.search import like_pattern
 from app.schemas.community import (
     AnswerIn,
     CategoryOut,
@@ -30,40 +28,18 @@ from app.schemas.community import (
     ThreadPatch,
     ThreadSummaryOut,
 )
+from app.services import audit
+from app.services.rate_limits import SharedBudget
 
 EXCERPT_CHARS = 180
 #: A resubmitted identical post within this window is treated as a double submit, not a new one.
 DUPLICATE_WINDOW = timedelta(minutes=10)
 
 
-class WriteBudget:
-    """Bounded per-process write budget, mirroring ``services/assistant.py``.
-
-    Per process, like the assistant's: it blunts accidental loops and casual flooding from one
-    browser. It is not a substitute for moderation, and several workers each get their own budget.
-    """
-
-    def __init__(self, *, per_player: int, overall: int, window_seconds: int) -> None:
-        self.lock = Lock()
-        self.per_player = per_player
-        self.overall = overall
-        self.window_seconds = window_seconds
-        self.recent: deque[tuple[float, str]] = deque()
-
-    def spend(self, player_id: str) -> None:
-        with self.lock:
-            now = monotonic()
-            while self.recent and self.recent[0][0] <= now - self.window_seconds:
-                self.recent.popleft()
-            if len(self.recent) >= self.overall or sum(
-                player == player_id for _, player in self.recent
-            ) >= self.per_player:
-                raise TooManyRequests("community_rate_limited")
-            self.recent.append((now, player_id))
-
-
-thread_budget = WriteBudget(per_player=5, overall=120, window_seconds=600)
-reply_budget = WriteBudget(per_player=30, overall=600, window_seconds=600)
+# Write budgets shared by every API worker (services/rate_limits.py). They blunt loops and flooding;
+# they are not a substitute for moderation.
+thread_budget = SharedBudget("community-thread", per_subject=5, overall=120, window_seconds=600, error="community_rate_limited")
+reply_budget = SharedBudget("community-reply", per_subject=30, overall=600, window_seconds=600, error="community_rate_limited")
 
 
 # --------------------------------------------------------------------------- payloads
@@ -168,18 +144,25 @@ def _filters(category: str, board: str, project: str, q: str) -> list:
     if project.strip():
         where.append(DiscussionThread.project_slug == project.strip().lower())
     if q.strip():
-        pattern = f"%{q.strip().lower()[: rules.MAX_SEARCH_CHARS]}%"
-        where.append(
-            or_(
-                func.lower(DiscussionThread.title).like(pattern),
-                (DiscussionThread.is_deleted.is_(False)) & func.lower(DiscussionThread.body).like(pattern),
-            )
-        )
+        where.append(thread_text_matches(like_pattern(q.strip().lower()[: rules.MAX_SEARCH_CHARS])))
     return where
 
 
+def thread_text_matches(pattern: str):
+    """The title, or the opening post while it is not withdrawn, matches ``pattern``.
+
+    A withdrawn opening post is never searchable. Global search (``services/search.py``) uses the same
+    rule, so the two searches cannot disagree about what is visible.
+    """
+    return or_(
+        func.lower(DiscussionThread.title).like(pattern, escape="\\"),
+        (DiscussionThread.is_deleted.is_(False)) & func.lower(DiscussionThread.body).like(pattern, escape="\\"),
+    )
+
+
 #: A withdrawn opening post is only hidden once nobody has replied to it.
-_LIVE = or_(DiscussionThread.is_deleted.is_(False), DiscussionThread.reply_count > 0)
+LIVE_THREADS = or_(DiscussionThread.is_deleted.is_(False), DiscussionThread.reply_count > 0)
+_LIVE = LIVE_THREADS
 
 _ORDERS = {
     "active": (DiscussionThread.last_activity_at.desc(), DiscussionThread.id.desc()),
@@ -281,7 +264,7 @@ def create_thread(*, body: ThreadIn, player: Player, db: Session) -> ThreadOut:
     )
     if duplicate is not None:
         raise Conflict("You already posted this discussion")
-    thread_budget.spend(player.id)
+    thread_budget.spend(db, player.id)
     now = utcnow()
     thread = DiscussionThread(
         author_id=player.id,
@@ -319,6 +302,7 @@ def delete_thread(*, thread_id: str, player: Player, db: Session) -> None:
     """Withdraw your own discussion. Replies from other people survive it."""
     thread = _authored(thread_id, player, db)
     thread.is_deleted = True
+    audit.record(db, "community.thread_deleted", actor_id=player.id, target_type="thread", target_id=thread.id)
     db.add(thread)
     db.commit()
 
@@ -338,7 +322,7 @@ def create_reply(*, thread_id: str, body: ReplyIn, player: Player, db: Session) 
     )
     if duplicate is not None:
         raise Conflict("You already posted this reply")
-    reply_budget.spend(player.id)
+    reply_budget.spend(db, player.id)
     post = DiscussionPost(thread_id=thread.id, author_id=player.id, body=body.body)
     thread.reply_count += 1
     thread.last_activity_at = utcnow()
@@ -377,6 +361,8 @@ def delete_reply(*, post_id: str, player: Player, db: Session) -> None:
         post.is_answer = False
         thread.is_solved = False
     thread.reply_count = max(0, thread.reply_count - 1)
+    audit.record(db, "community.reply_deleted", actor_id=player.id, target_type="post", target_id=post.id,
+                 detail={"thread_id": thread.id})
     db.add_all([post, thread])
     db.commit()
 
@@ -393,6 +379,8 @@ def mark_answer(*, thread_id: str, post_id: str, body: AnswerIn, player: Player,
         other.is_answer = False
     post.is_answer = body.is_answer
     thread.is_solved = body.is_answer
+    audit.record(db, "community.answer_marked", actor_id=player.id, target_type="post", target_id=post.id,
+                 detail={"thread_id": thread.id, "is_answer": bool(body.is_answer)})
     db.add_all([post, thread])
     db.commit()
     db.refresh(thread)

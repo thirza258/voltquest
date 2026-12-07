@@ -8,7 +8,17 @@ Includes HTTP GET/POST, JSON, cancellation and a local API with a JavaScript `fe
 Native labs require Windows and Visual Studio; the browser provides lessons and assessments.
 See [docs/WINUI.md](docs/WINUI.md) for build instructions and verification limits.
 
-**Verifiable PDF certificates:** pass any of the 150 course exams with at least 80%, then issue
+**Learning paths:** open `/paths` for eight guided routes (embedded systems, networking, machine
+learning, cloud, robotics and vision, security, HPC, data analysis) through the existing courses, with
+modules that unlock in order on the server, a capstone module and 28 competencies. Course pages stay
+open; a path decides the order and what counts as done. See [CONTRACTS §35](docs/CONTRACTS.md).
+
+**Search:** `/search` (the magnifier in the header, or "Search" in the section menu on phones) finds
+learning paths, competencies, courses, tutorials, campaign levels, published projects and live
+discussions in one place, with type, difficulty and category filters. Course text is English, so
+English words work best. See [CONTRACTS §36](docs/CONTRACTS.md).
+
+**Verifiable PDF certificates:** pass any course exam (all 289 courses in the catalogue) with at least 80%, then issue
 a certificate with your name, course, score, date, QR code and verification link. `/certificates`
 recovers your certificates and checks public records or PDF fingerprints. These are unproctored
 self-study certificates. Set `PUBLIC_APP_URL` to your public frontend origin before issuing them;
@@ -37,8 +47,9 @@ Linux emulator**; see [`docs/RASPBERRY_PI.md`](docs/RASPBERRY_PI.md) and [`docs/
 for Uno, Nano, ESP32 and ESP32-S3. It includes 36 lessons, complete downloadable sketches, guided lab
 experiments, 24 practice questions and 12 five-question exams with saved scores and retries, in
 English and Indonesian. Topics progress through types, functions, arrays and memory concepts to
-timing, serial parsing, state machines, HTTP and an MQTT controller capstone. `/courses` now has
-34 courses across programming, electronics, IoT and drone foundations. See [the course guide](docs/COURSES.md).
+timing, serial parsing, state machines, HTTP and an MQTT controller capstone. `/courses` covers
+programming, electronics, IoT and drone foundations. See [the course guide](docs/COURSES.md); [docs/CATALOG.md](docs/CATALOG.md)
+lists every track and course with current counts.
 
 **High-performance computing:** open `/hpc` from Tutorials or Courses for ten detailed C17/C++17
 courses covering correctness, benchmarking, caches, tiling, SIMD, OpenMP, scheduling, scaling and
@@ -131,7 +142,9 @@ Stop either stack with `make down`.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `WEB_PORT` | `8080` | Host port for the web client |
-| `JWT_SECRET` | `dev-secret-change-me` | Signs player tokens — **change this** outside local use |
+| `JWT_SECRET` | `dev-secret-change-me` | Signs player tokens — **change this** outside local use (`openssl rand -hex 32`). With the example value anyone can sign in as any player |
+| `APP_ENV` | `development` | `production` refuses to start with a missing, published or shorter-than-32-byte `JWT_SECRET` |
+| `LOG_FORMAT` | `text` | `json` writes one JSON object per log line, each with its request id |
 | `POSTGRES_PASSWORD` | `voltquest` | Database password (full stack only) |
 | `CORS_ORIGINS` | `http://localhost:8080,http://localhost:5173` | Browser origins allowed to call the API |
 

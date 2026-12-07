@@ -1,7 +1,7 @@
 import { resolvePath } from './config.js'
 
 /**
- * Label Studio result objects, shaped like the 1.23.1 editor serializes them: rectangles, polygons
+ * Label Studio result objects, shaped like the 1.23 editor serializes them: rectangles, polygons
  * and keypoints are percentages of the image with original_width/original_height; text spans use
  * character offsets with an exclusive end; time-series ranges carry start/end/instant; pairwise
  * stores `selected` with the Pairwise tag as to_name; relations link region ids.

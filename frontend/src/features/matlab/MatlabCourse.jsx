@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { Button } from '../../ui/index.js'
 import { downloadText } from '../../lib/download.js'
-import { readCourseProgress, saveCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, saveCourseProgress, useCourseProgress } from '../courses/progress.js'
 import Assessment from '../courses/Assessment.jsx'
 import MatlabLab from './MatlabLab.jsx'
 import { desktopFileName } from './matlabSyntax.js'
@@ -12,7 +12,7 @@ import { linkClass, panelClass } from './styles.js'
 export default function MatlabCourse({ course, previous, next }) {
   const { t } = useI18n(), { hash } = useLocation()
   const heading = useRef(null)
-  const [progress, setProgress] = useState(() => readCourseProgress(course)), [storageFailed, setStorageFailed] = useState(false)
+  const [progress, setProgress] = useCourseProgress(course), [storageFailed, setStorageFailed] = useState(false)
   useEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null
     if (target) target.scrollIntoView?.({ block: 'start' })
@@ -45,7 +45,7 @@ export default function MatlabCourse({ course, previous, next }) {
         <section id="desktop-matlab" className={`${panelClass} scroll-mt-6`}><h2 className="text-xl font-semibold">{t('Continue in desktop MATLAB')}</h2><p className="mt-3 text-sm font-medium text-brand-700">{t('Required products')}: {course.desktop.products}</p><p className="mt-3 text-sm leading-6 text-ink-secondary">{course.desktop.explanation}</p><pre className="my-4 overflow-x-auto rounded-md bg-slate-900 p-4 font-mono text-xs leading-6 text-slate-100" tabIndex={0}><code>{course.desktop.code}</code></pre><Button variant="secondary" onClick={() => downloadText(course.desktop.code, desktopFileName(course.id))}>{t('Download desktop example')}</Button><p className="mt-3 text-xs leading-6 text-slate-600">{t('Run this companion in your own MATLAB installation with the listed products. Desktop-only functions are not executed by the browser sandbox.')}</p></section>
         <section id="challenge" className={`${panelClass} scroll-mt-6`}><h2 className="text-xl font-semibold">{t('Applied challenge')}</h2><p className="mt-3 leading-7 text-ink-secondary">{course.challenge.task}</p><h3 className="mt-4 font-semibold">{t('Evidence to include')}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-secondary">{course.challenge.acceptance.map(item => <li key={item}>{item}</li>)}</ul></section>
         <section id="exam" className={`${panelClass} scroll-mt-6`}><h2 className="mb-4 text-xl font-semibold">{t('Course exam')}</h2><Assessment exam course={course} questions={course.exam.questions} passPercent={course.exam.passPercent} onResult={examResult} /></section>
-        <p className="text-sm leading-6 text-slate-600">{t('Section checks and exam scores are saved in this browser. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
+        <p className="text-sm leading-6 text-slate-600">{t('Section checks and exam scores are saved in this browser. Lessons marked as read and exam scores also sync to your account when online, where each exam is graded again. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
         <section className={panelClass}><h2 className="text-lg font-semibold">{t('Reference reading')}</h2><ul className="mt-4 space-y-3 text-sm">{course.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{source.title}</a></li>)}</ul></section>
         <nav className="flex flex-wrap justify-between gap-4 border-t border-line pt-5 text-sm" aria-label={t('Course navigation')}><Link className={linkClass} to={previous ? `/matlab/${previous.id}` : '/matlab'}>{t(previous ? 'Previous course' : 'All MATLAB courses')}</Link><Link className={linkClass} to={next ? `/matlab/${next.id}` : '/matlab'}>{t(next ? 'Next course' : 'Back to the MATLAB path')}</Link></nav>
       </div>

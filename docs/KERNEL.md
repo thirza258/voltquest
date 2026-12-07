@@ -4,8 +4,7 @@
 rendered by the shared `features/courses/ReadingTrack.jsx` hub/course component and configured by
 `features/kernel/KernelPage.jsx`. Each course has four sections with a practice question, a guided build/load
 lab with an expected result, a complete `.c` kernel module (copied or downloaded), an applied challenge and
-a five-question 80% exam using the shared `vq.courses.v1` progress and the certificate system (certificate
-`CATALOGUES` in `backend/app/services/certificates.py`).
+a five-question 80% exam using the shared `vq.courses.v1` progress and the certificate system (certificate registry `content/course-catalog.json`).
 
 ## Courses
 

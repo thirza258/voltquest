@@ -14,7 +14,7 @@ const track = {
   eyebrow: 'CUDA C++ GPU programming',
   title: 'Program NVIDIA GPUs with CUDA C++',
   intro: 'Go from your first GPU kernel to a tuned, multi-GPU program. Learn the thread hierarchy, device memory, grid-stride loops, shared-memory tiling, parallel reduction, streams, the Thrust and cuBLAS libraries, and multi-GPU scaling, with a complete compilable program for every course.',
-  metrics: '10 courses · 40 section checkpoints · 10 exams',
+  metrics: '{courses} courses · {lessons} section checkpoints · {exams} exams',
   continueLabel: 'Continue the CUDA path',
   capstoneId: 'cuda-capstone',
   capstoneLabel: 'Jump to the SAXPY capstone',

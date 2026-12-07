@@ -43,7 +43,7 @@ const track = {
   eyebrow: 'Networking · Switching, routing and services',
   title: 'Computer Networking with a Network Simulator',
   intro: 'Build and troubleshoot networks from the ground up: IPv4 addressing and subnetting, Ethernet switching and ARP, VLANs and trunks, static and OSPF routing, DHCP and DNS, access lists and NAT. Every course ends in a lab you configure from the command line and check against its goals.',
-  metrics: '10 courses · 40 section checkpoints · 10 interactive labs · 10 exams',
+  metrics: '{courses} courses · {lessons} section checkpoints · {courses} interactive labs · {exams} exams',
   continueLabel: 'Continue the networking path',
   capstoneId: 'net-nat',
   capstoneLabel: 'Jump to the branch network capstone',

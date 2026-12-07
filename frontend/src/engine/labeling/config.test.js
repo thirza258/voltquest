@@ -3,7 +3,8 @@ import { analyzeConfig, checkTasks, resolvePath, variablesOf } from './config.js
 import { parseXml, XmlError } from './xml.js'
 
 const T = '<Text name="t" value="$text"/>'
-// Each case was posted to Label Studio 1.23.1's /api/projects/validate/ on 2026-09-28.
+// Each case was posted to Label Studio 1.23.1's /api/projects/validate/ on 2026-09-28 and replayed
+// against 1.23.2 on 2026-12-07 with identical outcomes.
 // `saved: true` = HTTP 204 (Label Studio accepts it); false = HTTP 400 with the quoted reason.
 const PROBED = {
   ok_basic: [true, `<View>${T}<Choices name="c" toName="t"><Choice value="A"/><Choice value="B"/></Choices></View>`],
@@ -54,7 +55,7 @@ const PROBED = {
   whitespace_name: [true, '<View><Text name="my text" value="$text"/><Choices name="c" toName="my text"><Choice value="A"/></Choices></View>'],
 }
 
-describe('configuration checker agrees with Label Studio 1.23.1 on what it saves', () => {
+describe('configuration checker agrees with Label Studio 1.23.1 and 1.23.2 on what it saves', () => {
   for (const [id, [saved, xml]] of Object.entries(PROBED)) {
     it(`${saved ? 'accepts' : 'rejects'} ${id}`, () => {
       const report = analyzeConfig(xml)

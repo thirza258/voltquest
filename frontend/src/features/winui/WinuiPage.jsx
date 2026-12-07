@@ -1,13 +1,14 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
-import { readCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, useCourseProgressUpdates } from '../courses/progress.js'
 import CourseRewards from '../courses/CourseRewards.jsx'
 import WinuiCourse from './WinuiCourse.jsx'
 import { WINUI_COURSES, WINUI_STAGES, fieldClass, filterWinuiCourses, linkClass, panelClass } from './content.js'
 
 function WinuiHub() {
   const { t } = useI18n(), [params, setParams] = useSearchParams()
+  useCourseProgressUpdates()
   const query = params.get('q') ?? '', stage = params.get('stage') ?? '', difficulty = params.get('difficulty') ?? ''
   const progress = Object.fromEntries(WINUI_COURSES.map(course => [course.id, readCourseProgress(course)]))
   const passed = WINUI_COURSES.filter(course => progress[course.id].bestPercent >= 80)

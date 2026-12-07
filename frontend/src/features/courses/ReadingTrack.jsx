@@ -3,7 +3,7 @@ import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
 import { downloadText } from '../../lib/download.js'
-import { readCourseProgress, saveCourseProgress } from './progress.js'
+import { readCourseProgress, saveCourseProgress, useCourseProgress, useCourseProgressUpdates } from './progress.js'
 import CourseRewards from './CourseRewards.jsx'
 import Assessment from './Assessment.jsx'
 import LessonConnections from './LessonConnections.jsx'
@@ -23,6 +23,7 @@ function filterCourses(track, query, difficulty) {
 function TrackHub({ track }) {
   const { t } = useI18n(), [params, setParams] = useSearchParams()
   const query = params.get('q') ?? '', difficulty = params.get('difficulty') ?? ''
+  useCourseProgressUpdates()
   const progress = Object.fromEntries(track.courses.map(course => [course.id, readCourseProgress(course)]))
   const passed = track.courses.filter(course => progress[course.id].bestPercent >= 80)
   const next = track.courses.find(course => !passed.includes(course)) ?? track.courses[0]
@@ -38,7 +39,7 @@ function TrackHub({ track }) {
       <p className="text-sm font-semibold text-brand-700">{t(track.eyebrow)}</p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t(track.title)}</h1>
       <p className="mt-4 leading-7 text-ink-secondary">{t(track.intro)}</p>
-      <p className="mt-4 text-sm font-semibold text-brand-700">{t(track.metrics)}</p>
+      <p className="mt-4 text-sm font-semibold text-brand-700">{t(track.metrics, { courses: track.courses.length, lessons: track.courses.reduce((sum, course) => sum + course.lessons.length, 0), exams: track.courses.filter(course => course.exam?.questions?.length).length })}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link className="rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white focus:ring-2 focus:ring-brand-500" to={`${track.base}/${next.id}`}>{t(track.continueLabel)}</Link>
         <Link className="rounded-md border border-brand-600 px-4 py-2 text-sm font-semibold text-brand-700 focus:ring-2 focus:ring-brand-500" to={`${track.base}/${track.capstoneId}`}>{t(track.capstoneLabel)}</Link>
@@ -66,7 +67,7 @@ function TrackHub({ track }) {
 
 function TrackCourse({ track, course, previous, next }) {
   const { t } = useI18n(), { hash } = useLocation(), heading = useRef(null)
-  const [progress, setProgress] = useState(() => readCourseProgress(course))
+  const [progress, setProgress] = useCourseProgress(course)
   const [storageFailed, setStorageFailed] = useState(false)
   const [steps, setSteps] = useState([])
   const [notice, setNotice] = useState('')
@@ -149,7 +150,7 @@ function TrackCourse({ track, course, previous, next }) {
         <LessonConnections href={`${track.base}/${course.id}`} />
         <section id="challenge" className={`${panelClass} scroll-mt-6`}><h2 className="text-xl font-semibold">{t('Applied challenge')}</h2><p className="mt-3 leading-7 text-ink-secondary">{course.challenge.task}</p><h3 className="mt-4 font-semibold">{t('Evidence to include')}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">{course.challenge.acceptance.map(item => <li key={item}>{item}</li>)}</ul></section>
         <section id="exam" className={`${panelClass} scroll-mt-6`}><h2 className="mb-4 text-xl font-semibold">{t('Course exam')}</h2><Assessment exam course={course} questions={course.exam.questions} passPercent={course.exam.passPercent} onResult={grade} /></section>
-        <p className="text-sm leading-6 text-slate-600">{t('Section checks and exam scores are saved in this browser. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
+        <p className="text-sm leading-6 text-slate-600">{t('Section checks and exam scores are saved in this browser. Lessons marked as read and exam scores also sync to your account when online, where each exam is graded again. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
         <section className={panelClass}><h2 className="text-lg font-semibold">{t('Reference reading')}</h2><p className="mt-2 text-sm text-slate-600">{t(track.reviewedNote, { date: course.reviewedAt ?? track.reviewedAt })}</p><ul className="mt-3 space-y-2 text-sm">{course.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{source.title}</a></li>)}</ul></section>
       </div>
     </div>

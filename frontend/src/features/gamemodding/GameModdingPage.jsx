@@ -14,7 +14,7 @@ const track = {
   eyebrow: 'Game Reverse Engineering · Runtime Detours & Mod Architecture',
   title: 'Game Modding & Reverse Engineering',
   intro: 'Master game modding from engine architectures and virtual memory scanning to native C++ detour hooking, Unity C# / BepInEx & Harmony patching, Unreal Engine reflection traversal, embedded Lua bridges, and asset/save file engineering — with complete source examples and course certificates.',
-  metrics: '10 courses · 40 section checkpoints · 10 exams',
+  metrics: '{courses} courses · {lessons} section checkpoints · {exams} exams',
   continueLabel: 'Continue the Game Modding path',
   capstoneId: 'mod-capstone',
   capstoneLabel: 'Jump to the production capstone',

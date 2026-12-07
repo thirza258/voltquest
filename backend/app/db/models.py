@@ -10,8 +10,10 @@ from sqlalchemy import (
     Boolean,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     LargeBinary,
+    PrimaryKeyConstraint,
     String,
     Text,
     UniqueConstraint,
@@ -43,6 +45,8 @@ class Player(Base):
     xp: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     settings: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+    #: Embedded in every token; raising it signs the player out everywhere (revocation).
+    token_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
 
     progress: Mapped[list["Progress"]] = relationship(
         back_populates="player", cascade="all, delete-orphan", lazy="selectin"
@@ -88,7 +92,7 @@ class Project(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     owner_id: Mapped[str] = mapped_column(
-        String(36), ForeignKey("players.id", ondelete="CASCADE"), nullable=False
+        String(36), ForeignKey("players.id", ondelete="CASCADE"), nullable=False, index=True
     )
     name: Mapped[str] = mapped_column(String(80), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
@@ -99,7 +103,7 @@ class Project(Base):
     blockly_xml: Mapped[str | None] = mapped_column(Text, nullable=True)
     editor_mode: Mapped[str] = mapped_column(String(8), nullable=False, default="text")
     thumbnail: Mapped[str | None] = mapped_column(Text, nullable=True)
-    is_public: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    is_public: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, index=True)
     share_slug: Mapped[str | None] = mapped_column(String(16), unique=True, nullable=True)
     forked_from: Mapped[str | None] = mapped_column(String(16), nullable=True)
     views: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
@@ -200,3 +204,89 @@ class DiscussionPost(Base):
 
     thread: Mapped[DiscussionThread] = relationship(back_populates="posts")
     author: Mapped[Player] = relationship(back_populates="discussion_posts")
+
+
+class AuditEvent(Base):
+    """An append-only record of a sensitive action (see ``services/audit.py``).
+
+    It names the acting player and the target, never passwords, tokens or message bodies.
+    """
+
+    __tablename__ = "audit_events"
+    __table_args__ = (Index("ix_audit_events_target", "target_type", "target_id"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow, index=True)
+    actor_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("players.id", ondelete="SET NULL"), nullable=True, index=True)
+    action: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    target_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    target_id: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    detail: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    request_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+
+
+class RateLimitBucket(Base):
+    """A fixed-window request counter shared by every API worker through the database."""
+
+    __tablename__ = "rate_limit_buckets"
+    __table_args__ = (PrimaryKeyConstraint("key", "window_start", name="pk_rate_limit_buckets"),)
+
+    key: Mapped[str] = mapped_column(String(160), nullable=False)
+    window_start: Mapped[int] = mapped_column(Integer, nullable=False)
+    count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+
+class CourseProgress(Base):
+    """One player's progress in one catalogue course (``content/course-catalog.json``).
+
+    ``attempts``/``best_percent``/``last_percent`` count exams graded on the server.
+    ``imported_*`` keep browser history uploaded once from before progress was stored here; it was
+    graded in the browser, so it is kept apart and reported as self-reported.
+    """
+
+    __tablename__ = "course_progress"
+    __table_args__ = (PrimaryKeyConstraint("player_id", "course_id", name="pk_course_progress"),)
+
+    player_id: Mapped[str] = mapped_column(String(36), ForeignKey("players.id", ondelete="CASCADE"), nullable=False)
+    course_id: Mapped[str] = mapped_column(String(80), nullable=False)
+    course_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    read_lessons: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    best_percent: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_percent: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    imported_attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    imported_best_percent: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow)
+
+
+class CourseExamAttempt(Base):
+    """One server-graded course exam attempt. Answers are not stored, only the score."""
+
+    __tablename__ = "course_exam_attempts"
+    __table_args__ = (Index("ix_course_exam_attempts_player_course", "player_id", "course_id"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    player_id: Mapped[str] = mapped_column(String(36), ForeignKey("players.id", ondelete="CASCADE"), nullable=False)
+    course_id: Mapped[str] = mapped_column(String(80), nullable=False)
+    course_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    percent: Mapped[int] = mapped_column(Integer, nullable=False)
+    passed: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+
+
+class PathEnrollment(Base):
+    """A player's enrollment in a learning path from ``content/paths.json``.
+
+    Enrollment only decides which paths a learner follows (``GET /api/paths/mine``). Module status and
+    completion are computed from course progress on every read, never stored here, so they follow
+    course version changes the same way course passes do. ``path_version`` records the version the
+    learner enrolled in, for information.
+    """
+
+    __tablename__ = "path_enrollments"
+    __table_args__ = (PrimaryKeyConstraint("player_id", "path_id", name="pk_path_enrollments"),)
+
+    player_id: Mapped[str] = mapped_column(String(36), ForeignKey("players.id", ondelete="CASCADE"), nullable=False)
+    path_id: Mapped[str] = mapped_column(String(80), nullable=False)
+    path_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    enrolled_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)

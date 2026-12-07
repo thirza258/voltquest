@@ -14,7 +14,7 @@ const track = {
   eyebrow: 'Linux kernel programming',
   title: 'Write Linux kernel modules and drivers',
   intro: 'Go from your first loadable module to a complete character driver. Learn kernel vs user space, module parameters, char devices, kernel memory, concurrency with locks and atomics, interrupts and deferred work, and /proc — each with a real, compilable module.',
-  metrics: '8 courses · 32 section checkpoints · 8 exams',
+  metrics: '{courses} courses · {lessons} section checkpoints · {exams} exams',
   continueLabel: 'Continue the kernel path',
   capstoneId: 'kern-capstone',
   capstoneLabel: 'Jump to the driver capstone',

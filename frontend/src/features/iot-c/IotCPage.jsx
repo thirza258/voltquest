@@ -14,7 +14,7 @@ const track = {
   eyebrow: 'Embedded IoT in C · System Architecture & Drivers',
   title: 'Embedded IoT & Edge Systems in C',
   intro: 'Master production IoT device programming from microcontroller memory layouts and peripheral registers to FreeRTOS multitasking, lwIP BSD sockets, MQTT/CoAP telemetry, TLS cryptography, low-power deep sleep, dual-bank A/B OTA updates, and resilient edge firmware architectures.',
-  metrics: '10 courses · 40 section checkpoints · 10 exams',
+  metrics: '{courses} courses · {lessons} section checkpoints · {exams} exams',
   continueLabel: 'Continue the IoT in C path',
   capstoneId: 'iot-c-capstone',
   capstoneLabel: 'Jump to the edge firmware capstone',

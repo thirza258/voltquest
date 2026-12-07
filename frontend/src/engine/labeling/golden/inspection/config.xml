@@ -1,0 +1,12 @@
+<View>
+  <Image name="image" value="$image"/>
+  <Choices name="status" toName="image" choice="single" showInline="true">
+    <Choice value="Ready"/>
+    <Choice value="Needs repair"/>
+  </Choices>
+  <RectangleLabels name="objects" toName="image" canRotate="false">
+    <Label value="Battery"/>
+    <Label value="Drone"/>
+    <Label value="Sensor"/>
+  </RectangleLabels>
+</View>

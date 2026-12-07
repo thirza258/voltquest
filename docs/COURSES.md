@@ -9,12 +9,20 @@ progress to a task notebook capstone. The browser provides lessons and assessmen
 native WinUI execution requires Windows. Shared rewards and certificates apply.
 See [WINUI.md](WINUI.md) for build steps and verification limits.
 
-**PDF certificates** are available for each of the 150 courses across all paths. The shared exam
+**PDF certificates** are available for each of the 289 courses across all paths. The shared exam
 form accepts a learner name and consent after an 80% pass; the server independently checks the
 submitted answers and issues one immutable certificate per player/course/version. `/certificates`
 recovers certificates and looks up public verification codes. PDFs include a QR/link, and the
 verifier checks original-file SHA-256 locally. See [CERTIFICATES.md](CERTIFICATES.md). These are
 unproctored self-study completion certificates, not accredited qualifications.
+
+**Data labeling for AI with Label Studio** at `/label-studio` adds nineteen courses in four stages:
+setting up projects, labeling every data type, quality and operations, and automating and training
+models. Each course has four sections with checkpoints, guided steps against the learner's own Label
+Studio Community 1.23.2, three practice tasks, a challenge and a five-question exam. Every course has a
+lab pack and an in-browser practice studio that renders a subset of the labeling configuration
+language, exports JSON, CSV, YOLO, COCO, Pascal VOC and CONLL2003 exactly as Label Studio does, measures
+agreement and trains a small text classifier for active learning. See [LABEL_STUDIO.md](LABEL_STUDIO.md).
 
 **Computer architecture and assembly** at `/computer-architecture` adds eighteen courses:
 eight on gates and arithmetic, four on stored state and CPU control, and six on assembly.
@@ -71,12 +79,30 @@ correct answers, explanations and lesson links after grading. Exams pass with fo
 There is no timer or retry limit. Practice never affects exam results. A retry clears choices and
 feedback, preserving the best score. Duplicate submissions do not increase the attempt count.
 
-Browser-local progress uses `vq.courses.v1`, mapping course id to `{version,read:[lessonId],attempts,
-bestPercent,lastPercent}`. It is shared by people using the browser profile, independent of account
-identity. Invalid/different-version progress is ignored. Storage failure leaves the visit usable and
+Progress uses `vq.courses.v1` in the browser, mapping course id to `{version,read:[lessonId],attempts,
+bestPercent,lastPercent}`, as the working copy, so courses work offline. `features/courses/progressSync.js`
+mirrors it to the player's account (a guest account until claimed; API.md "Course progress"): marked
+lessons are sent after a short delay, each exam's answers are graded again on the server, and when a
+guest is first seen the browser record is imported once and the account's progress merged back
+(reads combined, larger attempt counts and best scores kept). Exams taken offline are queued and
+graded when the browser is online again. Logging in to an account or logging out clears this browser's
+record, so on a shared computer one person's progress never moves into another's account; the
+account's own progress is then pulled back. Invalid/different-version progress is ignored. Storage failure leaves the visit usable and
 shows a notice. Unsubmitted choices and detailed reviews last only while the course remains mounted.
 Language switching preserves choices and lesson checks. Content and assessments are translated into
 Indonesian; identifiers and technical source titles retain their canonical form.
+
+**Learning paths** at `/paths` (`content/paths.json`, CONTRACTS §35) order existing courses into
+modules for eight roles: embedded systems, networking, machine learning, cloud and distributed
+systems, robotics and vision, application and network security, HPC, and data analysis. Each path has
+an introduction, objectives, required and optional modules, a capstone module and recommended next
+paths. Modules unlock in order on the server; course pages, exams and certificates stay open, and a pass
+in a locked module counts once it unlocks. A pass imported from browser history unlocks modules but is
+marked self-reported: a path is *verified*, and a competency *mastered*, only by exams graded on the
+server. Twenty-eight competencies (network fundamentals to numerical computing) each name their
+courses, assessment criteria and an 80% mastery threshold. To add a path or competency, edit
+`content/paths.json` and run `pytest tests/test_paths.py`: every course id, module order, prerequisite
+and reference is checked, and an invalid file serves no paths.
 
 The public JSON contains answer keys: this is voluntary self-study, not a tamper-proof assessment.
 Related labs open separately to preserve choices. Each lab task explains its scope: analytical RC,

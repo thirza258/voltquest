@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
-import { readCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, useCourseProgressUpdates } from '../courses/progress.js'
 import CourseRewards from '../courses/CourseRewards.jsx'
 import SandboxBenchLayout from '../sandbox/SandboxBenchLayout.jsx'
 import ExcelCourse from './ExcelCourse.jsx'
@@ -28,6 +28,7 @@ function ExcelHub() {
   const query = search.get('q') ?? ''
   const difficulty = search.get('difficulty') ?? ''
 
+  useCourseProgressUpdates()
   const progress = Object.fromEntries(
     EXCEL_COURSES.map((course) => [course.id, readCourseProgress(course)])
   )

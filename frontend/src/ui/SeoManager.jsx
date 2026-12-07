@@ -1,61 +1,29 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { TRACKS } from '../content/tracks.js'
 
 export const SITE_ORIGIN = 'https://pcb.nevatal.id'
 
 const HUB_TITLES = {
+  ...Object.fromEntries(TRACKS.map(track => [track.route, track.hubTitle])),
   '/': 'VoltQuest — learn electronics by playing',
   '/campaign': 'Campaign Mode — VoltQuest',
   '/certificates': 'Certificates — VoltQuest',
+  '/paths': 'Learning Paths — VoltQuest',
+  '/search': 'Search — VoltQuest',
   '/tutorials': 'Electronics Tutorials — VoltQuest',
   '/courses': 'Engineering Courses — VoltQuest',
   '/sandbox': 'Electronics & Systems Sandbox — VoltQuest',
   '/showcase': 'Circuit Showcase — VoltQuest',
   '/community': 'Community — VoltQuest',
   '/leaderboard': 'Player Leaderboard — VoltQuest',
-  '/qt': 'Build desktop apps with Qt and C++ — VoltQuest',
-  '/winui': 'WinUI 3 & C++ Desktop Apps — VoltQuest',
-  '/matlab': 'MATLAB & Numerical Computing — VoltQuest',
-  '/hpc': 'High Performance Computing — VoltQuest',
-  '/cybersecurity': 'Applied Cybersecurity — VoltQuest',
-  '/ai-agents': 'AI Agents & Systems — VoltQuest',
-  '/computer-architecture': 'Computer Architecture & Assembly — VoltQuest',
-  '/vision': 'Computer Vision & OpenCV — VoltQuest',
-  '/networking': 'Computer Networking & Network Simulator — VoltQuest',
-  '/robotics': 'Robotics & ROS 2 — VoltQuest',
-  '/cuda': 'CUDA C++ & GPU Computing — VoltQuest',
-  '/pytorch': 'PyTorch Deep Learning — VoltQuest',
-  '/kernel': 'Linux Kernel & Drivers — VoltQuest',
-  '/loadbalancer': 'Load Balancer Architecture — VoltQuest',
-  '/distributed': 'Distributed Systems — VoltQuest',
-  '/kubernetes': 'Kubernetes Architecture — VoltQuest',
-  '/game-modding': 'Game Architecture & Modding — VoltQuest',
-  '/iot-c': 'Embedded C for IoT — VoltQuest',
-  '/avr': 'AVR Assembly & Architecture — VoltQuest',
 }
 
 const SECTION_LABELS = {
-  qt: 'Qt 6 & C++',
-  winui: 'WinUI 3',
   tutorials: 'Tutorial',
-  courses: 'Course',
-  matlab: 'MATLAB',
-  hpc: 'HPC',
-  cybersecurity: 'Cybersecurity',
-  'ai-agents': 'AI Agents',
-  'computer-architecture': 'Computer Architecture',
-  vision: 'Vision',
-  robotics: 'Robotics',
-  cuda: 'CUDA',
-  pytorch: 'PyTorch',
-  kernel: 'Kernel',
-  loadbalancer: 'Load Balancer',
-  distributed: 'Distributed Systems',
-  kubernetes: 'Kubernetes',
-  'game-modding': 'Game Modding',
-  'iot-c': 'Embedded C',
-  avr: 'AVR',
-  networking: 'Networking',
+  paths: 'Learning path',
+  // One entry per course track, from content/course-catalog.json.
+  ...Object.fromEntries(TRACKS.map(track => [track.route.slice(1), track.label])),
 }
 
 function formatSlug(slug) {

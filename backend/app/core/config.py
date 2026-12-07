@@ -16,6 +16,9 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 
 #: Fallback signing secret used only when JWT_SECRET is unset (dev convenience).
 DEV_JWT_SECRET = "voltquest-development-secret-change-me-before-deploy"
+#: Secrets published in this repository's examples; anyone could forge tokens signed with them.
+KNOWN_PUBLIC_SECRETS = frozenset({DEV_JWT_SECRET, "dev-secret-change-me", "change-me", "changeme", "secret"})
+MIN_JWT_SECRET_BYTES = 32
 
 
 class Settings(BaseSettings):
@@ -40,6 +43,12 @@ class Settings(BaseSettings):
     ai_base_url: str = "https://openrouter.ai/api/v1"
     ai_model: str = "openai/gpt-4.1-mini"
     mcp_allowed_hosts: str = "pcb.nevatal.id,localhost,localhost:*,127.0.0.1,127.0.0.1:*,backend:8000,testserver"
+    #: ``production`` refuses to start with a missing, published or short JWT secret.
+    app_env: str = "development"
+    #: ``text`` (default) or ``json`` (one object per line, with request ids).
+    log_format: str = "text"
+    #: Read the client address from X-Real-IP / X-Forwarded-For (only behind the bundled nginx).
+    trust_proxy_headers: bool = False
 
     @property
     def cors_origin_list(self) -> list[str]:
@@ -68,13 +77,28 @@ class Settings(BaseSettings):
             ":memory:" in self.database_url or self.database_url in ("sqlite://", "sqlite:///")
         )
 
-    def warn_insecure(self) -> None:
-        """Log a loud warning when running on the built-in dev JWT secret."""
+    def jwt_secret_problem(self) -> str | None:
+        """Why the signing secret is unsafe for a deployment, or None when it is acceptable."""
         if not self.jwt_secret:
-            log.warning(
-                "JWT_SECRET is not set - using the insecure development secret. "
-                "Set JWT_SECRET before deploying VoltQuest."
-            )
+            return "JWT_SECRET is not set, so tokens are signed with the built-in development secret"
+        if self.jwt_secret in KNOWN_PUBLIC_SECRETS:
+            return "JWT_SECRET is an example value published in this repository"
+        if len(self.jwt_secret.encode("utf-8")) < MIN_JWT_SECRET_BYTES:
+            return f"JWT_SECRET is shorter than {MIN_JWT_SECRET_BYTES} bytes"
+        return None
+
+    def warn_insecure(self) -> None:
+        """Warn about an unsafe JWT secret; refuse to start in production.
+
+        With a published secret anyone can sign a token for any player id.
+        """
+        problem = self.jwt_secret_problem()
+        if problem is None:
+            return
+        if self.app_env.lower() == "production":
+            raise RuntimeError(f"{problem}. Set a random JWT_SECRET (for example `openssl rand -hex 32`).")
+        log.warning("%s - anyone could forge sign-in tokens. Set a random JWT_SECRET "
+                    "(openssl rand -hex 32) before deploying VoltQuest.", problem)
 
 
 @lru_cache(maxsize=1)

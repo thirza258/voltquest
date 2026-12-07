@@ -3,12 +3,13 @@ import react from '@vitejs/plugin-react'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { sitemapPlugin } from './vite-sitemap.js'
+import { courseCatalogPlugin } from './courseCatalog.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const contentDir = path.resolve(here, '../content')
 
 export default defineConfig({
-  plugins: [react(), sitemapPlugin({ contentDir })],
+  plugins: [react(), courseCatalogPlugin({ contentDir }), sitemapPlugin({ contentDir })],
   resolve: {
     alias: {
       '@': path.resolve(here, 'src'),
@@ -43,6 +44,7 @@ export default defineConfig({
           if (id.includes('/src/engine/matlab/')) return 'matlab-model'
           if (id.includes('/src/engine/agents/')) return 'agents-model'
           if (id.includes('/src/engine/computer/')) return 'computer-model'
+          if (id.includes('/src/engine/labeling/')) return 'labeling-model'
           if (id.includes('/src/engine/cybersecurity/')) return 'cybersecurity-model'
           if (id.includes('/src/engine/')) return 'engine'
           if (id.includes('node_modules/react') || id.includes('node_modules/scheduler') || id.includes('node_modules/zustand') || id.includes('node_modules/react-router')) return 'vendor'

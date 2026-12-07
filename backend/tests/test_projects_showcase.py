@@ -147,3 +147,20 @@ def test_oversized_thumbnail_is_rejected(client, guest):
         headers=headers,
     )
     assert res.status_code == 422
+
+
+def test_showcase_seeding_tolerates_another_worker_seeding_first(db_session, monkeypatch):
+    """Two API workers starting on a new database both seed; the second must not crash startup."""
+    from app.services import content, showcase
+
+    item = {"share_slug": "seed-race-1", "owner_username": "seed_racer", "name": "Race", "board": "uno",
+            "circuit": {}, "code": ""}
+    monkeypatch.setattr(content, "get_showcase", lambda: [item])
+    real_scalar = db_session.scalar
+    # Simulate the race: this worker's existence checks run before the other worker commits.
+    monkeypatch.setattr(db_session, "scalar", lambda *a, **k: None)
+    from app.db.session import session_scope
+    with session_scope() as other:
+        assert showcase.seed_showcase_projects(other) == 1
+    assert showcase.seed_showcase_projects(db_session) == 0
+    monkeypatch.setattr(db_session, "scalar", real_scalar)

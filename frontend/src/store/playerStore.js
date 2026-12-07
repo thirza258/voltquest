@@ -11,6 +11,7 @@ import { api, ApiError, getToken, onUnauthorized, setToken } from '../api/client
 import { readJson, removeKey, writeJson } from '../lib/storage.js'
 import { levelForXp, newlyUnlocked, xpForCompletion } from '../lib/xp.js'
 import { COSMETICS, LEVELS } from '../content/index.js'
+import { forgetCourseProgress } from '../features/courses/progressSync.js'
 
 const STORAGE_KEY = 'vq.player'
 const HEALTH_POLL_MS = 30_000
@@ -266,6 +267,8 @@ export const usePlayerStore = create((set, get) => {
       if (!ok) return { ok: false, error }
       identityVersion++
       setToken(result.token)
+      // Course progress in this browser may belong to the previous person: the account's copy replaces it.
+      forgetCourseProgress()
       set({ token: result.token, player: withDerived(result.player), progress: {}, pendingOps: [], seenLevels: [], seenWorlds: [], settings: { ...DEFAULT_SETTINGS, ...serverSettings(result.player?.settings) }, authExpired: false })
       persist()
       await get().refresh()
@@ -287,6 +290,7 @@ export const usePlayerStore = create((set, get) => {
       stopHealthPolling()
       setToken(null)
       removeKey(STORAGE_KEY)
+      forgetCourseProgress()
       set({
         player: null,
         token: null,

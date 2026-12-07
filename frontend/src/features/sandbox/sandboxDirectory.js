@@ -137,6 +137,16 @@ export const ALL_SANDBOXES = [
     icon: 'Table',
     saving: 'manual',
   },
+  {
+    id: 'label-studio',
+    name: 'Label Studio',
+    title: 'Labeling studio sandbox',
+    description: 'A teaching subset of a Label Studio project: labeling configurations, text spans, boxes, polygons and ranges, Label Studio JSON results, YOLO/COCO/VOC/CoNLL exports, agreement checks and a small text classifier.',
+    path: '/sandbox?bench=label-studio',
+    bench: 'label-studio',
+    icon: 'Tags',
+    saving: 'manual',
+  },
 ]
 
 export function getSandbox(id) {

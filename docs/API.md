@@ -1,8 +1,16 @@
 # Backend API (FastAPI) — base path `/api`
 
-Auth: JWT bearer (`Authorization: Bearer <token>`), HS256, 30-day expiry, payload `{ sub: player_id, iat, exp }`.
+Auth: JWT bearer (`Authorization: Bearer <token>`), HS256, 30-day expiry, payload `{ sub: player_id, ver, iat, exp }`.
+`ver` is the player's token version; a token whose `ver` differs from `players.token_version` is rejected
+(401). Tokens issued before versions existed carry no `ver` and count as version 0.
 Errors: FastAPI default `{ "detail": "..." }`. All timestamps ISO-8601 UTC. IDs are UUID4 strings.
-CORS: origins from `CORS_ORIGINS` (default `http://localhost:5173,http://localhost:8080`).
+Unexpected failures: 500 `{ "detail": "internal_error", "request_id": "..." }` with no internal details.
+Request ids: every response carries `X-Request-ID`; a well-formed incoming value (8–64 of `[A-Za-z0-9._-]`)
+is kept, otherwise one is generated. Logs and audit records carry the same id.
+Rate limits (shared by every API worker, CONTRACTS §33): 429 with `detail` one of `login_rate_limited`,
+`guest_rate_limited`, `claim_rate_limited`, `certificate_rate_limited`, `community_rate_limited`,
+`assistant_rate_limited`.
+CORS: origins from `CORS_ORIGINS` (default `http://localhost:5173,http://localhost:8080`); `X-Request-ID` is exposed.
 
 ## Health
 `GET /api/health` → `{ "status": "ok", "version": "1.0.0", "db": "ok", "levels": 32 }`
@@ -12,7 +20,9 @@ CORS: origins from `CORS_ORIGINS` (default `http://localhost:5173,http://localho
 - `GET /api/players/me` (auth) → `Player`
 - `PATCH /api/players/me` (auth) `{ display_name?, settings?: { audio?, skin?, wire_palette?, monitor_baud? } }` → `Player` (422 when `skin`/`wire_palette` is not yet unlocked for the player's level)
 - `POST /api/players/claim` (auth) `{ username, password }` → `Player` — attaches credentials to the guest (409 if username taken, 400 if already claimed; username 3–24 `[a-z0-9_]`, password ≥ 6).
-- `POST /api/auth/login` `{ username, password }` → `{ token, player }` (401 on bad credentials).
+- `POST /api/auth/login` `{ username, password }` → `{ token, player }` (401 on bad credentials; usernames are case-insensitive; 429 `login_rate_limited` after 10 attempts per username or 100 per client address in 15 minutes).
+- `POST /api/players/me/sign-out-everywhere` (auth) → `{ token, player }` — revokes every token issued so far (including the one used) and returns a new token for the calling device.
+- Guest creation is limited to 200 per client address per hour (429 `guest_rate_limited`); claiming to 10 attempts per player per 15 minutes (429 `claim_rate_limited`).
 ```
 Player { id, display_name, username: string|null, xp, level, xp_into_level, xp_for_next, unlocked: { skins: [...], wire_palettes: [...] }, settings: { audio, skin, wire_palette }, created_at, stats: { levels_completed, total_stars, projects } }
 ```
@@ -73,6 +83,10 @@ players(id, display_name, username unique null, password_hash null, xp int, sett
 projects(id, owner_id fk, name, description, board, board_mode, circuit json, code text, blockly_xml text null, editor_mode, thumbnail text, is_public bool, share_slug unique null, forked_from null, views, forks, created_at, updated_at),
 discussion_threads(id, author_id fk, category, title, body, board null, project_slug null, views, reply_count, is_solved, is_deleted, edited_at null, last_activity_at, created_at, updated_at),
 discussion_posts(id, thread_id fk, author_id fk, body, is_answer, is_deleted, edited_at null, created_at, updated_at).
+course_progress(player_id fk, course_id, course_version, read_lessons json, attempts, best_percent null, last_percent null, imported_attempts, imported_best_percent null, updated_at; pk(player_id, course_id)),
+course_exam_attempts(id, player_id fk, course_id, course_version, percent, passed, created_at),
+path_enrollments(player_id fk, path_id, path_version, enrolled_at; pk(player_id, path_id)),
+audit_events and rate_limit_buckets (CONTRACTS §33). Schema changes are Alembic revisions in `backend/app/db/migrations`.
 JSON columns: use `sqlalchemy.JSON` (works on SQLite and Postgres).
 Env: `DATABASE_URL` (default `sqlite:///./voltquest.db`), `JWT_SECRET` (default dev secret + startup warning), `CONTENT_DIR` (default `../content`), `CORS_ORIGINS`.
 
@@ -84,20 +98,111 @@ Env: `DATABASE_URL` (default `sqlite:///./voltquest.db`), `JWT_SECRET` (default 
 - `GET /api/courses/{course_id}` → complete course or 404. Invalid filters return 422.
 
 Both endpoints are public. Missing content returns an empty catalog. Answer keys and explanations
-are public study material. Assessment progress is browser-local and grants no campaign XP.
+are public study material. Course progress is kept in the browser and stored per player through
+`/api/course-progress` (below); it grants no campaign XP.
 The separate certificate issuance endpoint grades submitted answers on the server.
 `api.courses.list(params)` and `api.courses.get(id)` expose the endpoints in the frontend API client.
 
-The catalogue now includes `track=programming` (12 C/Arduino C++/ESP32 courses), for 34 courses
-across five tracks. Programming details include optional
+The catalogue includes `track=programming` (12 C/Arduino C++/ESP32 courses). `/api/courses` serves only
+`content/courses.json`; [CATALOG.md](CATALOG.md) lists every track and course with current counts. Programming details include optional
 `codeExample:{title,code,output,explanation,exercise,tutorialId,boards}`; output is an authored
 expectation and the API never runs the code. Existing course ids, versions and grading shapes remain.
+
+## Course progress (2026-12-07)
+
+Player auth (guests allowed). Courses are every entry of `content/course-catalog.json`; progress belongs
+to the course's current `version` and resets when it changes (attempt history is kept).
+```
+CourseProgress { course_id, course_version, read: [lessonId], attempts, best_percent|null, last_percent|null,
+                 passed, imported_attempts, imported_best_percent|null, updated_at }
+```
+`attempts`, `best_percent`, `last_percent` and `passed` (best ≥ 80) count only exams graded on the server.
+`imported_*` hold browser history uploaded by the import; it was graded in the browser and is reported as
+self-reported.
+- `GET /api/course-progress` → `{ progress: [CourseProgress] }` — current-version entries only.
+- `PUT /api/course-progress/{course_id}` `{ course_version, read: [lessonId] }` → `CourseProgress` — replaces
+  the read set (stored in lesson order). 404 unknown course, 409 other version, 422 unknown lesson id.
+- `POST /api/course-progress/{course_id}/attempts` `{ course_version, answers: {questionId: optionId} }` →
+  `{ percent, passed, progress }` — graded on the server; the answers are not stored. 422 incomplete or
+  invalid answers; 429 `exam_rate_limited` after 30 attempts per player in 10 minutes. No campaign XP.
+- `POST /api/course-progress/import` `{ entries: { courseId: { version, read, attempts, bestPercent } } }` →
+  `{ imported, skipped: [courseId], progress: [CourseProgress] }` — merges the browser's `vq.courses.v1`
+  record: reads are combined, scores kept as self-reported, unknown courses and other versions skipped.
+  Idempotent; audited as `progress.imported`; 429 `import_rate_limited` after 10 per player per hour.
+
+## Learning paths and competencies (2026-12-07)
+
+Paths and competencies are defined in `content/paths.json` over catalogue courses (CONTRACTS §35). The
+definitions are public; progress needs player auth (guests allowed). Course routes stay open: a path's
+status says what counts toward the path, never what a learner may open.
+```
+PathSummary { id, version, title, category, summary, difficulty_from, difficulty_to, estimated_minutes,
+              optional_minutes, module_count, course_count, optional_course_count }
+CourseRef   { id, title, track, path, difficulty, minutes, lessons }
+Competency  { id, title, description, difficulty, required_skills: [id], assessment_criteria,
+              mastery_threshold, courses: [CourseRef] }
+Path        PathSummary + { introduction, objectives: [text], next_steps: [{ id, title }], competencies: [Competency],
+              modules: [{ id, title, summary, optional, requires: [moduleId], courses: [CourseRef] }] }
+PathProgress { path_id, path_version, enrolled, enrolled_version|null, enrolled_at|null, complete, verified,
+               required_courses, passed_courses, verified_courses, next_course_id|null,
+               modules: [{ module_id, status: completed|available|locked, passed, total }],
+               courses: [{ course_id, passed_by: server|self_reported|null, best_percent|null,
+                           imported_best_percent|null, read, lessons }],
+               competencies: [CompetencyStatus] }
+CompetencyStatus { competency_id, state: not_started|in_progress|mastered, mastered_courses, total_courses,
+                   evidence: [{ course_id, best_percent|null, imported_best_percent|null, meets_threshold }] }
+```
+`course_count`, `estimated_minutes` and the difficulty range cover required modules; optional modules are
+counted apart. `passed_courses` and `verified_courses` count required courses passed by any source and by
+server-graded exams. `next_course_id` is the first unpassed course in an available module (required
+modules first).
+- `GET /api/paths` → `{ paths: [PathSummary] }`.
+- `GET /api/paths/{path_id}` → `Path`; 404 unknown path.
+- `GET /api/paths/mine` (auth) → `{ paths: [{ path: PathSummary, enrolled_version, enrolled_at, complete, verified,
+  required_courses, passed_courses, next_course: CourseRef|null }] }` — followed paths in enrollment order;
+  enrollments in paths removed from the content are skipped.
+- `GET /api/paths/{path_id}/progress` (auth) → `PathProgress` — computed on every request, enrolled or not.
+- `POST /api/paths/{path_id}/enrollment` (auth) → `PathProgress` — idempotent: enrolling again keeps the
+  first date and records the current path version. Audited as `path.enrolled` the first time only.
+- `DELETE /api/paths/{path_id}/enrollment` (auth) → 204 — idempotent; course progress is untouched.
+  Audited as `path.left` only when an enrollment existed.
+- Enrollment changes share a limit: 429 `enrollment_rate_limited` after 30 per player in 10 minutes.
+- `GET /api/competencies` → `{ competencies: [Competency] }`.
+- `GET /api/competencies/mine` (auth) → `{ competencies: [CompetencyStatus] }` for every competency.
+
+## Global search (2026-12-07)
+
+One public search over learning paths, competencies, catalogue courses, tutorials, campaign levels,
+published projects and live discussions (CONTRACTS §36). No auth; nothing about the caller is used.
+```
+SearchResult { type: path|course|topic|tutorial|level|project|thread, id, title, summary, url,
+               category: { id, label }|null, difficulty|null, date|null }
+Facet        { id, label, count }
+```
+`url` is the app route of the result (`/paths/{id}`, a course page, `/paths/{path}#competency-{id}`,
+`/tutorials/{id}`, `/play/{id}`, `/showcase/{slug}`, `/community/{threadId}`). `difficulty` is
+`Fundamental`, `Intermediate`, `Advanced` or a range such as `Fundamental → Advanced`; community results
+have none. `date` (ISO 8601) is set for projects (published) and discussions (last activity) only.
+- `GET /api/search?q=&type=&difficulty=&category=&sort=&limit=&offset=` →
+  `{ query, terms: [word], total, offset, limit, results: [SearchResult],
+     facets: { types: [Facet], difficulties: [Facet], categories: [Facet] }, recommendations: [SearchResult] }`.
+  `q` ≤ 200 characters (at most 8 words are used; an empty query lists everything the filters allow);
+  `type` may repeat (`type=course&type=tutorial`, none = all); `difficulty` is `Fundamental`,
+  `Intermediate` or `Advanced` and leaves out community results; `category` ≤ 80 characters (a track,
+  path, `tutorials`, campaign world, board or discussion category id); `sort` is `relevance` (default) or
+  `recent` (dated results first, newest first); `limit` 1–50 (default 20); `offset` 0–480. Each facet
+  counts with every filter applied except its own; at most 30 categories are listed.
+  `recommendations` holds up to six learning paths when `total` is 0, otherwise it is empty.
+- `GET /api/search/suggest?q=` → `{ suggestions: [{ type, title, url }] }` — up to eight content titles
+  containing every query word; never projects or discussions. Not rate limited.
+- 422 for out-of-range parameters; 429 `search_rate_limited` after 120 searches per client address in a
+  minute (suggestions excluded).
 
 ## Course certificates (2026-09-20)
 
 - `POST /api/certificates` (player auth, guests allowed):
   `{course_id,course_version,learner_name,answers:{questionId:optionId},share_consent:true}`.
-  Requires five valid current exam answers and at least 80%, across all 150 courses. Success
+  Requires five valid current exam answers and at least 80%, for every course in `content/course-catalog.json` (see [CATALOG.md](CATALOG.md)). Success
   and replay return HTTP 200 with the same immutable certificate. Invalid/incomplete/failed
   answers or absent consent return 422; stale version 409; unknown course 404.
 - `GET /api/certificates/mine?course_id=` (player auth) → `{certificates:[Certificate]}`.

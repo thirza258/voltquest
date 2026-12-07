@@ -154,3 +154,24 @@ export function predictionFor(model, text, { control, object, modelVersion, id }
   return { model_version: modelVersion, score: Math.round(probs[label] * 1e4) / 1e4,
     result: [{ id, from_name: control, to_name: object, type: 'choices', value: { choices: [label] } }], probabilities: probs }
 }
+
+/**
+ * Labels a model trained WITHOUT the example contradicts confidently (k-fold out-of-fold
+ * probabilities). A model scored on its own training rows agrees with them, so in-sample
+ * predictions cannot find label errors.
+ */
+export function suspiciousLabels(examples, { labels, folds = 5, threshold = 0.5 } = {}) {
+  const found = []
+  for (let fold = 0; fold < folds; fold++) {
+    const held = examples.filter((_, index) => index % folds === fold)
+    const rest = examples.filter((_, index) => index % folds !== fold)
+    if (!held.length || new Set(rest.map(item => item.label)).size < 2) continue
+    const model = trainNaiveBayes(rest, { labels })
+    for (const example of held) {
+      const probs = predictProba(model, example.text)
+      const best = model.labels.reduce((top, label) => probs[label] > probs[top] ? label : top, model.labels[0])
+      if (best !== example.label && probs[best] >= threshold) found.push({ ...example, suggested: best, confidence: probs[best] })
+    }
+  }
+  return found.sort((a, b) => b.confidence - a.confidence)
+}

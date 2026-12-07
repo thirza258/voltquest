@@ -201,25 +201,57 @@
   <url><loc>https://pcb.nevatal.id/courses/ethics-sustainability</loc></url>
   <url><loc>https://pcb.nevatal.id/courses/ethics-automation</loc></url>
   <url><loc>https://pcb.nevatal.id/courses/ethics-speaking-up</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/opencv-foundations</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/opencv-drone</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/opencv-robotics</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/opencv-morphology</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/opencv-contours</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/opencv-histograms</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/opencv-perspective</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/opencv-hough</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/opencv-template</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/vision-transformers</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/vision-deployment</loc></url>
-  <url><loc>https://pcb.nevatal.id/vision/vision-integration</loc></url>
-  <url><loc>https://pcb.nevatal.id/robotics</loc></url>
-  <url><loc>https://pcb.nevatal.id/robotics/robot-motion</loc></url>
-  <url><loc>https://pcb.nevatal.id/robotics/ros2-topics</loc></url>
-  <url><loc>https://pcb.nevatal.id/robotics/robot-sensors</loc></url>
-  <url><loc>https://pcb.nevatal.id/robotics/ros2-services</loc></url>
-  <url><loc>https://pcb.nevatal.id/robotics/robot-waypoints</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture?stage=assembly</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-bits</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-gates</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-nand</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-boolean</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-adders</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-arithmetic</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-routing</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-alu</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-latches</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-registers</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-memory</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-cpu</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-encoding</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-memory</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-flags</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-loops</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-real-isas</loc></url>
+  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-capstone</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-start</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-cpp</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-layout</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-events</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-mainwindow</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-models</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-files</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-sql</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-network</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-async</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-graphics</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-qml</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-localization</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-testing</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-deployment</loc></url>
+  <url><loc>https://pcb.nevatal.id/qt/qt-capstone</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-start</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-layout</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-events</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-binding</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-navigation</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-dialogs</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-async</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-files</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-api</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-accessibility</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-testing</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-packaging</loc></url>
+  <url><loc>https://pcb.nevatal.id/winui/winui-capstone</loc></url>
   <url><loc>https://pcb.nevatal.id/hpc</loc></url>
   <url><loc>https://pcb.nevatal.id/hpc/hpc-correctness</loc></url>
   <url><loc>https://pcb.nevatal.id/hpc/hpc-benchmarking</loc></url>
@@ -231,6 +263,17 @@
   <url><loc>https://pcb.nevatal.id/hpc/hpc-scaling</loc></url>
   <url><loc>https://pcb.nevatal.id/hpc/hpc-mpi</loc></url>
   <url><loc>https://pcb.nevatal.id/hpc/hpc-capstone</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-http</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-idor</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-auth</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-sql</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-xss</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-path</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-csrf</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-ssrf</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-mass</loc></url>
+  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-capstone</loc></url>
   <url><loc>https://pcb.nevatal.id/matlab</loc></url>
   <url><loc>https://pcb.nevatal.id/matlab/matlab-start</loc></url>
   <url><loc>https://pcb.nevatal.id/matlab/matlab-arrays</loc></url>
@@ -250,17 +293,6 @@
   <url><loc>https://pcb.nevatal.id/matlab/matlab-parallel</loc></url>
   <url><loc>https://pcb.nevatal.id/matlab/matlab-toolboxes</loc></url>
   <url><loc>https://pcb.nevatal.id/matlab/matlab-capstone</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-http</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-idor</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-auth</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-sql</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-xss</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-path</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-csrf</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-ssrf</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-mass</loc></url>
-  <url><loc>https://pcb.nevatal.id/cybersecurity/cyber-capstone</loc></url>
   <url><loc>https://pcb.nevatal.id/ai-agents</loc></url>
   <url><loc>https://pcb.nevatal.id/ai-agents?view=tutorials</loc></url>
   <url><loc>https://pcb.nevatal.id/ai-agents/agents-foundations</loc></url>
@@ -303,26 +335,25 @@
   <url><loc>https://pcb.nevatal.id/ai-agents/agents-durable/tutorial</loc></url>
   <url><loc>https://pcb.nevatal.id/ai-agents/agents-evaluation/tutorial</loc></url>
   <url><loc>https://pcb.nevatal.id/ai-agents/agents-cli/tutorial</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture?stage=assembly</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-bits</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-gates</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-nand</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-boolean</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-adders</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-arithmetic</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-routing</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-alu</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-latches</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-registers</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-memory</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-cpu</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-encoding</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-memory</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-flags</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-loops</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/assembly-real-isas</loc></url>
-  <url><loc>https://pcb.nevatal.id/computer-architecture/computer-capstone</loc></url>
+  <url><loc>https://pcb.nevatal.id/robotics</loc></url>
+  <url><loc>https://pcb.nevatal.id/robotics/robot-motion</loc></url>
+  <url><loc>https://pcb.nevatal.id/robotics/ros2-topics</loc></url>
+  <url><loc>https://pcb.nevatal.id/robotics/robot-sensors</loc></url>
+  <url><loc>https://pcb.nevatal.id/robotics/ros2-services</loc></url>
+  <url><loc>https://pcb.nevatal.id/robotics/robot-waypoints</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/opencv-foundations</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/opencv-drone</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/opencv-robotics</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/opencv-morphology</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/opencv-contours</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/opencv-histograms</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/opencv-perspective</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/opencv-hough</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/opencv-template</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/vision-transformers</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/vision-deployment</loc></url>
+  <url><loc>https://pcb.nevatal.id/vision/vision-integration</loc></url>
   <url><loc>https://pcb.nevatal.id/avr</loc></url>
   <url><loc>https://pcb.nevatal.id/avr/avr-registers</loc></url>
   <url><loc>https://pcb.nevatal.id/avr/avr-arithmetic</loc></url>
@@ -332,37 +363,6 @@
   <url><loc>https://pcb.nevatal.id/avr/avr-io</loc></url>
   <url><loc>https://pcb.nevatal.id/avr/avr-subroutines</loc></url>
   <url><loc>https://pcb.nevatal.id/avr/avr-capstone</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-start</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-cpp</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-layout</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-events</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-mainwindow</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-models</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-files</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-sql</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-network</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-async</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-graphics</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-qml</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-localization</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-testing</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-deployment</loc></url>
-  <url><loc>https://pcb.nevatal.id/qt/qt-capstone</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-start</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-layout</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-events</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-binding</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-navigation</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-dialogs</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-async</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-files</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-api</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-accessibility</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-testing</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-packaging</loc></url>
-  <url><loc>https://pcb.nevatal.id/winui/winui-capstone</loc></url>
   <url><loc>https://pcb.nevatal.id/cuda</loc></url>
   <url><loc>https://pcb.nevatal.id/cuda/cuda-intro</loc></url>
   <url><loc>https://pcb.nevatal.id/cuda/cuda-threads</loc></url>
@@ -447,17 +447,6 @@
   <url><loc>https://pcb.nevatal.id/iot-c/iot-c-power</loc></url>
   <url><loc>https://pcb.nevatal.id/iot-c/iot-c-ota</loc></url>
   <url><loc>https://pcb.nevatal.id/iot-c/iot-c-capstone</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-foundations</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-logical-text</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-lookups</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-conditional-aggregation</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-dates-times</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-data-wrangling</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-pivot-tables</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-charts-visualization</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-statistical-analysis</loc></url>
-  <url><loc>https://pcb.nevatal.id/excel/excel-analytics-capstone</loc></url>
   <url><loc>https://pcb.nevatal.id/networking</loc></url>
   <url><loc>https://pcb.nevatal.id/networking/net-foundations</loc></url>
   <url><loc>https://pcb.nevatal.id/networking/net-addressing</loc></url>
@@ -469,6 +458,46 @@
   <url><loc>https://pcb.nevatal.id/networking/net-services</loc></url>
   <url><loc>https://pcb.nevatal.id/networking/net-acl</loc></url>
   <url><loc>https://pcb.nevatal.id/networking/net-nat</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-foundations</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-install</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-import</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-config</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-classification</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-ner</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-boxes</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-segmentation</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-media</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-llm</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-quality</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-agreement</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-production</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-export</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-training</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-api</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-ml-assist</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-active-learning</loc></url>
+  <url><loc>https://pcb.nevatal.id/label-studio/ls-capstone</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-foundations</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-logical-text</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-lookups</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-conditional-aggregation</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-dates-times</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-data-wrangling</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-pivot-tables</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-charts-visualization</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-statistical-analysis</loc></url>
+  <url><loc>https://pcb.nevatal.id/excel/excel-analytics-capstone</loc></url>
+  <url><loc>https://pcb.nevatal.id/paths</loc></url>
+  <url><loc>https://pcb.nevatal.id/paths/embedded-systems</loc></url>
+  <url><loc>https://pcb.nevatal.id/paths/network-engineer</loc></url>
+  <url><loc>https://pcb.nevatal.id/paths/ml-engineer</loc></url>
+  <url><loc>https://pcb.nevatal.id/paths/cloud-engineer</loc></url>
+  <url><loc>https://pcb.nevatal.id/paths/robotics-autonomy</loc></url>
+  <url><loc>https://pcb.nevatal.id/paths/security-engineer</loc></url>
+  <url><loc>https://pcb.nevatal.id/paths/hpc-engineer</loc></url>
+  <url><loc>https://pcb.nevatal.id/paths/data-analyst</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=matlab</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=cybersecurity</loc></url>
@@ -479,6 +508,7 @@
   <url><loc>https://pcb.nevatal.id/sandbox?bench=computer</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=excel</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=network</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=vision&amp;lesson=opencv-foundations</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=vision&amp;lesson=opencv-drone</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=vision&amp;lesson=opencv-robotics</loc></url>
@@ -592,6 +622,25 @@
   <url><loc>https://pcb.nevatal.id/sandbox?bench=network&amp;lesson=net-services</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=network&amp;lesson=net-acl</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=network&amp;lesson=net-nat</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-foundations</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-install</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-import</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-config</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-classification</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-ner</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-boxes</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-segmentation</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-media</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-llm</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-quality</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-agreement</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-production</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-export</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-training</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-api</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-ml-assist</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-active-learning</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio&amp;lesson=ls-capstone</loc></url>
   <url><loc>https://pcb.nevatal.id/showcase</loc></url>
   <url><loc>https://pcb.nevatal.id/community</loc></url>
   <url><loc>https://pcb.nevatal.id/leaderboard</loc></url>

@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
 import { Badge } from '../../ui/index.js'
 import { COURSES, getCourse, getTrack } from './content.js'
-import { readCourseProgress, saveCourseProgress } from './progress.js'
+import { readCourseProgress, saveCourseProgress, useCourseProgress } from './progress.js'
 import { courseLinkClass } from './CoursesPage.jsx'
 import Assessment from './Assessment.jsx'
 import CourseTutorialFundamentals from './CourseTutorialFundamentals.jsx'
@@ -29,7 +29,7 @@ export default function CoursePage() {
 function CourseSession({ course }) {
   const { t } = useI18n()
   const { hash } = useLocation()
-  const [progress, setProgress] = useState(() => readCourseProgress(course))
+  const [progress, setProgress] = useCourseProgress(course)
   const [storageFailed, setStorageFailed] = useState(false)
   const headingRef = useRef(null)
   const track = getTrack(course.track)
@@ -67,7 +67,7 @@ function CourseSession({ course }) {
         <div className="mb-3 flex flex-wrap gap-2"><Badge tone="brand">{t('Course {number} of {total}', { number: course.order, total: siblings.length })}</Badge><Badge>{t(course.difficulty)}</Badge><Badge>{t('{minutes} min', { minutes: course.minutes })}</Badge></div>
         <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-semibold tracking-tight text-ink outline-none sm:text-4xl">{t(course.title)}</h1>
         <p className="mt-3 text-base leading-relaxed text-ink-secondary">{t(course.summary)}</p>
-        <p className="mt-3 text-sm text-slate-600">{t('Progress is saved in this browser, shared by people using it. These self-study exams do not award campaign XP or certification.')}</p>
+        <p className="mt-3 text-sm text-slate-600">{t('Progress is saved in this browser and, when online, to your VoltQuest account, including a guest account until you claim it. Exams are graded again on the server. Self-study exams do not award campaign XP or professional certification.')}</p>
       </header>
       <div className="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside className={`${panelClass} lg:sticky lg:top-6`} aria-label={t('Course outline')}>

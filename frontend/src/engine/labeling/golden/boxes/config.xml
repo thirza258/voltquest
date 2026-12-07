@@ -1,0 +1,8 @@
+<View>
+  <Image name="image" value="$image" zoom="true"/>
+  <RectangleLabels name="objects" toName="image" canRotate="false">
+    <Label value="Battery" background="#B45309"/>
+    <Label value="Drone" background="#0F766E"/>
+    <Label value="Sensor" background="#7C3AED"/>
+  </RectangleLabels>
+</View>

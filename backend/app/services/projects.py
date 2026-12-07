@@ -17,6 +17,7 @@ from app.schemas.projects import (
     ProjectSummaryOut,
     PublishIn,
 )
+from app.services import audit
 from app.services.serializers import project_payload, project_summary
 
 
@@ -90,6 +91,8 @@ def update_project(project_id: str, body: ProjectPatch, player: Player, db: Sess
 def delete_project(project_id: str, player: Player, db: Session) -> None:
     """Delete one of the caller's projects."""
     project = owned_project(project_id, player, db)
+    audit.record(db, "project.deleted", actor_id=player.id, target_type="project", target_id=project.id,
+                 detail={"was_public": bool(project.is_public)})
     db.delete(project)
     db.commit()
 
@@ -99,6 +102,9 @@ def publish_project(project_id: str, body: PublishIn, player: Player, db: Sessio
     project = owned_project(project_id, player, db)
     if body.publish and (not project.share_slug):
         project.share_slug = unique_slug(db)
+    if project.is_public != bool(body.publish):
+        audit.record(db, "project.published" if body.publish else "project.unpublished", actor_id=player.id,
+                     target_type="project", target_id=project.id, detail={"slug": project.share_slug})
     project.is_public = bool(body.publish)
     db.add(project)
     db.commit()

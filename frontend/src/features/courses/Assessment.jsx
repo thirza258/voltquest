@@ -4,6 +4,7 @@ import { Button } from '../../ui/index.js'
 import { gradeQuestions } from './content.js'
 import { recordPracticeLearning } from './learningRewards.js'
 import CourseCertificate from './CourseCertificate.jsx'
+import { submitExamAttempt } from './progressSync.js'
 
 export default function Assessment({ questions, exam = false, passPercent = 80, onResult, course }) {
   const { t } = useI18n()
@@ -27,6 +28,8 @@ export default function Assessment({ questions, exam = false, passPercent = 80, 
     setError(false)
     setResult(graded)
     if (!exam) setRewardError(!recordPracticeLearning(questions, graded))
+    // The account copy of an exam score is graded again on the server from the same answers.
+    if (exam && course) void submitExamAttempt(course, answers)
     onResult?.(graded)
     // The status container is always mounted so keyboard focus can move to the new feedback.
     resultRef.current?.focus()

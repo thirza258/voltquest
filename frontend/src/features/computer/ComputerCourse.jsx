@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
-import { readCourseProgress, saveCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, saveCourseProgress, useCourseProgress } from '../courses/progress.js'
 import Assessment from '../courses/Assessment.jsx'
 import ComputerLab from './ComputerLab.jsx'
 import { codeClass, linkClass, panelClass } from './project.js'
 
 export default function ComputerCourse({ course, previous, next }) {
   const { t } = useI18n(), { hash } = useLocation(), heading = useRef(null)
-  const [progress, setProgress] = useState(() => readCourseProgress(course)), [storageFailed, setStorageFailed] = useState(false)
+  const [progress, setProgress] = useCourseProgress(course), [storageFailed, setStorageFailed] = useState(false)
   useEffect(() => { if (hash) document.getElementById(hash.slice(1))?.scrollIntoView?.({ block: 'start' }); else heading.current?.focus() }, [hash])
   function save(value) { setProgress(value); setStorageFailed(!saveCourseProgress(course, value)) }
   function grade(result) {
@@ -26,7 +26,7 @@ export default function ComputerCourse({ course, previous, next }) {
     <section id="build-bridge" className={`${panelClass} mt-8 scroll-mt-6`}><h2 className="text-xl font-semibold">{t('Build it in another medium')}</h2><p className="mt-3 leading-7 text-ink-secondary">{course.bridge.principle}</p><div className="mt-4 grid gap-5 md:grid-cols-2"><div className="rounded border border-teal-200 bg-teal-50 p-4"><h3 className="font-semibold">{t('Minecraft / redstone build notes')}</h3><p className="mt-2 text-sm leading-6">{course.bridge.minecraft}</p></div><div className="rounded border border-line bg-slate-50 p-4"><h3 className="font-semibold">{t('Other implementations')}</h3><p className="mt-2 text-sm leading-6">{course.bridge.other}</p></div></div></section>
     <section id="challenge" className={`${panelClass} mt-6 scroll-mt-6`}><h2 className="text-xl font-semibold">{t('Applied challenge')}</h2><p className="mt-3 leading-7 text-ink-secondary">{course.challenge.task}</p><h3 className="mt-4 font-semibold">{t('Evidence to include')}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">{course.challenge.acceptance.map(item => <li key={item}>{item}</li>)}</ul></section>
     <section id="exam" className={`${panelClass} mt-6 scroll-mt-6`}><h2 className="mb-4 text-xl font-semibold">{t('Course exam')}</h2><Assessment exam course={course} questions={course.exam.questions} passPercent={80} onResult={grade} /></section>
-    <p className="mt-5 text-sm leading-6 text-slate-600">{t('Section checks and exam scores are saved in this browser. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
+    <p className="mt-5 text-sm leading-6 text-slate-600">{t('Section checks and exam scores are saved in this browser. Lessons marked as read and exam scores also sync to your account when online, where each exam is graded again. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
     <section className={`${panelClass} mt-6`}><h2 className="text-lg font-semibold">{t('Reference reading')}</h2><ul className="mt-3 space-y-2 text-sm">{course.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{source.title}</a></li>)}</ul></section>
     <nav className="mt-6 flex flex-wrap justify-between gap-4 border-t border-line pt-5 text-sm" aria-label={t('Course navigation')}><Link className={linkClass} to={previous ? `/computer-architecture/${previous.id}` : '/computer-architecture'}>{t(previous ? 'Previous course' : 'All computer and assembly courses')}</Link><Link className={linkClass} to={next ? `/computer-architecture/${next.id}` : '/computer-architecture'}>{t(next ? 'Next course' : 'All computer and assembly courses')}</Link></nav>
   </>

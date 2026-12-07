@@ -5,6 +5,7 @@ import { LandingPage } from './features/landing/LandingPage.jsx'
 import { CampaignPage } from './features/campaign/CampaignPage.jsx'
 import { AppHeader } from './features/workspace/AppHeader.jsx'
 import { usePlayerStore } from './store/playerStore.js'
+import { syncCourseProgress } from './features/courses/progressSync.js'
 import { Toaster } from './ui/index.js'
 
 const TutorialsPage = lazy(() => import('./features/tutorials/TutorialsPage.jsx'))
@@ -25,6 +26,7 @@ const GameModdingPage = lazy(() => import('./features/gamemodding/GameModdingPag
 const IotCPage = lazy(() => import('./features/iot-c/IotCPage.jsx'))
 const ExcelPage = lazy(() => import('./features/excel/ExcelPage.jsx'))
 const NetworkingPage = lazy(() => import('./features/networking/NetworkingPage.jsx'))
+const LabelStudioPage = lazy(() => import('./features/labeling/LabelStudioPage.jsx'))
 const QtPage = lazy(() => import('./features/qt/QtPage.jsx'))
 const WinuiPage = lazy(() => import('./features/winui/WinuiPage.jsx'))
 const CybersecurityPage = lazy(() => import('./features/cybersecurity/CybersecurityPage.jsx'))
@@ -33,6 +35,9 @@ const RoboticsPage = lazy(() => import('./features/robotics/RoboticsPage.jsx'))
 const CoursesPage = lazy(() => import('./features/courses/CoursesPage.jsx'))
 const CoursePage = lazy(() => import('./features/courses/CoursePage.jsx'))
 const CertificatesPage = lazy(() => import('./features/courses/CertificatesPage.jsx'))
+const PathsPage = lazy(() => import('./features/paths/PathsPage.jsx'))
+const PathPage = lazy(() => import('./features/paths/PathPage.jsx'))
+const SearchPage = lazy(() => import('./features/search/SearchPage.jsx'))
 const WorkspacePage = lazy(() => import('./features/workspace/WorkspacePage.jsx'))
 const SandboxPage = lazy(() => import('./features/sandbox/SandboxPage.jsx'))
 const CommunityPage = lazy(() => import('./features/community/CommunityPage.jsx'))
@@ -51,6 +56,7 @@ function SandboxRoute() {
   if (search.get('bench') === 'matlab') return <MatlabPage sandbox />
   if (search.get('bench') === 'excel') return <ExcelPage sandbox />
   if (search.get('bench') === 'network') return <NetworkingPage sandbox />
+  if (search.get('bench') === 'label-studio') return <LabelStudioPage sandbox />
   if (search.get('bench') === 'cybersecurity') return <CybersecurityPage sandbox />
   if (search.get('bench') === 'hpc') return <HpcPage sandbox />
   if (search.get('bench') === 'vision') return <VisionPage sandbox />
@@ -70,6 +76,9 @@ export default function App() {
   const { t } = useI18n()
   useEffect(() => { void usePlayerStore.getState().ensureGuest() }, [])
   const expired = usePlayerStore(s => s.authExpired)
+  const syncedPlayer = usePlayerStore(s => (s.token ? s.player?.id ?? null : null))
+  const syncedUsername = usePlayerStore(s => s.player?.username ?? null)
+  useEffect(() => { if (syncedPlayer) void syncCourseProgress({ id: syncedPlayer, username: syncedUsername }) }, [syncedPlayer, syncedUsername])
   return (
     <AppErrorBoundary>
       <SeoManager />
@@ -80,6 +89,9 @@ export default function App() {
       <Route path="/tutorials/:tutorialId" element={<TutorialPage />} />
       <Route path="/courses" element={<CoursesPage />} />
       <Route path="/courses/:courseId" element={<CoursePage />} />
+      <Route path="/paths" element={<PathsPage />} />
+      <Route path="/paths/:pathId" element={<PathPage />} />
+      <Route path="/search" element={<SearchPage />} />
       <Route path="/certificates" element={<CertificatesPage />} />
       <Route path="/certificates/:certificateId" element={<CertificatesPage />} />
       <Route path="/computer-architecture" element={<ComputerPage />} />
@@ -106,6 +118,8 @@ export default function App() {
       <Route path="/excel/:lessonId" element={<ExcelPage />} />
       <Route path="/networking" element={<NetworkingPage />} />
       <Route path="/networking/:lessonId" element={<NetworkingPage />} />
+      <Route path="/label-studio" element={<LabelStudioPage />} />
+      <Route path="/label-studio/:lessonId" element={<LabelStudioPage />} />
       <Route path="/qt" element={<QtPage />} />
       <Route path="/qt/:lessonId" element={<QtPage />} />
       <Route path="/winui" element={<WinuiPage />} />

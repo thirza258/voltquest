@@ -383,7 +383,7 @@ Tutorial extension: `/tutorials` and `/tutorials/:tutorialId?board=<boardId>` sh
 The header adds a Tutorials navigation item. The content, filters, difficulty progression, runnable
 examples and derived wiring-guide contract live in `TUTORIALS.md`. Tutorials do not grant campaign XP.
 Courses use `/courses` and `/courses/:courseId` under Tutorials navigation. The shared curriculum,
-assessment and browser-local progress contracts are in `COURSES.md`. They also grant no campaign XP.
+assessment and progress contracts are in `COURSES.md` (server copy: §34). They also grant no campaign XP.
 The programming track adds optional complete code examples with supported board/lab references,
 literal expected output, copy/download and explicit learner-controlled pasting into existing labs.
 It does not extend the firmware language subset or course progress schema.
@@ -624,8 +624,8 @@ leaderboards and certification; no backend schema or existing course progress ve
 
 `/certificates` and `/certificates/:certificateId` follow [CERTIFICATES.md](CERTIFICATES.md).
 The shared `Assessment` accepts optional `course` metadata and exposes certificate issuance only
-after a complete passing exam. Submitted answer ids are graded again by the backend across all
-150 courses. A learner-chosen name and explicit public-link consent precede issuance. Certificates
+after a complete passing exam. Submitted answer ids are graded again by the backend for every
+course in `content/course-catalog.json` (§32). A learner-chosen name and explicit public-link consent precede issuance. Certificates
 describe an unproctored self-study pass, with a self-declared name, not accredited qualifications.
 
 Player-authenticated issuance/listing and public UUID verification/PDF download use the separate
@@ -732,7 +732,7 @@ assistant, MCP or showcase contract is extended; the course discovery API is unc
 substantive lessons with section questions, ten guided business dataset labs, applied challenges, and ten
 five-question 80% certification exams issuing verifiable server-signed PDF certificates. Existing course
 progress, learning rewards (`vq.learning.v1`), and certificate issuance apply. The certificate catalogue
-adds `excel.json` (`CATALOGUES` in `backend/app/services/certificates.py`, total certificate courses bumped from 244 to 254).
+adds `excel.json` (`content/course-catalog.json`, total certificate courses bumped from 244 to 254).
 
 `engine/excel/` implements a complete in-browser spreadsheet calculation engine:
 - `formulaParser.js` tokenizes literals, cell references (`A1`, `$A$1`), ranges (`A1:C10`), operators,
@@ -791,7 +791,7 @@ with these optional slots, which every other reading track simply omits:
 - `lessons[].exampleDevice` (`router|switch|pc|none`);
 - `lab: { title, brief, topology, goals, solution }`.
 
-The certificate catalogue adds `networking.json` (`CATALOGUES`; 270 certificate courses).
+The certificate catalogue adds `networking.json` (now registered in `content/course-catalog.json`, §32).
 
 `engine/network/` is plain JavaScript (no DOM, timers or randomness). Its exports:
 - `addr.js`: IPv4 and MAC helpers.
@@ -807,3 +807,238 @@ The certificate catalogue adds `networking.json` (`CATALOGUES`; 270 certificate 
 Every operation returns its event list for the step-by-step view. Runtime tables (`arp`, `mac`, `nat`,
 `hits`, `bindings`) live in a separate state object that is never saved. Projects do not extend
 CircuitDoc, the saved-circuit API, showcase or campaign contracts.
+
+## 31. Label Studio track and labeling studio (2026-12-07)
+
+`/label-studio` and `/label-studio/:lessonId` follow [LABEL_STUDIO.md](LABEL_STUDIO.md). They use
+`ReadingTrack` with the §30 slots: `Lab` (lab files and the practice studio), `hubExtra` (the stage
+overview), `benchHref`, `benchLabel` and `capstoneId: 'ls-capstone'`.
+
+`/sandbox?bench=label-studio` is the thirteenth bench (`saving: 'manual'`). `&lesson=<id>` opens that
+course's preset.
+
+`content/label-studio.json` is `{ title, reviewedAt, versions, stages, courses }`:
+- `versions`: `{ labelStudio, sdk, dockerImage }`;
+- `stages[]`: `{ id, range, title, summary }`;
+- each course has the reading-track fields plus `stage`, `steps[4]`, `expected`, `practice[3]` and
+  `challenge { task, acceptance }`. Lessons carry `example` and `pitfall` strings.
+
+The track is registered in `content/course-catalog.json` (§32), which adds it to certificates.
+
+`engine/labeling/` is plain JavaScript and runs in Node. Randomness comes only from seeded
+`createRandom`. Its exports:
+- `xml.js`: `parseXml`, `XML_LIMITS`, `XmlError`, `walk`, `textContent`.
+- `config.js`: `OBJECT_TAGS`, `CONTROL_TAGS`, `STUDIO_TAGS`, `analyzeConfig → { ok, rejections, warnings,
+  objects, controls, relations, dataKeys, unsupported, root }`, `checkTasks`, `resolvePath`.
+- `tasks.js`: `parseTasks(text, report) → { tasks | null, findings }`, `TASK_LIMITS`, `localFilesUrl`.
+- `results.js`: the result builders, `REGION_TYPES`, `validateResults`, `toPercent`, `toPixels`.
+- `convert.js`: `exportJsonMin`, `exportCsv`, `exportYolo`, `exportCoco`, `exportVoc`, `exportConll`,
+  `availableExports`, `pythonFloat`.
+- `agreement.js`: `cohenKappa`, `fleissKappa`, `iou`, `matchBoxes`, `boxAgreement`, `spanAgreement`,
+  `choiceAgreement`, `majorityVote`, `goldAccuracy`.
+- `model.js`: `trainNaiveBayes`, `predictProba`, `evaluate`, `STRATEGIES`, `rankByUncertainty`,
+  `stratifiedSplit`, `simulateLearningCurve`, `predictionFor`, `suspiciousLabels`.
+- `presets.js`: `PRESET_IDS`, `presetFor(id, variant)`, `CONFIGS`, `ANNOTATORS`, `LEARNER`, `GOLD`.
+
+Tasks, annotations, predictions and results use Label Studio's JSON shapes, so a studio project
+exports the same JSON as Label Studio. Notebooks are `{ format: 'voltquest-labeling', version: 1,
+lesson, variant, config, tasks, notes }` under `vq.label-studio.v1.<lesson>` (1.5 MiB). They do not
+extend CircuitDoc, the saved-circuit API, showcase or campaign contracts. `engine/labeling/golden/`
+holds real Label Studio exports; `convert.test.js` compares against them, so do not edit them by hand.
+
+## 32. Course catalogue registry (2026-12-07)
+
+`content/course-catalog.json` is the single list of course tracks: `{ version: 1, tracks: [{ id, title,
+label, hubTitle, domain, route, file, key }] }`. `file` is a content file and `key` the array inside it
+(`courses`, or `tutorials` for robotics and vision). Course ids are unique across all tracks.
+
+Readers:
+- backend `services/catalog.py`: `load_catalog(content_path) → { tracks, courses }`, each course with
+  `track` and `path`; certificates (`certificate_courses`) and later server features resolve course ids
+  here. Duplicate ids raise.
+- `frontend/courseCatalog.js`: `readCourseCatalog`, `trackStats`, `clientCatalog` and the Vite plugin
+  that serves `virtual:vq-course-catalog` (`TRACKS`: id, title, label, hubTitle, domain, route and
+  computed `courses`, `lessons`, `exams`). `src/content/tracks.js` wraps it (`trackById`,
+  `trackForPath`, `metricsValues`).
+- `vite-sitemap.js` (hub and course routes), `vite-prerender.js` (titles `<course> — <label> — VoltQuest`),
+  `SeoManager.jsx` (hub titles and section labels), `AppHeader.jsx` (navigation section),
+  `coursesDirectory.js` cards (metrics are templates such as `{courses} Courses · {lessons} Checkpoints`,
+  filled from `TRACKS`) and `catalogDoc.js`, which writes `docs/CATALOG.md`.
+
+`frontend/courseCatalog.test.js` fails when a track or course is incomplete, an id repeats, a
+prerequisite does not resolve or forms a cycle, a track lacks an app route, directory card, sitemap entry
+or title, a card types its own counts, or `docs/CATALOG.md` is stale (`npm run catalog:doc`).
+
+Adding a track: add its content file and registry entry, an App route and page, a directory card, and
+interface translations. Certificates, sitemap, prerendering, titles, navigation and counts follow.
+
+## 33. Security foundation: migrations, limits, audit, revocation, backups (2026-12-07)
+
+Schema changes go through Alembic (`backend/app/db/migrations`, `alembic.ini`). `create_all()` keeps its
+name and runs `upgrade head`; revision `0001_baseline` is idempotent and adopts databases created by the
+old `create_all`. Startup takes a PostgreSQL advisory lock (`7316204511`) or, on SQLite, a file lock
+beside the database, so several workers can start together. CLI: `python -m app.db.migrate
+upgrade|current|heads`. New tables or columns need a new revision; `tests/test_migrations.py` fails when
+the migrated schema and the models differ. SQLite connections run `PRAGMA foreign_keys=ON`.
+
+Tokens: `create_token(player_id, version)` adds `ver`; `decode_token` returns `(player_id, version)` or
+`None`; `auth.resolve_player` rejects a version different from `players.token_version`.
+`players.sign_out_everywhere` increments it.
+
+Rate limits: `services/rate_limits.py`. `SharedBudget(scope, per_subject, overall, window_seconds,
+error).spend(db, subject)` counts fixed windows in `rate_limit_buckets` and raises `TooManyRequests(error)`.
+Spend before changing anything: counting commits the session. Budgets: login (10 per username and 100
+per client address / 15 min), guest creation (200 per address / hour; neither has an overall cap, which
+would let anyone lock every learner out), claim
+(10 per player / 15 min), certificates (20 per player, 2000 overall / 10 min), community threads (5 / 120
+per 10 min) and replies (30 / 600), assistant (10 per player, 60 overall / min, plus one request in
+flight per player and four per process). Client addresses are hashed (`request_context.client_key`).
+`TRUST_PROXY_HEADERS=true` takes the address from `X-Real-IP`, else the last `X-Forwarded-For` hop; set
+it only when the API is reachable solely through the proxy (as in both compose files).
+
+Audit: `services/audit.py`. `record(db, action, actor_id, target_type, target_id, detail)` adds an
+`audit_events` row to the caller's transaction; `action` must be in `ACTIONS`. Details hold identifiers
+and outcomes only, never passwords, tokens, message bodies or exam answers. `actor_id` becomes null when
+the player is deleted. Recorded today: login and failed login, claim, rename, sign-out-everywhere,
+certificate issued, project published/unpublished/deleted, community thread and reply withdrawn, answer
+marked, MCP token created and revoked.
+
+Requests: `RequestContextMiddleware` (pure ASGI) sets `request_id_var` and `client_ip_var`, adds
+`X-Request-ID`, writes one `voltquest.access` log line per request and answers unhandled exceptions with
+500 `{detail: "internal_error", request_id}`. `LOG_FORMAT=json` selects `core/logging.JsonFormatter`.
+
+Secrets: `Settings.jwt_secret_problem()` flags a missing, published (`KNOWN_PUBLIC_SECRETS`) or
+shorter-than-32-byte secret; `warn_insecure()` warns, or raises when `APP_ENV=production`.
+
+Backups: `python -m app.db.backup export|restore <file.json.gz>` (`app/db/backup.py`). Tables are
+reflected from the database, so both work at any schema revision. Export writes every table except
+`rate_limit_buckets`, parents first, with the schema revision, in one transaction (REPEATABLE READ on
+PostgreSQL). Restore refuses a database with rows; it migrates an empty database up or down to the
+backup's revision, loads every row in one transaction, then upgrades to head, so older backups restore
+into the current version. `tests/test_backup.py` (SQLite) and `make check-postgres`
+(`backend/scripts/verify_postgres.py`: legacy adoption with concurrent upgrades, exact concurrent
+rate-limit counts, backup round trip, older-revision restore, PostgreSQL to SQLite) cover it.
+
+Startup: several workers start together. Migrations take the lock above; showcase seeding treats a
+unique-key conflict as "another worker seeded first" (`showcase.seed_showcase_projects`).
+
+## 34. Server-side course progress (2026-12-07)
+
+Tables (migration `0003_course_progress`): `course_progress` (primary key `player_id, course_id`;
+`course_version`, `read_lessons` JSON, `attempts`, `best_percent`, `last_percent`, `imported_attempts`,
+`imported_best_percent`, `updated_at`) and `course_exam_attempts` (`id`, `player_id`, `course_id`,
+`course_version`, `percent`, `passed`, `created_at`; no answers). Both cascade with the player.
+
+`services/course_progress.py`: `list_progress`, `set_reads`, `record_attempt` (rate limited, graded by
+`catalog.grade_exam`, which certificates also use) and `import_browser_progress`. A row at an older
+course version resets on next use; `list_progress` omits it. Only server-graded attempts set `passed`.
+
+Frontend: `features/courses/progressSync.js`:
+- `pushCourseReads` — debounced; called by `saveCourseProgress` when the read set changes.
+- `submitExamAttempt` — called by `Assessment` for exams with a `course`. Without a session, or on a
+  network/5xx/429 failure, the attempt is queued in `vq.courses.pending.v1` (at most 50).
+- `mergeServerProgress` — pure merge (reads combined, larger counts and best scores kept).
+- `syncCourseProgress({ id, username })` — called from `App.jsx` when the signed-in player changes.
+  For a guest only, imports the browser record once (`vq.courses.sync.v1`). Then sends queued
+  attempts, pulls and merges into `vq.courses.v1`, fires `vq:course-progress`, and sends read sets
+  the account lacks (always a superset of the account's).
+- `forgetCourseProgress` — `playerStore.login` and `logout` call it: an identity switch clears
+  `vq.courses.v1`, the sync marks and the queue, as the campaign store does with its progress.
+
+Course pages hold progress through `useCourseProgress(course)` and hubs call
+`useCourseProgressUpdates()` (`progress.js`); both re-read on `vq:course-progress` and on `storage`
+events, so a page opened before the merge never saves stale reads over the account's. New course
+shells must use them instead of `useState(() => readCourseProgress(course))`.
+
+## 35. Learning paths and competencies (2026-12-07)
+
+`content/paths.json` holds `competencies` and `paths` over courses in `course-catalog.json`.
+`services/paths.py` validates the whole document against the catalogue when it loads it; any problem
+serves no paths at all (logged), and `backend/tests/test_paths.py` keeps the shipped file valid.
+
+Document rules (`paths.validate`):
+- Ids are lowercase slugs, unique among paths, among competencies, and among a path's modules.
+- A path has `version` (positive integer), `title`, `category`, `summary`, `introduction`, a non-empty
+  `objectives` list, `nextSteps` (other path ids) and at least one required module.
+- A module has `title`, `summary`, `optional`, `courses` (catalogue ids with a gradable exam) and
+  `requires` (ids of *earlier* modules of the same path, so there are no cycles). A course appears once
+  per path. A required module never requires an optional one.
+- Every prerequisite of a course is in the same module or in a module reachable through `requires`.
+- A competency has `title`, `description`, `difficulty` (Fundamental, Intermediate or Advanced),
+  `assessmentCriteria`, `masteryThreshold` (1–100), `courses` (catalogue ids with a gradable exam) and
+  `requiredSkills` (other competency ids, no cycles).
+
+Progress rules (computed on every read from `course_progress.current_rows`; nothing is stored but the
+enrollment):
+- A course is passed when its best exam score at the current course version is at least 80%:
+  `passed_by: "server"` when graded here, `"self_reported"` when it only comes from imported browser
+  history.
+- A module is `completed` when all its courses are passed (either source) and every module it requires
+  is completed; `available` when every module it requires is completed; otherwise `locked`. A pass in a
+  locked module is kept and counts once the module unlocks.
+- A path is complete when every required module is completed; *verified* when, in addition, every
+  required course has a server-graded pass.
+- A competency is `mastered` when every related course has a server-graded best score at or above its
+  `masteryThreshold`, `in_progress` when the learner has read a lesson or taken an exam in one of its
+  courses, otherwise `not_started`. Self-reported scores never count toward mastery or certificates.
+  `requiredSkills` is advice on what to study first and does not gate mastery.
+- A course version change resets that course's pass, so module, path and competency status can move
+  back; there is no stored completion date to contradict it.
+
+What the server enforces is path credit and its order. It does not lock course pages, exams or
+certificates: PRD 3.1-AC7 keeps the original catalogue open.
+
+Table (migration `0004_path_enrollments`): `path_enrollments` (primary key `player_id, path_id`;
+`path_version`, `enrolled_at`; cascades with the player). Enrolling stays idempotent when two requests race: the
+losing insert is rolled back and the existing enrollment returned. Leaving deletes with one statement
+and records `path.left` only when a row was removed. Endpoints: API.md "Learning paths and
+competencies".
+
+Frontend: `features/paths/` — `PathsPage` (`/paths`), `PathPage` (`/paths/:pathId`), and `YourPaths` /
+`YourCompetencies` (also on `/profile`). Status comes only from the API; `pathsModel.js` labels it and
+never re-implements a rule. `PathPage` reloads progress on `vq:course-progress`. The sitemap,
+prerendered metadata and `SeoManager` list `/paths` and each path when `paths.json` has paths.
+
+## 36. Global search (2026-12-07)
+
+`GET /api/search` and `GET /api/search/suggest` (API.md "Global search") search public material only.
+`services/search.py` holds the rules; `domain/search.py` holds the pure text functions.
+
+Sources:
+- **Content index** (in memory, one per content directory): learning paths (title, summary, introduction,
+  objectives, module titles and summaries), competencies as `topic` (title, description, assessment
+  criteria, related course titles; each links to its first path containing one of its courses at
+  `/paths/{path}#competency-{id}`), catalogue courses (title, summary, track, lesson titles, outcomes,
+  lesson text), tutorials (title, summary, concepts, challenge, steps) and campaign levels in world order
+  (title, summary, concepts). Exam and practice questions, answers, explanations and level solutions are
+  never read into the index. The index is derived data: it is built on the first search after start-up
+  and rebuilt after `catalog.clear_cache()` (which also clears the paths and search caches); it never
+  writes to `content/`.
+- **Database, on every search**: projects with `is_public` and a `share_slug`, and discussions in
+  `community.LIVE_THREADS` (not withdrawn, or withdrawn with replies). A withdrawn opening post is never
+  matched and its summary is empty — the same `community.thread_text_matches` rule as the community
+  search, so the two cannot disagree. Private projects, player data and AI conversations are not searched.
+
+Matching and ranking:
+- Text is normalised to lowercase ASCII words (`[a-z0-9]+` plus trailing `+`/`#`, so `C++` and `C#`
+  survive). A query keeps its first 8 distinct words, each cut to 40 characters; every word must match.
+- Content: a word matches the start of a word. Points: whole title word 12, title word prefix 9,
+  keyword prefix 4, body prefix 1; the whole query as a phrase in the title +15, at the start of the
+  title +5. Ties go by type (path, course, topic, tutorial, level, project, thread), then content order.
+- Database: each word is a `LIKE` on `lower(column)` with `%`, `_` and `\` escaped, so it matches
+  anywhere in the text and keeps accents. Matched rows are ordered with the same scoring (at least 1
+  point). Each community type contributes its 530 most recent matches (`MAX_OFFSET + MAX_LIMIT`) to the
+  ranking; `total` and the facets use SQL counts.
+- `sort=recent` puts dated results (projects, discussions) first, newest first, then relevance.
+- A difficulty filter leaves out community results (they have no difficulty). Facets count with every
+  filter except their own. With no results, up to six learning paths are recommended.
+
+Limits: 120 searches per client address per minute (`rate_limits.SEARCH`, shared across workers, no
+overall cap); suggestions read the content index only and are not limited. Offsets stop at 480 with
+at most 50 per page, so the first 530 results can be paged (the interface pages the first 500).
+
+Frontend: `features/search/` — `SearchPage` (`/search`) keeps the query, types, difficulty, category,
+sort and page in the address; typing updates it after 350 ms. Suggestions are plain links. The header
+links to `/search` from 640 px; below that it is an entry in the section menu. `/search` is in
+`robots.txt` `Disallow` and not in the sitemap (its results are pages that are). `PathPage` gives each
+competency an `id="competency-{id}"` anchor, scrolls to it and opens its details.

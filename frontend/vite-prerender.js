@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { SITE_ORIGIN, collectRoutes } from './vite-sitemap.js'
+import { readCourseCatalog } from './courseCatalog.js'
 
 const readJsonSafe = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null)
 
@@ -21,27 +22,11 @@ export function loadContentCatalog(contentDir) {
 
   return {
     tutorials: mapById(read('tutorials.json')?.tutorials),
-    courses: mapById(read('courses.json')?.courses),
-    qt: mapById(read('qt.json')?.courses),
-    winui: mapById(read('winui.json')?.courses),
-    matlab: mapById(read('matlab.json')?.courses),
-    hpc: mapById(read('hpc.json')?.courses),
-    cybersecurity: mapById(read('cybersecurity.json')?.courses),
-    aiAgents: mapById(read('ai-agents.json')?.courses),
-    computerArchitecture: mapById(read('computer-architecture.json')?.courses),
-    robotics: mapById(read('robotics.json')?.tutorials),
-    vision: mapById(read('vision.json')?.tutorials),
-    cuda: mapById(read('cuda.json')?.courses),
-    pytorch: mapById(read('pytorch.json')?.courses),
-    kernel: mapById(read('kernel.json')?.courses),
-    loadbalancer: mapById(read('loadbalancer.json')?.courses),
-    distributed: mapById(read('distributed.json')?.courses),
-    kubernetes: mapById(read('kubernetes.json')?.courses),
-    gamemodding: mapById(read('gamemodding.json')?.courses),
-    iotC: mapById(read('iot-c.json')?.courses),
-    excel: mapById(read('excel.json')?.courses),
-    networking: mapById(read('networking.json')?.courses),
-    avr: mapById(read('avr.json')?.courses),
+    // One rule per course track in content/course-catalog.json: `<route>/<course id>`.
+    sections: readCourseCatalog(contentDir).tracks.map(track => ({
+      prefix: `${track.route}/`, items: mapById(track.courses), suffix: ` — ${track.label} — VoltQuest`,
+    })),
+    paths: mapById(read('paths.json')?.paths),
     quests,
   }
 }
@@ -52,6 +37,7 @@ const DEFAULT_DESCRIPTION = 'Interactive electronics simulator, breadboard circu
 const STATIC_ROUTES = {
   '/': { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
   '/campaign': { title: 'Campaign Mode — VoltQuest', description: 'Progress through worlds of electronic circuits, puzzles, and microcontroller challenges.' },
+  '/paths': { title: 'Learning Paths — VoltQuest', description: 'Guided learning paths through electronics, embedded systems, networking, AI, cloud, robotics, security, HPC and data analysis courses, with modules, competencies and capstones.' },
   '/certificates': { title: 'Certificates — VoltQuest', description: 'Earn and verify skill certificates in electronics, embedded programming, and systems engineering.' },
   '/tutorials': { title: 'Electronics Tutorials — VoltQuest', description: 'Interactive step-by-step breadboard, microcontroller, and sensor tutorials.' },
   '/courses': { title: 'Engineering Courses — VoltQuest', description: 'Hands-on courses in circuits, embedded systems, robotics, high performance computing, and desktop apps.' },
@@ -78,33 +64,9 @@ const STATIC_ROUTES = {
   '/iot-c': { title: 'Embedded C for IoT — VoltQuest', description: 'Low-level C programming, memory constraints, and IoT protocols.' },
   '/excel': { title: 'Microsoft Excel & Data Analytics — VoltQuest', description: 'Formulas, VLOOKUP/XLOOKUP, pivot tables, statistical EDA, and executive dashboards with an in-browser Excel simulator.' },
   '/networking': { title: 'Computer Networking & Network Simulator — VoltQuest', description: 'Subnetting, switching and ARP, VLANs, static and OSPF routing, DHCP, DNS, access lists and NAT, practised in an in-browser network simulator.' },
+  '/label-studio': { title: 'Data Labeling with Label Studio — VoltQuest', description: 'Label text, images, audio, video, time series and LLM data in Label Studio, measure agreement, export YOLO, COCO and CoNLL, train a model and run active learning.' },
   '/avr': { title: 'AVR Assembly & Architecture — VoltQuest', description: 'AVR registers, assembly instructions, timers, and bare-metal programming.' },
 }
-
-const SECTION_PREFIXES = [
-  { prefix: '/tutorials/', catalog: 'tutorials', suffix: ' — Tutorial — VoltQuest' },
-  { prefix: '/courses/', catalog: 'courses', suffix: ' — Course — VoltQuest' },
-  { prefix: '/qt/', catalog: 'qt', suffix: ' — Qt 6 & C++ — VoltQuest' },
-  { prefix: '/winui/', catalog: 'winui', suffix: ' — WinUI 3 — VoltQuest' },
-  { prefix: '/matlab/', catalog: 'matlab', suffix: ' — MATLAB — VoltQuest' },
-  { prefix: '/hpc/', catalog: 'hpc', suffix: ' — HPC — VoltQuest' },
-  { prefix: '/cybersecurity/', catalog: 'cybersecurity', suffix: ' — Cybersecurity — VoltQuest' },
-  { prefix: '/ai-agents/', catalog: 'aiAgents', suffix: ' — AI Agents — VoltQuest' },
-  { prefix: '/computer-architecture/', catalog: 'computerArchitecture', suffix: ' — Computer Architecture — VoltQuest' },
-  { prefix: '/vision/', catalog: 'vision', suffix: ' — Computer Vision — VoltQuest' },
-  { prefix: '/robotics/', catalog: 'robotics', suffix: ' — Robotics — VoltQuest' },
-  { prefix: '/cuda/', catalog: 'cuda', suffix: ' — CUDA — VoltQuest' },
-  { prefix: '/pytorch/', catalog: 'pytorch', suffix: ' — PyTorch — VoltQuest' },
-  { prefix: '/kernel/', catalog: 'kernel', suffix: ' — Kernel — VoltQuest' },
-  { prefix: '/loadbalancer/', catalog: 'loadbalancer', suffix: ' — Load Balancer — VoltQuest' },
-  { prefix: '/distributed/', catalog: 'distributed', suffix: ' — Distributed Systems — VoltQuest' },
-  { prefix: '/kubernetes/', catalog: 'kubernetes', suffix: ' — Kubernetes — VoltQuest' },
-  { prefix: '/game-modding/', catalog: 'gamemodding', suffix: ' — Game Modding — VoltQuest' },
-  { prefix: '/iot-c/', catalog: 'iotC', suffix: ' — Embedded C — VoltQuest' },
-  { prefix: '/excel/', catalog: 'excel', suffix: ' — Microsoft Excel — VoltQuest' },
-  { prefix: '/networking/', catalog: 'networking', suffix: ' — Networking — VoltQuest' },
-  { prefix: '/avr/', catalog: 'avr', suffix: ' — AVR — VoltQuest' },
-]
 
 export function getRouteMetadata(route, catalog, origin = SITE_ORIGIN) {
   const cleanPath = route.split('?')[0].replace(/\/+$/, '') || '/'
@@ -126,11 +88,16 @@ export function getRouteMetadata(route, catalog, origin = SITE_ORIGIN) {
     return { title, description, canonical }
   }
 
-  for (const { prefix, catalog: key, suffix } of SECTION_PREFIXES) {
+  const sections = [
+    { prefix: '/tutorials/', items: catalog?.tutorials, suffix: ' — Tutorial — VoltQuest' },
+    { prefix: '/paths/', items: catalog?.paths, suffix: ' — Learning path — VoltQuest' },
+    ...(catalog?.sections ?? []),
+  ]
+  for (const { prefix, items, suffix } of sections) {
     if (cleanPath.startsWith(prefix)) {
       const rest = cleanPath.slice(prefix.length)
       const id = rest.split('/')[0]
-      const item = catalog?.[key]?.[id]
+      const item = items?.[id]
       const title = item?.title ? `${item.title}${suffix}` : `${id}${suffix}`
       const description = item?.summary ?? item?.description ?? DEFAULT_DESCRIPTION
       return { title, description, canonical }

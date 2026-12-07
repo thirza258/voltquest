@@ -43,3 +43,9 @@ def claim_account(
 ) -> PlayerOut:
     """Attach a username/password to the current guest account."""
     return service.claim_account(body=body, player=player, db=db)
+
+
+@router.post("/me/sign-out-everywhere", response_model=TokenOut)
+def sign_out_everywhere(player: Player = Depends(get_current_player), db: Session = Depends(get_db)) -> TokenOut:
+    """Revoke every existing token for this player; the response carries a new one."""
+    return service.sign_out_everywhere(player=player, db=db)

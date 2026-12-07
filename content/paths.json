@@ -1,0 +1,1236 @@
+{
+  "$comment": "Learning paths and competencies over courses in course-catalog.json. Validated by backend/tests/test_paths.py. Course pages, versions and exams stay where they are; a path only orders courses and decides what counts as done.",
+  "version": 1,
+  "competencies": [
+    {
+      "id": "network-fundamentals",
+      "title": "Network fundamentals",
+      "description": "Network models, LANs and how frames and packets move between hosts.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "net-foundations",
+        "net-switching"
+      ]
+    },
+    {
+      "id": "ip-addressing",
+      "title": "IP addressing",
+      "description": "IPv4 addresses, masks, gateways and address planning.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [
+        "network-fundamentals"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "net-addressing",
+        "net-services"
+      ]
+    },
+    {
+      "id": "subnetting",
+      "title": "Subnetting",
+      "description": "Dividing an address block into subnets and choosing prefix lengths.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [
+        "ip-addressing"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "net-addressing"
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "Routing",
+      "description": "Static routes, inter-VLAN routing and OSPF.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [
+        "ip-addressing"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "net-routing",
+        "net-intervlan",
+        "net-ospf"
+      ]
+    },
+    {
+      "id": "switching",
+      "title": "Switching",
+      "description": "Ethernet switching, ARP, VLANs and trunks.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [
+        "network-fundamentals"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "net-switching",
+        "net-vlans"
+      ]
+    },
+    {
+      "id": "network-security",
+      "title": "Network security",
+      "description": "Filtering and translating traffic at the network edge with ACLs and NAT.",
+      "difficulty": "Advanced",
+      "requiredSkills": [
+        "routing"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "net-acl",
+        "net-nat"
+      ]
+    },
+    {
+      "id": "network-troubleshooting",
+      "title": "Network troubleshooting",
+      "description": "Finding faults by tracing addressing, switching, routing and services step by step.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [
+        "network-fundamentals"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "net-switching",
+        "net-routing",
+        "net-services"
+      ]
+    },
+    {
+      "id": "c-programming",
+      "title": "C programming",
+      "description": "Values, control flow, functions, arrays, strings and memory in C and the C++ sketches use.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "programming-functions",
+        "programming-arrays",
+        "programming-cpp",
+        "iot-c-architecture"
+      ]
+    },
+    {
+      "id": "microcontroller-architecture",
+      "title": "Microcontroller architecture",
+      "description": "Registers, memory, the stack and how a CPU executes stored programs.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "avr-registers",
+        "avr-memory",
+        "computer-cpu",
+        "iot-c-architecture"
+      ]
+    },
+    {
+      "id": "gpio",
+      "title": "GPIO",
+      "description": "Driving and reading pins, from register writes to ADC and PWM.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [
+        "c-programming"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "avr-io",
+        "iot-c-peripherals",
+        "programming-analog"
+      ]
+    },
+    {
+      "id": "sensors-actuators",
+      "title": "Sensors and actuators",
+      "description": "Reading environmental and motion sensors and driving buzzers, servos, motors and relays safely.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "iot-environment",
+        "iot-detection",
+        "iot-actuators",
+        "ee-drivers"
+      ]
+    },
+    {
+      "id": "serial-communication",
+      "title": "Serial communication",
+      "description": "UART, I2C and SPI framing and protocols.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [
+        "c-programming"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "programming-serial",
+        "iot-c-buses"
+      ]
+    },
+    {
+      "id": "embedded-debugging",
+      "title": "Embedded debugging",
+      "description": "Systematic debugging with serial diagnostics, timing evidence and state machines.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [
+        "c-programming"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "programming-serial",
+        "programming-time",
+        "programming-state"
+      ]
+    },
+    {
+      "id": "rtos",
+      "title": "Real-time operating systems",
+      "description": "Tasks, scheduling and synchronisation with FreeRTOS.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [
+        "c-programming"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "iot-c-rtos"
+      ]
+    },
+    {
+      "id": "web-application-security",
+      "title": "Web application security",
+      "description": "Finding and repairing authorization, injection and request-forgery vulnerabilities.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "cyber-http",
+        "cyber-idor",
+        "cyber-auth",
+        "cyber-sql",
+        "cyber-xss",
+        "cyber-path",
+        "cyber-csrf",
+        "cyber-ssrf",
+        "cyber-mass"
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "title": "Deep learning with PyTorch",
+      "description": "Tensors, autograd, models, training loops and evaluation.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "torch-tensors",
+        "torch-autograd",
+        "torch-nn",
+        "torch-training",
+        "torch-data",
+        "torch-classification",
+        "torch-cnn",
+        "torch-eval"
+      ]
+    },
+    {
+      "id": "data-labeling",
+      "title": "Data labeling",
+      "description": "Designing labeling projects and producing consistent, measurable labels.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "ls-foundations",
+        "ls-config",
+        "ls-classification",
+        "ls-ner",
+        "ls-boxes",
+        "ls-quality",
+        "ls-agreement"
+      ]
+    },
+    {
+      "id": "gpu-programming",
+      "title": "GPU programming",
+      "description": "CUDA threads, memory hierarchy, shared memory and reductions.",
+      "difficulty": "Advanced",
+      "requiredSkills": [
+        "c-programming"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "cuda-intro",
+        "cuda-threads",
+        "cuda-memory",
+        "cuda-vectoradd",
+        "cuda-shared",
+        "cuda-reduction"
+      ]
+    },
+    {
+      "id": "parallel-programming",
+      "title": "Parallel programming on CPUs",
+      "description": "OpenMP threads, scheduling, scaling and MPI.",
+      "difficulty": "Advanced",
+      "requiredSkills": [
+        "c-programming"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "hpc-openmp",
+        "hpc-scheduling",
+        "hpc-scaling",
+        "hpc-mpi"
+      ]
+    },
+    {
+      "id": "performance-engineering",
+      "title": "Performance engineering",
+      "description": "Benchmarking, memory locality, tiling and vectorization.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "hpc-benchmarking",
+        "hpc-memory",
+        "hpc-tiling",
+        "hpc-simd"
+      ]
+    },
+    {
+      "id": "digital-logic",
+      "title": "Digital logic and CPU design",
+      "description": "Gates, adders, an ALU, memory and a CPU's datapath and control.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "computer-bits",
+        "computer-gates",
+        "computer-adders",
+        "computer-alu",
+        "computer-memory",
+        "computer-cpu"
+      ]
+    },
+    {
+      "id": "distributed-systems",
+      "title": "Distributed systems",
+      "description": "Clocks, replication, consistency, consensus, partitioning and fault tolerance.",
+      "difficulty": "Advanced",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "ds-foundations",
+        "ds-clocks",
+        "ds-replication",
+        "ds-consistency",
+        "ds-consensus",
+        "ds-partitioning",
+        "ds-faults"
+      ]
+    },
+    {
+      "id": "load-balancing",
+      "title": "Load balancing",
+      "description": "L4 and L7 balancing, algorithms, health checks and proxies.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "lb-fundamentals",
+        "lb-algorithms",
+        "lb-health",
+        "lb-nginx"
+      ]
+    },
+    {
+      "id": "container-orchestration",
+      "title": "Container orchestration",
+      "description": "Running, configuring, exposing and hardening workloads on Kubernetes.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "k8s-architecture",
+        "k8s-pods-workloads",
+        "k8s-config-secrets",
+        "k8s-services-networking",
+        "k8s-ingress-gateway",
+        "k8s-scheduling-resilience"
+      ]
+    },
+    {
+      "id": "robot-motion",
+      "title": "Robot motion and ROS 2",
+      "description": "Differential drive, ROS 2 topics and services, odometry and waypoint control.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "robot-motion",
+        "ros2-topics",
+        "robot-sensors",
+        "ros2-services",
+        "robot-waypoints"
+      ]
+    },
+    {
+      "id": "computer-vision",
+      "title": "Computer vision",
+      "description": "Segmenting, cleaning and measuring objects in images with OpenCV.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "opencv-foundations",
+        "opencv-drone",
+        "opencv-robotics",
+        "opencv-morphology",
+        "opencv-contours"
+      ]
+    },
+    {
+      "id": "spreadsheet-analytics",
+      "title": "Spreadsheet analytics",
+      "description": "Formulas, lookups, cleaning, pivot tables, charts and descriptive statistics.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "excel-foundations",
+        "excel-lookups",
+        "excel-conditional-aggregation",
+        "excel-data-wrangling",
+        "excel-pivot-tables",
+        "excel-charts-visualization",
+        "excel-statistical-analysis"
+      ]
+    },
+    {
+      "id": "numerical-computing",
+      "title": "Numerical computing",
+      "description": "Arrays, linear systems, data and curve fitting in MATLAB.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server.",
+      "masteryThreshold": 80,
+      "courses": [
+        "matlab-arrays",
+        "matlab-programming",
+        "matlab-linear-algebra",
+        "matlab-data",
+        "matlab-fitting"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "version": 1,
+      "id": "embedded-systems",
+      "title": "Embedded Systems Engineer",
+      "category": "Electronics & Embedded",
+      "summary": "From complete circuits and C to bus drivers, an RTOS and production edge firmware.",
+      "introduction": "This path joins the electronics, programming, embedded C and AVR courses into one route. It starts with circuits and C, then connects them through analog input, timing and serial debugging on Arduino and ESP32, and ends with register-level drivers, buses and FreeRTOS in C. Every course keeps its own lessons, labs and exam; the path decides the order and what counts as done.",
+      "objectives": [
+        "Size resistors, drivers and signal paths for a microcontroller project and check them by measurement.",
+        "Write structured C/C++ firmware with non-blocking timing, state machines and serial diagnostics.",
+        "Drive peripherals through registers and talk to devices over UART, I2C and SPI.",
+        "Organise firmware into RTOS tasks and design a production edge firmware suite."
+      ],
+      "modules": [
+        {
+          "id": "circuits",
+          "title": "Circuits you can measure",
+          "summary": "Voltage, current, Ohm's law, power, measurement, capacitors, drivers, signals and logic levels.",
+          "courses": [
+            "ee-circuits",
+            "ee-ohms-law",
+            "ee-networks",
+            "ee-power",
+            "ee-measurement",
+            "ee-capacitors",
+            "ee-drivers",
+            "ee-signals",
+            "ee-logic"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "c-programming",
+          "title": "C and C++ for microcontrollers",
+          "summary": "Values, decisions, functions, arrays and the C++ a sketch actually uses.",
+          "courses": [
+            "programming-start",
+            "programming-numbers",
+            "programming-decisions",
+            "programming-functions",
+            "programming-arrays",
+            "programming-cpp"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "io-timing",
+          "title": "Inputs, outputs and timing",
+          "summary": "ADC and PWM, non-blocking timing, serial protocols with systematic debugging, and state machines.",
+          "courses": [
+            "programming-analog",
+            "programming-time",
+            "programming-serial",
+            "programming-state"
+          ],
+          "requires": [
+            "circuits",
+            "c-programming"
+          ],
+          "optional": false
+        },
+        {
+          "id": "avr",
+          "title": "Inside the microcontroller (optional)",
+          "summary": "AVR registers, the status register, branches, memory, the stack and I/O ports in assembly.",
+          "courses": [
+            "avr-registers",
+            "avr-arithmetic",
+            "avr-logic-bits",
+            "avr-branches",
+            "avr-memory",
+            "avr-io"
+          ],
+          "requires": [
+            "c-programming"
+          ],
+          "optional": true
+        },
+        {
+          "id": "embedded-c",
+          "title": "Embedded C drivers and an RTOS",
+          "summary": "System architecture, register-level peripheral drivers, UART/I2C/SPI and FreeRTOS tasks.",
+          "courses": [
+            "iot-c-architecture",
+            "iot-c-peripherals",
+            "iot-c-buses",
+            "iot-c-rtos"
+          ],
+          "requires": [
+            "io-timing"
+          ],
+          "optional": false
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "Architect a production edge IoT firmware suite.",
+          "courses": [
+            "iot-c-capstone"
+          ],
+          "requires": [
+            "embedded-c"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "robotics-autonomy",
+        "hpc-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "network-engineer",
+      "title": "Network Engineer",
+      "category": "Networking",
+      "summary": "Build and troubleshoot switched and routed networks, then secure the edge with ACLs and NAT.",
+      "introduction": "The networking courses run in VoltQuest's network simulator, a teaching model of PCs, switches and routers with a router-style command line. This path orders them from a first LAN through subnetting, switching, VLANs and routing to network services and edge security, with an optional look at the web applications those networks carry.",
+      "objectives": [
+        "Plan IPv4 addressing and subnets for a small organisation.",
+        "Configure switching, VLANs, trunks and inter-VLAN routing and verify each step.",
+        "Route with static routes and OSPF and trace a packet hop by hop.",
+        "Provide DHCP and DNS and secure a branch with ACLs, NAT and PAT."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Network foundations",
+          "summary": "Network models, a first LAN, IPv4 addressing and subnetting.",
+          "courses": [
+            "net-foundations",
+            "net-addressing"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "switching",
+          "title": "Switching",
+          "summary": "Ethernet switching, ARP, VLANs and 802.1Q trunks.",
+          "courses": [
+            "net-switching",
+            "net-vlans"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "routing",
+          "title": "Routing",
+          "summary": "Static routes, inter-VLAN routing and OSPF.",
+          "courses": [
+            "net-routing",
+            "net-intervlan",
+            "net-ospf"
+          ],
+          "requires": [
+            "switching"
+          ],
+          "optional": false
+        },
+        {
+          "id": "services-security",
+          "title": "Services and edge security",
+          "summary": "DHCP and DNS services and access control lists.",
+          "courses": [
+            "net-services",
+            "net-acl"
+          ],
+          "requires": [
+            "routing"
+          ],
+          "optional": false
+        },
+        {
+          "id": "web-security",
+          "title": "What the network carries (optional)",
+          "summary": "Read HTTP and find broken authorization in a web application.",
+          "courses": [
+            "cyber-http",
+            "cyber-idor",
+            "cyber-auth"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "NAT and PAT, and a secure branch office built end to end.",
+          "courses": [
+            "net-nat"
+          ],
+          "requires": [
+            "services-security"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "security-engineer",
+        "cloud-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "ml-engineer",
+      "title": "Machine Learning Engineer",
+      "category": "AI & Data",
+      "summary": "Label data well, train and evaluate PyTorch models, and turn labeled datasets into trained models.",
+      "introduction": "Models are only as good as their data. This path pairs the PyTorch courses with the Label Studio data-labeling courses: you learn tensors, training loops and evaluation, how to design labeling projects and measure label quality, and how to export datasets and train from them. The PyTorch and Label Studio labs run on your own machine; the courses give the code and the expected results.",
+      "objectives": [
+        "Build, train and evaluate PyTorch models, from linear regression to a CNN.",
+        "Design labeling schemas and guidelines and configure Label Studio projects for text, images and media.",
+        "Measure annotation quality and agreement before training.",
+        "Export a labeled dataset and train and evaluate a model from it."
+      ],
+      "modules": [
+        {
+          "id": "pytorch-foundations",
+          "title": "PyTorch foundations",
+          "summary": "Tensors, autograd, nn.Module, the training loop and data loading.",
+          "courses": [
+            "torch-tensors",
+            "torch-autograd",
+            "torch-nn",
+            "torch-training",
+            "torch-data"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "models",
+          "title": "Models and evaluation",
+          "summary": "Linear regression, an MLP classifier, a CNN, evaluation, saving and inference.",
+          "courses": [
+            "torch-linreg",
+            "torch-classification",
+            "torch-cnn",
+            "torch-eval"
+          ],
+          "requires": [
+            "pytorch-foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "labeling",
+          "title": "Labeling projects",
+          "summary": "Labels, schemas and guidelines; installing Label Studio; import, configuration and classification.",
+          "courses": [
+            "ls-foundations",
+            "ls-install",
+            "ls-import",
+            "ls-config",
+            "ls-classification"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "label-types-quality",
+          "title": "Label types and quality",
+          "summary": "Entities, boxes, segmentation, media and LLM data, then review workflows and agreement.",
+          "courses": [
+            "ls-ner",
+            "ls-boxes",
+            "ls-segmentation",
+            "ls-media",
+            "ls-llm",
+            "ls-quality",
+            "ls-agreement"
+          ],
+          "requires": [
+            "labeling"
+          ],
+          "optional": false
+        },
+        {
+          "id": "datasets",
+          "title": "From labels to a trained model",
+          "summary": "Production storage, export formats and training a model from your labels.",
+          "courses": [
+            "ls-production",
+            "ls-export",
+            "ls-training"
+          ],
+          "requires": [
+            "label-types-quality"
+          ],
+          "optional": false
+        },
+        {
+          "id": "gpu",
+          "title": "GPU acceleration (optional)",
+          "summary": "The CUDA programming model, threads, memory and a first kernel.",
+          "courses": [
+            "cuda-intro",
+            "cuda-threads",
+            "cuda-memory",
+            "cuda-vectoradd"
+          ],
+          "requires": [
+            "models"
+          ],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "Build and train a full machine learning model.",
+          "courses": [
+            "torch-capstone"
+          ],
+          "requires": [
+            "models",
+            "datasets"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "hpc-engineer",
+        "robotics-autonomy"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "cloud-engineer",
+      "title": "Cloud & Distributed Systems Engineer",
+      "category": "Cloud & Systems",
+      "summary": "Reason about failure and consistency, balance traffic, and run resilient workloads on Kubernetes.",
+      "introduction": "This path combines the distributed-systems, load-balancing and Kubernetes courses. The distributed-systems programs are small Python simulations; the load-balancing and Kubernetes labs run on your own Docker or cluster. You move from clocks, replication and consistency to NGINX and HAProxy, then to Kubernetes workloads, networking and resilience.",
+      "objectives": [
+        "Explain replication, quorums, consistency models and consensus, and their failure modes.",
+        "Configure L4 and L7 load balancing with health checks and session affinity.",
+        "Deploy, configure and expose workloads on Kubernetes.",
+        "Design for partitions, retries, scheduling and failure, and build a sharded replicated store."
+      ],
+      "modules": [
+        {
+          "id": "ds-foundations",
+          "title": "Distributed systems foundations",
+          "summary": "Failure and fallacies, logical and vector clocks, replication and consistency.",
+          "courses": [
+            "ds-foundations",
+            "ds-clocks",
+            "ds-replication",
+            "ds-consistency"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "load-balancing",
+          "title": "Load balancing",
+          "summary": "L4 and L7, algorithms and affinity, health checks, and NGINX upstreams.",
+          "courses": [
+            "lb-fundamentals",
+            "lb-algorithms",
+            "lb-health",
+            "lb-nginx"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "kubernetes",
+          "title": "Kubernetes workloads",
+          "summary": "Architecture, Pods and Deployments, configuration and secrets, Services and Ingress.",
+          "courses": [
+            "k8s-architecture",
+            "k8s-pods-workloads",
+            "k8s-config-secrets",
+            "k8s-services-networking",
+            "k8s-ingress-gateway"
+          ],
+          "requires": [
+            "load-balancing"
+          ],
+          "optional": false
+        },
+        {
+          "id": "resilience",
+          "title": "Resilience at scale",
+          "summary": "Partitioning, fault tolerance, consensus, scheduling and probes, and Services with MetalLB.",
+          "courses": [
+            "ds-partitioning",
+            "ds-faults",
+            "ds-consensus",
+            "k8s-scheduling-resilience",
+            "lb-kubernetes"
+          ],
+          "requires": [
+            "ds-foundations",
+            "kubernetes"
+          ],
+          "optional": false
+        },
+        {
+          "id": "capstone",
+          "title": "Capstones",
+          "summary": "A production Kubernetes capstone and a sharded, replicated key-value store.",
+          "courses": [
+            "k8s-capstone",
+            "ds-capstone"
+          ],
+          "requires": [
+            "resilience"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "security-engineer",
+        "hpc-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "robotics-autonomy",
+      "title": "Robotics & Vision Autonomy",
+      "category": "Robotics",
+      "summary": "Robot motion and ROS 2 messaging plus OpenCV perception, joined in a vision-to-robot capstone.",
+      "introduction": "The robotics courses use VoltQuest's differential-drive simulator and model ROS 2 concepts in the browser; the vision courses run real OpenCV on generated scenes. This path starts with circuits and IoT basics, then teaches motion, topics, sensors, services and waypoints alongside image segmentation, edges and contours, and ends by connecting vision to robots and drones.",
+      "objectives": [
+        "Model differential-drive motion and command a robot to waypoints with feedback.",
+        "Use ROS 2 topics, messages, frames and services.",
+        "Segment, clean and measure objects in camera images with OpenCV.",
+        "Connect a vision result to robot and drone behaviour."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Circuits and IoT basics",
+          "summary": "Complete circuits and a first connected IoT device.",
+          "courses": [
+            "ee-circuits",
+            "iot-foundations"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "motion",
+          "title": "Robot motion with ROS 2",
+          "summary": "Differential drive, nodes and topics, sensor messages and odometry, services and waypoint actions.",
+          "courses": [
+            "robot-motion",
+            "ros2-topics",
+            "robot-sensors",
+            "ros2-services",
+            "robot-waypoints"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "vision",
+          "title": "Computer vision",
+          "summary": "OpenCV fundamentals, color segmentation, edges, morphology and contours.",
+          "courses": [
+            "opencv-foundations",
+            "opencv-drone",
+            "opencv-robotics",
+            "opencv-morphology",
+            "opencv-contours"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "Connect vision, IoT, drones and robotics.",
+          "courses": [
+            "vision-integration"
+          ],
+          "requires": [
+            "motion",
+            "vision"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "embedded-systems",
+        "ml-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "security-engineer",
+      "title": "Application & Network Security",
+      "category": "Security",
+      "summary": "Understand the networks you defend, find and fix web vulnerabilities, and control traffic at the edge.",
+      "introduction": "The cybersecurity courses use deliberately vulnerable local request labs and investigation notebooks; nothing attacks a real system. This path pairs them with the networking courses so that web authorization, injection and request-forgery defenses sit next to addressing, routing, ACLs and NAT, and adds the professional duties that come with security work.",
+      "objectives": [
+        "Map a web application's requests and find broken authorization and session handling.",
+        "Find and repair SQL injection, XSS, path traversal, CSRF, SSRF and mass assignment.",
+        "Restrict traffic with ACLs and NAT on a routed network.",
+        "Investigate and harden a complete application."
+      ],
+      "modules": [
+        {
+          "id": "networks",
+          "title": "Networks you defend",
+          "summary": "Network models, addressing, switching and routing.",
+          "courses": [
+            "net-foundations",
+            "net-addressing",
+            "net-switching",
+            "net-routing"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "web-security",
+          "title": "Web application security",
+          "summary": "HTTP, object authorization, sessions, SQL injection and XSS.",
+          "courses": [
+            "cyber-http",
+            "cyber-idor",
+            "cyber-auth",
+            "cyber-sql",
+            "cyber-xss"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "advanced-web",
+          "title": "Advanced web attacks",
+          "summary": "Path traversal, CSRF, SSRF and mass assignment.",
+          "courses": [
+            "cyber-path",
+            "cyber-csrf",
+            "cyber-ssrf",
+            "cyber-mass"
+          ],
+          "requires": [
+            "web-security"
+          ],
+          "optional": false
+        },
+        {
+          "id": "network-controls",
+          "title": "Network controls",
+          "summary": "Access control lists, NAT and PAT.",
+          "courses": [
+            "net-acl",
+            "net-nat"
+          ],
+          "requires": [
+            "networks"
+          ],
+          "optional": false
+        },
+        {
+          "id": "ethics",
+          "title": "Security as a professional duty (optional)",
+          "summary": "Risk, duty to users, privacy and security as obligations.",
+          "courses": [
+            "ethics-foundations",
+            "ethics-risk",
+            "ethics-users",
+            "ethics-privacy",
+            "ethics-security"
+          ],
+          "requires": [],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "Investigate and harden VoltShop.",
+          "courses": [
+            "cyber-capstone"
+          ],
+          "requires": [
+            "advanced-web",
+            "network-controls"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "network-engineer",
+        "cloud-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "hpc-engineer",
+      "title": "High-Performance Computing Engineer",
+      "category": "Computing",
+      "summary": "From logic gates and a CPU to cache-aware C, OpenMP, MPI and CUDA kernels.",
+      "introduction": "Performance work starts with knowing what the machine does. This path takes you from bits, gates and a stored-program CPU to measured, cache-aware C and C++, then to OpenMP and MPI on CPUs and CUDA on GPUs. The HPC examples are real C/C++ compiled during authoring; CUDA programs need your own NVIDIA GPU to run.",
+      "objectives": [
+        "Explain how a CPU's datapath, memory and control execute a program.",
+        "Benchmark honestly and improve locality, tiling and vectorization.",
+        "Parallelise with OpenMP and MPI and reason about scaling.",
+        "Write and tune CUDA kernels with shared memory and reductions."
+      ],
+      "modules": [
+        {
+          "id": "computer",
+          "title": "How computers compute",
+          "summary": "Bits and buses, gates, adders, an ALU, memory and a CPU.",
+          "courses": [
+            "computer-bits",
+            "computer-gates",
+            "computer-adders",
+            "computer-alu",
+            "computer-memory",
+            "computer-cpu"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "performance-c",
+          "title": "Performance-aware C and C++",
+          "summary": "Correctness, benchmarking, memory locality, tiling and SIMD.",
+          "courses": [
+            "hpc-correctness",
+            "hpc-benchmarking",
+            "hpc-memory",
+            "hpc-tiling",
+            "hpc-simd"
+          ],
+          "requires": [
+            "computer"
+          ],
+          "optional": false
+        },
+        {
+          "id": "parallel-cpu",
+          "title": "Parallel CPUs",
+          "summary": "OpenMP, scheduling and load balance, scaling and Roofline, MPI.",
+          "courses": [
+            "hpc-openmp",
+            "hpc-scheduling",
+            "hpc-scaling",
+            "hpc-mpi"
+          ],
+          "requires": [
+            "performance-c"
+          ],
+          "optional": false
+        },
+        {
+          "id": "gpu",
+          "title": "GPU programming",
+          "summary": "The CUDA model, threads, memory, grid-stride loops, shared memory and reductions.",
+          "courses": [
+            "cuda-intro",
+            "cuda-threads",
+            "cuda-memory",
+            "cuda-vectoradd",
+            "cuda-shared",
+            "cuda-reduction"
+          ],
+          "requires": [
+            "performance-c"
+          ],
+          "optional": false
+        },
+        {
+          "id": "capstone",
+          "title": "Capstones",
+          "summary": "A verified distributed stencil and a tuned, verified CUDA kernel.",
+          "courses": [
+            "hpc-capstone",
+            "cuda-capstone"
+          ],
+          "requires": [
+            "parallel-cpu",
+            "gpu"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "ml-engineer",
+        "cloud-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "data-analyst",
+      "title": "Data Analyst",
+      "category": "AI & Data",
+      "summary": "Clean, summarise and visualise data in spreadsheets, with an optional numerical track in MATLAB.",
+      "introduction": "The Excel courses run in VoltQuest's spreadsheet simulator, and the MATLAB courses in its numerical script environment; both are teaching subsets of the real tools. This path goes from formulas and lookups through cleaning, pivot tables, dashboards and descriptive statistics to an analytics capstone, with MATLAB as an optional route into linear algebra and curve fitting.",
+      "objectives": [
+        "Write reliable formulas, lookups and conditional aggregations.",
+        "Clean, validate and deduplicate messy data.",
+        "Summarise data with pivot tables and communicate it in charts and dashboards.",
+        "Describe a dataset statistically and present an analysis end to end."
+      ],
+      "modules": [
+        {
+          "id": "excel-basics",
+          "title": "Spreadsheet foundations",
+          "summary": "Grid coordinates, core formulas, logical and text functions, lookups.",
+          "courses": [
+            "excel-foundations",
+            "excel-logical-text",
+            "excel-lookups"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "analysis",
+          "title": "Analysis and reporting",
+          "summary": "Conditional aggregation, dates, data wrangling, pivot tables, charts and descriptive statistics.",
+          "courses": [
+            "excel-conditional-aggregation",
+            "excel-dates-times",
+            "excel-data-wrangling",
+            "excel-pivot-tables",
+            "excel-charts-visualization",
+            "excel-statistical-analysis"
+          ],
+          "requires": [
+            "excel-basics"
+          ],
+          "optional": false
+        },
+        {
+          "id": "matlab",
+          "title": "Numerical analysis with MATLAB (optional)",
+          "summary": "Arrays, functions, plots, linear systems, data import and curve fitting.",
+          "courses": [
+            "matlab-start",
+            "matlab-arrays",
+            "matlab-math",
+            "matlab-programming",
+            "matlab-plots",
+            "matlab-linear-algebra",
+            "matlab-data",
+            "matlab-fitting"
+          ],
+          "requires": [],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "An enterprise data analytics capstone.",
+          "courses": [
+            "excel-analytics-capstone"
+          ],
+          "requires": [
+            "analysis"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "ml-engineer"
+      ]
+    }
+  ]
+}

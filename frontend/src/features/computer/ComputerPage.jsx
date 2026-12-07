@@ -1,7 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
-import { readCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, useCourseProgressUpdates } from '../courses/progress.js'
 import CourseRewards from '../courses/CourseRewards.jsx'
 import { COMPUTER_COURSES, fieldClass, linkClass, panelClass } from './project.js'
 import SandboxBenchLayout from '../sandbox/SandboxBenchLayout.jsx'
@@ -11,6 +11,7 @@ import AvrPage from './AvrPage.jsx'
 
 function ComputerHub() {
   const { t } = useI18n(), [params, setParams] = useSearchParams()
+  useCourseProgressUpdates()
   const query = params.get('q') ?? '', stage = params.get('stage') ?? ''
   const progress = Object.fromEntries(COMPUTER_COURSES.map(course => [course.id, readCourseProgress(course)]))
   const passed = COMPUTER_COURSES.filter(course => progress[course.id].bestPercent >= 80), next = COMPUTER_COURSES.find(course => !passed.includes(course)) ?? COMPUTER_COURSES[0]

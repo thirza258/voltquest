@@ -1,3 +1,4 @@
+import { metricsValues, trackById } from '../../content/tracks.js'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import {
@@ -13,6 +14,7 @@ import {
   Network,
   Shield,
   Table,
+  Tags,
   Zap,
 } from 'lucide-react'
 import { Badge } from '../../ui/index.js'
@@ -30,6 +32,7 @@ const ICONS = {
   Eye,
   Network,
   Table,
+  Tags,
 }
 
 const TONE_CLASSES = {
@@ -43,6 +46,7 @@ const TONE_CLASSES = {
   purple: { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200', ring: 'focus:ring-purple-500' },
   cyan: { bg: 'bg-cyan-50', text: 'text-cyan-700', border: 'border-cyan-200', ring: 'focus:ring-cyan-500' },
   sky: { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200', ring: 'focus:ring-sky-500' },
+  fuchsia: { bg: 'bg-fuchsia-50', text: 'text-fuchsia-700', border: 'border-fuchsia-200', ring: 'focus:ring-fuchsia-500' },
 }
 
 export default function CourseTrackCard({ course }) {
@@ -61,7 +65,7 @@ export default function CourseTrackCard({ course }) {
             </span>
             <Badge tone="brand">{t(course.category)}</Badge>
           </div>
-          <span className="text-xs font-medium text-slate-500">{t(course.metrics)}</span>
+          <span className="text-xs font-medium text-slate-500">{t(course.metrics, metricsValues(trackById(course.id)))}</span>
         </div>
 
         {/* Card Title & Summary */}

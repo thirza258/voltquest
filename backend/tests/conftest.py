@@ -141,16 +141,25 @@ def content_dir(tmp_path_factory) -> Path:
     return root
 
 
+@pytest.fixture(autouse=True)
+def frozen_rate_windows(monkeypatch):
+    """Rate-limit windows never roll over mid-test; tests that need time to pass move ``clock[0]``."""
+    from app.services import rate_limits
+
+    clock = [1_800_000_000]
+    monkeypatch.setattr(rate_limits, "_now", lambda: clock[0])
+    return clock
+
+
 @pytest.fixture()
 def database_schema(content_dir):
     """A fresh in-memory schema shared by HTTP and service tests."""
-    from app.db.base import Base
-    from app.db.session import create_all, engine
+    from app.db.session import create_all, drop_all
 
-    Base.metadata.drop_all(bind=engine)
+    drop_all()
     create_all()
     yield
-    Base.metadata.drop_all(bind=engine)
+    drop_all()
 
 
 @pytest.fixture()

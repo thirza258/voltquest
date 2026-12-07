@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from app.db.models import AgentAccess, Player, utcnow
 from app.domain.errors import AuthenticationFailed, InvalidOperation
+from app.services import audit
 
 
 def aware(value):
@@ -22,6 +23,7 @@ def issue(player, db):
     record.token_hash = sha256(token.encode()).hexdigest()
     record.expires_at = utcnow() + timedelta(days=30)
     db.add(record)
+    audit.record(db, "mcp.token_created", actor_id=player.id, target_type="player", target_id=player.id)
     db.commit()
     return {"token": token, "expires_at": aware(record.expires_at).isoformat()}
 
@@ -36,6 +38,7 @@ def revoke(player, db):
     record = db.get(AgentAccess, player.id)
     if record:
         db.delete(record)
+        audit.record(db, "mcp.token_revoked", actor_id=player.id, target_type="player", target_id=player.id)
         db.commit()
 
 
