@@ -1,10 +1,35 @@
 # PRD implementation verification
 
 The platform PRD ("VoltQuest — Complete Engineering Learning Platform", phases P0–P2) is audited
-requirement by requirement in [PLATFORM_PRD_AUDIT.md](PLATFORM_PRD_AUDIT.md). After Phase 1 steps 1–5
-(2026-12-07): 772 requirements; 278 verified, 32 insufficiently tested, 148 incomplete, 208 not
-implemented, 101 blocked, 5 not applicable (snapshot before them: 211 verified). The entries below
+requirement by requirement in [PLATFORM_PRD_AUDIT.md](PLATFORM_PRD_AUDIT.md). After Phase 1 steps 1–6
+(2026-12-07): 772 requirements; 296 verified, 33 insufficiently tested, 138 incomplete, 205 not
+implemented, 95 blocked, 5 not applicable (snapshot before them: 211 verified). The entries below
 record what each request delivered.
+
+### Platform PRD Phase 1, step 6: global search (2026-12-07)
+
+| PRD item | Implementation | Evidence |
+| --- | --- | --- |
+| VQ-009 sources (§3.3 R1–R5, R7) | `/api/search` over learning paths, the 28 competencies (as topics), all 289 catalogue courses, tutorials and campaign levels (in-memory index from `content/`), plus published projects and live discussions (queried live) | `backend/tests/test_search.py` |
+| Search capabilities (§3.3 SC1–SC8) | Every query word must match; relevance and recent sorting; type, difficulty and category filters with counts; title suggestions; learning-path recommendations when nothing matches; limit/offset pagination | `backend/tests/test_search.py`, `frontend/src/features/search/search.test.jsx` |
+| Visibility (§3.3 AC2, AC3) | Only `is_public` projects and live discussions under the community rule; a withdrawn opening post is never matched; exam questions, answers and level solutions are never indexed | `backend/tests/test_search.py`, `make check-postgres` (case 6) |
+| Links and refresh (§3.3 AC1, AC5) | Every result URL is an app route (competencies open at `/paths/{path}#competency-{id}`); the index rebuilds from `content/` after a cache clear or restart without writing to it | `backend/tests/test_search.py` |
+| Interface (§3.3 AC4) | `/search` with address-driven state, header link (section menu on phones), Indonesian interface strings | `frontend/src/features/search/search.test.jsx`; manual Chromium check at 375–1280 px |
+
+**Limits:**
+- Matching is word-prefix over content and substring `LIKE` over projects and discussions, so a query
+  can match community text mid-word; accents are ignored in content but not in the database. No
+  stemming, synonyms or typo tolerance.
+- Course, path and lesson text is English: Indonesian queries rarely match. Only the interface is translated.
+- Each community type ranks its 530 most recent matches; an older, better-matching project or
+  discussion beyond that window is counted in `total` but not shown. Pages stop at offset 480 (the
+  interface pages the first 500 results).
+- `docs/*.md` (3.3-R6), learning-map topics and the MATLAB function reference are not indexed.
+- The content index is rebuilt only on restart or `catalog.clear_cache()`, not when files change
+  under a running server; there is no background indexing job (11.5-R5).
+- 120 searches per minute per client address; clients behind one address share it.
+- Mobile and desktop were checked by hand, not by an automated browser test: the search flow at 375 and
+  1280 px, header and page overflow at 320, 375, 640, 700, 768, 800, 900, 1024 and 1280 px. At 320 px the app header overflows by 35 px on every page; that predates search.
 
 ### Platform PRD Phase 1, step 5: learning paths and competencies (2026-12-07)
 

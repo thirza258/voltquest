@@ -998,3 +998,47 @@ Frontend: `features/paths/` — `PathsPage` (`/paths`), `PathPage` (`/paths/:pat
 `YourCompetencies` (also on `/profile`). Status comes only from the API; `pathsModel.js` labels it and
 never re-implements a rule. `PathPage` reloads progress on `vq:course-progress`. The sitemap,
 prerendered metadata and `SeoManager` list `/paths` and each path when `paths.json` has paths.
+
+## 36. Global search (2026-12-07)
+
+`GET /api/search` and `GET /api/search/suggest` (API.md "Global search") search public material only.
+`services/search.py` holds the rules; `domain/search.py` holds the pure text functions.
+
+Sources:
+- **Content index** (in memory, one per content directory): learning paths (title, summary, introduction,
+  objectives, module titles and summaries), competencies as `topic` (title, description, assessment
+  criteria, related course titles; each links to its first path containing one of its courses at
+  `/paths/{path}#competency-{id}`), catalogue courses (title, summary, track, lesson titles, outcomes,
+  lesson text), tutorials (title, summary, concepts, challenge, steps) and campaign levels in world order
+  (title, summary, concepts). Exam and practice questions, answers, explanations and level solutions are
+  never read into the index. The index is derived data: it is built on the first search after start-up
+  and rebuilt after `catalog.clear_cache()` (which also clears the paths and search caches); it never
+  writes to `content/`.
+- **Database, on every search**: projects with `is_public` and a `share_slug`, and discussions in
+  `community.LIVE_THREADS` (not withdrawn, or withdrawn with replies). A withdrawn opening post is never
+  matched and its summary is empty — the same `community.thread_text_matches` rule as the community
+  search, so the two cannot disagree. Private projects, player data and AI conversations are not searched.
+
+Matching and ranking:
+- Text is normalised to lowercase ASCII words (`[a-z0-9]+` plus trailing `+`/`#`, so `C++` and `C#`
+  survive). A query keeps its first 8 distinct words, each cut to 40 characters; every word must match.
+- Content: a word matches the start of a word. Points: whole title word 12, title word prefix 9,
+  keyword prefix 4, body prefix 1; the whole query as a phrase in the title +15, at the start of the
+  title +5. Ties go by type (path, course, topic, tutorial, level, project, thread), then content order.
+- Database: each word is a `LIKE` on `lower(column)` with `%`, `_` and `\` escaped, so it matches
+  anywhere in the text and keeps accents. Matched rows are ordered with the same scoring (at least 1
+  point). Each community type contributes its 530 most recent matches (`MAX_OFFSET + MAX_LIMIT`) to the
+  ranking; `total` and the facets use SQL counts.
+- `sort=recent` puts dated results (projects, discussions) first, newest first, then relevance.
+- A difficulty filter leaves out community results (they have no difficulty). Facets count with every
+  filter except their own. With no results, up to six learning paths are recommended.
+
+Limits: 120 searches per client address per minute (`rate_limits.SEARCH`, shared across workers, no
+overall cap); suggestions read the content index only and are not limited. Offsets stop at 480 with
+at most 50 per page, so the first 530 results can be paged (the interface pages the first 500).
+
+Frontend: `features/search/` — `SearchPage` (`/search`) keeps the query, types, difficulty, category,
+sort and page in the address; typing updates it after 350 ms. Suggestions are plain links. The header
+links to `/search` from 640 px; below that it is an entry in the section menu. `/search` is in
+`robots.txt` `Disallow` and not in the sitemap (its results are pages that are). `PathPage` gives each
+competency an `id="competency-{id}"` anchor, scrolls to it and opens its details.

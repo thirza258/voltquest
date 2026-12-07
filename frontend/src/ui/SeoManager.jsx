@@ -10,6 +10,7 @@ const HUB_TITLES = {
   '/campaign': 'Campaign Mode — VoltQuest',
   '/certificates': 'Certificates — VoltQuest',
   '/paths': 'Learning Paths — VoltQuest',
+  '/search': 'Search — VoltQuest',
   '/tutorials': 'Electronics Tutorials — VoltQuest',
   '/courses': 'Engineering Courses — VoltQuest',
   '/sandbox': 'Electronics & Systems Sandbox — VoltQuest',

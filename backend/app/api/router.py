@@ -18,6 +18,7 @@ from app.api.routes import (
     progress,
     projects,
     quests,
+    search,
     showcase,
     tutorials,
 )
@@ -32,6 +33,7 @@ for router in (
     course_progress.router,
     paths.router,
     paths.competencies_router,
+    search.router,
     certificates.router,
     community.router,
     players.router,

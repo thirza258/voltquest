@@ -176,6 +176,43 @@ numeric output, command dispatch and LED state transitions on all four C++ board
 
 ## 3. Completed in this continuation
 
+### Platform PRD Phase 1, step 6: global search (2026-12-07)
+
+Step 6 of `docs/PLATFORM_PRD_AUDIT.md` "Phase 1 plan" (VQ-009, PRD §3.3; CONTRACTS §36). Uncommitted
+until the user asks. The audit now counts 296 of 772 requirements verified (278 after step 5).
+
+- **Backend.** `domain/search.py` (normalise, query words, `LIKE` escaping, scoring) and
+  `services/search.py`: an in-memory content index (paths, competencies as `topic`, catalogue courses,
+  tutorials, campaign levels; no exam questions, answers or level solutions) plus live queries over
+  `is_public` projects and `community.LIVE_THREADS`. `community.thread_text_matches` is now shared by
+  the community and global searches, and community search escapes `%`/`_`. `catalog.clear_cache()`
+  also clears the paths and search caches. `rate_limits.SEARCH`: 120 per client address per minute.
+- **API.** `GET /api/search` (q, repeated `type`, difficulty, category, sort, limit ≤ 50, offset ≤ 480;
+  facets exclude their own filter; learning paths recommended when nothing matches) and
+  `GET /api/search/suggest` (content titles only, not limited).
+- **Frontend.** `features/search/` (`/search`, state in the address, 350 ms typing debounce, suggestion
+  links, type chips, difficulty/category/sort selects, pagination, rate-limit message). The header
+  links to it from 640 px (`sm`); below that "Search" is an entry in the section menu, and from 768 to
+  1023 px the "VoltQuest" wordmark is hidden so the header fits. `PathPage` competency cards have
+  `competency-{id}` anchors that scroll into view and open. 32 Indonesian strings; `/search` is
+  disallowed in `robots.txt`. `api/client.js` `buildQuery` repeats array parameters.
+- **PostgreSQL.** `backend/scripts/verify_postgres.py` case 6 runs the search SQL on PostgreSQL 16
+  (lowered `LIKE`, escapes, visibility, category facet).
+
+**Verification:** full `scripts/check.sh` — **128 files, 1,991 frontend tests pass**; after it a search regression test was added (a shared `page` survives the typing pause) and the full frontend suite rerun: **1,992 pass**; ESLint clean;
+build succeeds; initial payload **691.6 kB** gzipped; **220 backend tests pass** (17 in `test_search.py`).
+`make check-postgres` passes, including case 6. Real Chromium (scratchpad Playwright) against a live
+uvicorn + `vite preview` on a throwaway SQLite database: `/search`, suggestions, type filter, competency
+anchor scroll-and-open and empty state at 375 and 1280 px; Indonesian strings at 1280 px; a discussion
+result opening its page and a project result reaching `/showcase/{slug}` with its API returning 200 (the
+page itself rejected the placeholder circuit seeded for the check) at 1280 px; header and page overflow
+measured at 320–1280 px, none from 375 px up; no console errors. The 320 px header overflows
+by 35 px on every page, unchanged by this step. Manual in-process latency sample: median 3.7 ms, p95 6 ms.
+
+**Remaining:** Phase 1 is done except documentation search (3.3-R6), an automated browser test for
+3.3-AC4, competency states beyond three, lab/project evidence, placement tests, path-to-path
+prerequisites and a sign-out-everywhere button. Later PRD phases are not started.
+
 ### Platform PRD Phase 1, step 5: learning paths and competencies (2026-12-07)
 
 Step 5 of `docs/PLATFORM_PRD_AUDIT.md` "Phase 1 plan" (VQ-003, VQ-004, VQ-006, VQ-007; CONTRACTS §35).

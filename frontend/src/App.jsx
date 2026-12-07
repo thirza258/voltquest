@@ -37,6 +37,7 @@ const CoursePage = lazy(() => import('./features/courses/CoursePage.jsx'))
 const CertificatesPage = lazy(() => import('./features/courses/CertificatesPage.jsx'))
 const PathsPage = lazy(() => import('./features/paths/PathsPage.jsx'))
 const PathPage = lazy(() => import('./features/paths/PathPage.jsx'))
+const SearchPage = lazy(() => import('./features/search/SearchPage.jsx'))
 const WorkspacePage = lazy(() => import('./features/workspace/WorkspacePage.jsx'))
 const SandboxPage = lazy(() => import('./features/sandbox/SandboxPage.jsx'))
 const CommunityPage = lazy(() => import('./features/community/CommunityPage.jsx'))
@@ -90,6 +91,7 @@ export default function App() {
       <Route path="/courses/:courseId" element={<CoursePage />} />
       <Route path="/paths" element={<PathsPage />} />
       <Route path="/paths/:pathId" element={<PathPage />} />
+      <Route path="/search" element={<SearchPage />} />
       <Route path="/certificates" element={<CertificatesPage />} />
       <Route path="/certificates/:certificateId" element={<CertificatesPage />} />
       <Route path="/computer-architecture" element={<ComputerPage />} />

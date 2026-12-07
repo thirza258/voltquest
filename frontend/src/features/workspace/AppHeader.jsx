@@ -19,6 +19,7 @@ import {
   Power,
   RotateCcw,
   RefreshCw,
+  Search,
   Square,
   User,
   Volume2,
@@ -38,7 +39,7 @@ const NAV_OPTIONS = [
   { value: 'community', label: 'Community' },
 ]
 
-const NAV_PATH = { campaign: '/campaign', tutorials: '/tutorials', sandbox: '/sandbox', showcase: '/showcase', community: '/community' }
+const NAV_PATH = { campaign: '/campaign', tutorials: '/tutorials', sandbox: '/sandbox', showcase: '/showcase', community: '/community', search: '/search' }
 
 /** Which nav segment a pathname belongs to. */
 export function navSectionFor(pathname = '/') {
@@ -48,6 +49,7 @@ export function navSectionFor(pathname = '/') {
   if (pathname.startsWith('/showcase')) return 'showcase'
   if (pathname.startsWith('/community')) return 'community'
   if (pathname.startsWith('/campaign') || pathname.startsWith('/play')) return 'campaign'
+  if (pathname.startsWith('/search')) return 'search'
   return ''
 }
 
@@ -159,7 +161,8 @@ export function AppHeader({
           className="flex items-center gap-2 rounded-md px-1 py-0.5 font-semibold text-ink ring-brand-500 ring-offset-1 focus:outline-none focus-visible:ring-2"
         >
           <LogoMark />
-          <span className="hidden sm:inline">{t("VoltQuest")}</span>
+          {/* 768–1023 px: the segmented row plus the right cluster (search icon included) leave no room for the wordmark. */}
+          <span className="hidden sm:inline md:hidden lg:inline">{t("VoltQuest")}</span>
         </Link>
         {/* Five segments plus the logo and right cluster overflow a 640 px header, so the
             row starts at md:; 640–767 px falls back to the select below, as mobile does. */}
@@ -180,6 +183,8 @@ export function AppHeader({
         >
           <option value="">{t("Home")}</option>
           {NAV_OPTIONS.map((option) => <option key={option.value} value={option.value}>{t(option.label)}</option>)}
+          {/* Below sm: the search icon is hidden (a 375 px header has no room for it), so search lives here. */}
+          <option value="search">{t("Search")}</option>
         </select>
       </div>
 
@@ -187,6 +192,14 @@ export function AppHeader({
 
       <div className="flex shrink-0 items-center gap-1.5">
         {actions}
+        <Link
+          to="/search"
+          aria-label={t("Search")}
+          title={t("Search")}
+          className="hidden h-8 w-8 items-center justify-center rounded-md text-ink-secondary sm:inline-flex ring-brand-500 ring-offset-1 hover:bg-surface-sunken hover:text-ink focus:outline-none focus-visible:ring-2"
+        >
+          <Search size={15} aria-hidden="true" />
+        </Link>
         <LanguageSelect />
 
         {workspaceControls && (

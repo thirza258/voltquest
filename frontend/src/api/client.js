@@ -37,9 +37,12 @@ export function onUnauthorized(listener) {
   return () => unauthorizedListeners.delete(listener)
 }
 
+/** `{ q: 'x', type: ['path', 'course'] }` → `?q=x&type=path&type=course`; empty values are left out. */
 function buildQuery(params) {
   if (!params) return ''
-  const entries = Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== '')
+  const entries = Object.entries(params)
+    .flatMap(([k, v]) => (Array.isArray(v) ? v.map(item => [k, item]) : [[k, v]]))
+    .filter(([, v]) => v !== undefined && v !== null && v !== '')
   if (!entries.length) return ''
   return `?${new URLSearchParams(entries.map(([k, v]) => [k, String(v)])).toString()}`
 }
@@ -138,6 +141,12 @@ export const api = {
     attempt: (courseId, body) => post(`/course-progress/${encodeURIComponent(courseId)}/attempts`, body),
     /** POST /api/course-progress/import { entries } — the browser's vq.courses.v1 record, once per player */
     import: (entries) => post('/course-progress/import', { entries }, { timeoutMs: 20000 }),
+  },
+  search: {
+    /** GET /api/search?q&type(repeated)&difficulty&category&sort&limit&offset → { total, results, facets, recommendations } */
+    query: (params, options = {}) => get('/search', { ...options, query: params }),
+    /** GET /api/search/suggest?q → { suggestions: [{ type, title, url }] } (content titles only) */
+    suggest: (q, options = {}) => get('/search/suggest', { ...options, query: { q } }),
   },
   paths: {
     /** GET /api/paths → { paths: [summary] } */

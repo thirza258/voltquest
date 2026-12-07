@@ -102,8 +102,9 @@ def difficulty_level(course: dict) -> int:
 
 
 def clear_cache() -> None:
-    """Forget loaded content: the catalogue and the learning paths that are validated against it."""
-    from app.services import paths  # paths imports this module
+    """Forget loaded content: the catalogue, the learning paths and the search index built from them."""
+    from app.services import paths, search  # both import this module
 
     load_catalog.cache_clear()
     paths.clear_cache()
+    search.clear_cache()

@@ -323,7 +323,9 @@ def test_enrollments_in_removed_paths_are_skipped(client, courses, guest, monkey
     headers, _ = guest
     client.post(f"/api/paths/{NETWORK}/enrollment", headers=headers)
     content = paths.load_paths(str(CONTENT))
-    monkeypatch.delitem(content["paths"], NETWORK)
+    # A copy: the loaded document is cached and shared, so deleting from it would reorder it for later tests.
+    trimmed = {**content, "paths": {pid: path for pid, path in content["paths"].items() if pid != NETWORK}}
+    monkeypatch.setattr(paths, "_content", lambda: trimmed)
     assert client.get("/api/paths/mine", headers=headers).json() == {"paths": []}
     assert client.get(f"/api/paths/{NETWORK}/progress", headers=headers).status_code == 404
 

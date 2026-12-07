@@ -5,8 +5,8 @@ refer to that working tree and drift as code changes. This document answers PRD 
 requirement in PRD §§3–14 is classified against the repository with evidence. It is the starting
 point for the backlog in PRD §17; it is not a completion report.
 
-**Updated 2026-12-07 after Phase 1 steps 1–5** (catalogue registry, security foundation, migrations,
-server-side course progress, learning paths and competencies): the rows those steps changed were re-classified with new evidence, and
+**Updated 2026-12-07 after Phase 1 steps 1–6** (catalogue registry, security foundation, migrations,
+server-side course progress, learning paths and competencies, global search): the rows those steps changed were re-classified with new evidence, and
 the summary below is recomputed from the tables. [Progress since the snapshot](#progress-since-the-snapshot)
 lists what changed. Other rows still describe the original snapshot.
 
@@ -38,11 +38,11 @@ lists what changed. Other rows still describe the original snapshot.
 
 | Status | Requirements |
 | --- | --- |
-| Implemented and verified | 278 |
-| Implemented, insufficiently tested | 32 |
-| Implemented, incomplete | 148 |
-| Not implemented | 208 |
-| Blocked by a dependency | 101 |
+| Implemented and verified | 296 |
+| Implemented, insufficiently tested | 33 |
+| Implemented, incomplete | 138 |
+| Not implemented | 205 |
+| Blocked by a dependency | 95 |
 | Not applicable | 5 |
 | **Total** | **772** |
 
@@ -50,7 +50,7 @@ lists what changed. Other rows still describe the original snapshot.
 | --- | --- | --- | --- | --- | --- | --- |
 | §3.1 Unified Learning Path System | 39 | 0 | 4 | 2 | 0 | 0 |
 | §3.2 Learner Profile and Progress System | 9 | 1 | 8 | 2 | 1 | 0 |
-| §3.3 Global Search and Discovery | 0 | 0 | 10 | 5 | 5 | 0 |
+| §3.3 Global Search and Discovery | 18 | 1 | 0 | 1 | 0 | 0 |
 | §3.4 Course Catalogue Consistency | 11 | 0 | 0 | 0 | 0 | 0 |
 | §3.5 Platform Security and Reliability Foundation | 14 | 0 | 2 | 0 | 0 | 0 |
 | §4.1 Unified Assessment Engine | 15 | 0 | 10 | 9 | 0 | 0 |
@@ -88,7 +88,7 @@ lists what changed. Other rows still describe the original snapshot.
 | §11.2 Backend Architecture | 4 | 0 | 5 | 4 | 0 | 0 |
 | §11.3 Database Requirements | 4 | 0 | 6 | 9 | 4 | 0 |
 | §11.4 API Requirements | 3 | 1 | 5 | 0 | 0 | 0 |
-| §11.5 Background Processing | 1 | 0 | 0 | 2 | 5 | 0 |
+| §11.5 Background Processing | 1 | 0 | 0 | 3 | 4 | 0 |
 | §11.6 Observability | 1 | 0 | 1 | 5 | 1 | 0 |
 | §12 Security Requirements | 11 | 0 | 5 | 4 | 1 | 5 |
 | §13.1 Unified Navigation | 1 | 2 | 3 | 2 | 2 | 0 |
@@ -159,6 +159,7 @@ lists what changed. Other rows still describe the original snapshot.
     are tested.
 12. **No unified search, notifications, portfolio, analytics, offline mode or AI usage tracking.**
     Community and showcase each have their own search; showcase lists only public projects.
+    *(Global search was added in Phase 1 step 6; the rest of this finding stands.)*
 
 **Strong existing ground:** server-graded, versioned, immutable certificates
 (`backend/app/services/certificates.py`); deterministic simulators with documented limits (circuit DC
@@ -219,7 +220,7 @@ portfolio) are not started.
 | 3. Migrations | Done | `backend/app/db/migrations` (0001 baseline, 0002 security, 0003 course progress, 0004 path enrollments), `app/db/migrate.py`; `tests/test_migrations.py` |
 | 4. Server-side course progress (VQ-005) | Done | `services/course_progress.py`, `/api/course-progress`, `features/courses/progressSync.js`; `tests/test_course_progress.py`, `progressSync.test.js` |
 | 5. Learning paths and competencies (VQ-003, VQ-004, VQ-006, VQ-007) | Done. Competencies have three states (not started, in progress, mastered), not §4.2's five; course pages stay open, so the server enforces path credit and its order rather than course access | `content/paths.json` (8 paths, 28 competencies), `services/paths.py`, `/api/paths`, `/api/competencies`, `features/paths/`; `tests/test_paths.py`, `features/paths/paths.test.jsx` |
-| 6. Global search | Not started | — |
+| 6. Global search (VQ-009) | Done, except documentation search (3.3-R6) and an automated browser test for mobile and desktop (3.3-AC4, checked by hand) | `services/search.py`, `domain/search.py`, `/api/search`, `/api/search/suggest`, `features/search/`, `/search`; `tests/test_search.py`, `features/search/search.test.jsx`, `make check-postgres` (case 6) |
 
 Re-classified rows: 3.1-AC5; 3.2-R5, R6, PT1, PT2, PT3, AC1; every §3.4 row; every §3.5 row; 4.1-AC13;
 6.1-AC4; 6.2-R6; 6.3-AC6; 6.4-R2, R3; 8.1-AR1, AC4, AC6; 9.1-R4; 9.5-R1; 9.6-R1; 11.3-R21; 11.4-R6;
@@ -231,6 +232,11 @@ PT5, AC2, AC5; 3.3-R2; 3.4-R6; 4.2-R1–R7, R9, R10, AC1, AC2, AC5. Totals moved
 33 to 32 insufficiently tested, 153 to 148 incomplete, 226 to 208 not implemented and 118 to 101
 blocked. 3.1-AC6 stays incomplete on purpose: the server computes module locks and gives path credit
 only in order, but course pages, exams and certificates are not gated (3.1-AC7).
+
+Step 6 re-classified: every §3.3 row except 3.3-R6 (documentation is still not indexed); 11.5-R5;
+14.5-R3 (note only). Totals moved from 278 to 296 verified, 32 to 33 insufficiently tested (3.3-AC4,
+checked by hand in a browser), 148 to 138 incomplete, 208 to 205 not implemented and 101 to 95 blocked.
+3.3-R7 counts the 28 competencies as the searchable engineering topics.
 
 ## Requirement classifications
 
@@ -314,26 +320,26 @@ only in order, but course pages, exams and certificates are not gated (3.1-AC7).
 
 | ID | Requirement | Status | Evidence | Note |
 | --- | --- | --- | --- | --- |
-| 3.3-R1 | Courses. | Implemented, incomplete | backend/app/services/courses.py:13; backend/tests/test_courses.py::test_course_filters_detail_and_validation | Per-hub search only; /api/courses covers 44 core courses, other 245 searched client-side per track. |
-| 3.3-R2 | Learning paths. | Implemented, incomplete | frontend/src/features/paths/PathsPage.jsx; frontend/src/features/paths/paths.test.jsx::/paths > lists every path with its computed estimate and the learner’s own paths | /paths lists the eight learning paths; they are not yet in a unified search (step 6). |
-| 3.3-R3 | Tutorials. | Implemented, incomplete | backend/app/api/routes/tutorials.py:17; backend/tests/test_tutorials.py::test_tutorial_filter_detail_and_validation | Tutorial-only search; not part of a unified search. |
-| 3.3-R4 | Projects. | Implemented, incomplete | backend/app/services/showcase.py:33; backend/tests/test_projects_showcase.py::test_publish_showcase_and_fork | Showcase q search over public projects only; siloed. |
-| 3.3-R5 | Community discussions. | Implemented, incomplete | backend/app/services/community.py:196; backend/tests/test_community.py::test_filters_search_sorting_and_pagination | Community-only search; reusable for unified index. |
+| 3.3-R1 | Courses. | Implemented and verified | backend/app/services/search.py _course_docs; backend/tests/test_search.py::test_every_content_result_opens_a_real_page; backend/tests/test_search.py::test_relevance_finds_the_obvious_result_first | All 289 catalogue courses are indexed (title, summary, track, lesson titles, outcomes, lesson text) in /api/search and /search. |
+| 3.3-R2 | Learning paths. | Implemented and verified | backend/app/services/search.py _path_docs; backend/tests/test_search.py::test_every_content_result_opens_a_real_page; backend/tests/test_search.py::test_no_results_recommend_learning_paths | Every learning path is indexed; paths are also the empty-state recommendations. |
+| 3.3-R3 | Tutorials. | Implemented and verified | backend/app/services/search.py _tutorial_docs; backend/tests/test_search.py::test_every_content_result_opens_a_real_page | Every tutorial is indexed (title, summary, concepts, challenge, steps). |
+| 3.3-R4 | Projects. | Implemented and verified | backend/app/services/search.py _project_where; backend/tests/test_search.py::test_community_results_respect_visibility | Published projects (is_public with a share link), queried live; private projects never appear. |
+| 3.3-R5 | Community discussions. | Implemented and verified | backend/app/services/search.py _thread_where; backend/tests/test_search.py::test_community_results_respect_visibility; backend/tests/test_search.py::test_community_counts_follow_the_category_filter | Live discussions under the community visibility rule (community.thread_text_matches); a withdrawn opening post is never matched. |
 | 3.3-R6 | Documentation. | Not implemented | - | docs/*.md are not served or indexed. Searched routes and App.jsx for docs/search. |
-| 3.3-R7 | Engineering topics. | Not implemented | frontend/src/features/courses/learningMap.js:17 | Searched type=search inputs and routes: no topic taxonomy/search; learningMap topics, MATLAB function reference are page-local. |
-| 3.3-SC1 | Full-text search. | Implemented, incomplete | frontend/src/features/courses/CoursesPage.jsx:25; backend/app/services/community.py:162 | Substring/LIKE matching per hub; no full-text index or unified search. |
-| 3.3-SC2 | Category filters. | Implemented, incomplete | frontend/src/features/courses/CoursesPage.jsx:57; backend/tests/test_community.py::test_filters_search_sorting_and_pagination | Track/category filters per hub only. |
-| 3.3-SC3 | Difficulty filters. | Implemented, incomplete | frontend/src/features/courses/CoursesPage.jsx:58; backend/tests/test_tutorials.py::test_tutorial_filter_detail_and_validation | Difficulty filters per hub (courses, tutorials, ReadingTrack); not unified. |
-| 3.3-SC4 | Content-type filters. | Not implemented | - | No cross-type search, so no content-type filter. Searched for unified search components/routes. |
-| 3.3-SC5 | Sorting by relevance and recency. | Implemented, incomplete | backend/app/services/community.py:183; backend/tests/test_community.py::test_filters_search_sorting_and_pagination | Recency/popularity sorts in community and showcase; no relevance ranking anywhere. |
-| 3.3-SC6 | Search suggestions. | Not implemented | - | No suggestions/autocomplete. Searched suggest/autocomplete in frontend. |
-| 3.3-SC7 | Empty-state recommendations. | Not implemented | frontend/src/features/courses/CoursesPage.jsx:79 | Searched EmptyState uses: course/track empty states offer 'Clear filters' only; no recommended content. |
-| 3.3-SC8 | Pagination. | Implemented, incomplete | backend/app/api/routes/community.py:35; backend/tests/test_community.py::test_filters_search_sorting_and_pagination | limit/offset in community and showcase only; catalogue hubs unpaginated. |
-| 3.3-AC1 | Search results link to the correct resource. | Blocked by a dependency | - | Depends on unified search (3.3-SC1). |
-| 3.3-AC2 | Search respects visibility and access permissions. | Blocked by a dependency | backend/app/services/showcase.py:33 | Depends on unified search (3.3-SC1); reuse is_public and community _LIVE filters. |
-| 3.3-AC3 | Results do not expose private projects or restricted content. | Blocked by a dependency | backend/app/services/showcase.py:33 | Depends on unified search (3.3-SC1); showcase already filters is_public server-side. |
-| 3.3-AC4 | Search works on desktop and mobile. | Blocked by a dependency | - | Depends on unified search (3.3-SC1). |
-| 3.3-AC5 | Search indexing can be refreshed without deleting source content. | Blocked by a dependency | - | Depends on unified search index (3.3-SC1); no index exists. |
+| 3.3-R7 | Engineering topics. | Implemented and verified | backend/app/services/search.py _topic_docs; backend/tests/test_search.py::test_relevance_finds_the_obvious_result_first | The 28 competencies are the searchable topics (type topic), each opening its competency on a path page. learningMap topics and the MATLAB function reference are not indexed. |
+| 3.3-SC1 | Full-text search. | Implemented and verified | backend/app/domain/search.py score; backend/tests/test_search.py::test_relevance_finds_the_obvious_result_first; backend/tests/test_search.py::test_punctuation_only_queries_browse_and_community_wildcards_are_literal | Every query word must match the full indexed text: word-prefix matching over content, substring LIKE over projects and discussions. No stemming, synonyms or full-text engine. |
+| 3.3-SC2 | Category filters. | Implemented and verified | backend/app/services/search.py search; backend/tests/test_search.py::test_type_difficulty_and_category_filters_with_facets; backend/tests/test_search.py::test_community_counts_follow_the_category_filter; frontend/src/features/search/search.test.jsx::/search > updates the address after typing, and filters by type, difficulty and sort | Category filter (track, path, tutorials, campaign world, board, discussion category) with counts. |
+| 3.3-SC3 | Difficulty filters. | Implemented and verified | backend/app/services/search.py search; backend/tests/test_search.py::test_type_difficulty_and_category_filters_with_facets; backend/tests/test_search.py::test_difficulty_filter_leaves_out_undated_community_rows | Fundamental, Intermediate, Advanced; community results have no difficulty and are left out when filtering. |
+| 3.3-SC4 | Content-type filters. | Implemented and verified | backend/app/services/search.py search; backend/tests/test_search.py::test_type_difficulty_and_category_filters_with_facets; frontend/src/features/search/search.test.jsx::/search > updates the address after typing, and filters by type, difficulty and sort | Seven content types, combinable, with counts that honour the other filters. |
+| 3.3-SC5 | Sorting by relevance and recency. | Implemented and verified | backend/app/services/search.py search; backend/tests/test_search.py::test_relevance_finds_the_obvious_result_first; backend/tests/test_search.py::test_recent_sort_puts_dated_results_first | Relevance (scored) and recent (projects and discussions by date, then relevance). |
+| 3.3-SC6 | Search suggestions. | Implemented and verified | backend/app/services/search.py suggest; backend/tests/test_search.py::test_suggestions_come_from_content_titles; backend/tests/test_search.py::test_suggestions_never_touch_community_data; frontend/src/features/search/search.test.jsx::/search > offers content suggestions as plain links while typing | Up to eight content titles as links while typing; never community data. |
+| 3.3-SC7 | Empty-state recommendations. | Implemented and verified | backend/app/services/search.py search; backend/tests/test_search.py::test_no_results_recommend_learning_paths; frontend/src/features/search/search.test.jsx::/search > recommends learning paths when nothing matches | With no results, up to six learning paths are recommended. |
+| 3.3-SC8 | Pagination. | Implemented and verified | backend/app/services/search.py search; backend/tests/test_search.py::test_pages_concatenate_without_gaps_or_duplicates; frontend/src/features/search/search.test.jsx::/search > pages through results | limit 1-50 and offset 0-480: the first 530 results page without gaps or duplicates (the interface pages 500). |
+| 3.3-AC1 | Search results link to the correct resource. | Implemented and verified | backend/tests/test_search.py::test_every_content_result_opens_a_real_page; backend/tests/test_search.py::test_community_results_respect_visibility; frontend/src/features/search/search.test.jsx::/search > searches from the address and links every result to its page | Every content URL is checked against the content; project and discussion URLs are checked to serve the same item through their APIs. |
+| 3.3-AC2 | Search respects visibility and access permissions. | Implemented and verified | backend/tests/test_search.py::test_community_results_respect_visibility; backend/tests/test_search.py::test_exam_questions_answers_and_level_solutions_are_not_indexed | Only public material is searched: is_public projects, live discussions, content without exam answers or level solutions. |
+| 3.3-AC3 | Results do not expose private projects or restricted content. | Implemented and verified | backend/tests/test_search.py::test_community_results_respect_visibility; backend/tests/test_search.py::test_exam_questions_answers_and_level_solutions_are_not_indexed | Private projects, withdrawn opening posts, exam questions, answers, explanations and level solutions are absent from results and suggestions. |
+| 3.3-AC4 | Search works on desktop and mobile. | Implemented, insufficiently tested | frontend/src/features/search/SearchPage.jsx; frontend/src/features/workspace/AppHeader.jsx | Manual check 2026-12-07 in Chromium against a live server: /search, suggestions, type filter and competency anchors at 375 and 1280 px; community result links at 1280 px; no horizontal overflow from 375 to 1280 px; no console errors. No automated browser test in the repository. 320 px headers overflow by 35 px on every page (pre-existing). |
+| 3.3-AC5 | Search indexing can be refreshed without deleting source content. | Implemented and verified | backend/app/services/search.py clear_cache; backend/tests/test_search.py::test_the_index_rebuilds_from_content_without_touching_it | The index is derived from content/ and rebuilt after catalog.clear_cache() or a restart; content files are never written. No admin trigger. |
 
 ### §3.4 Course Catalogue Consistency
 
@@ -1079,7 +1085,7 @@ only in order, but course pages, exams and certificates are not gated (3.1-AC7).
 | 11.5-R2 | Large project evaluations. | Blocked by a dependency | none; backend/app/db/models.py | Depends on capstone/project evaluation (§4.4); project evaluation currently runs client-side. |
 | 11.5-R3 | Hardware build jobs. | Blocked by a dependency | none; no hardware build service exists | Depends on hardware integration framework (§5.1). |
 | 11.5-R4 | Certificate generation. | Not implemented | backend/app/services/certificates.py:129 | Certificate PDF rendered synchronously inside POST /certificates; no background job, retry or monitoring. |
-| 11.5-R5 | Search indexing. | Blocked by a dependency | backend/app/services/community.py:162 | Depends on global search (§3.3); existing search is LIKE scans with no index to maintain. |
+| 11.5-R5 | Search indexing. | Not implemented | backend/app/services/search.py content_index | Global search exists (3.3): the content index is built in process on the first search after start-up or a cache clear (about 70 ms); community rows are queried live. No background job. |
 | 11.5-R6 | Notifications. | Blocked by a dependency | none; no notifications domain | Depends on notifications (11.2-R10). |
 | 11.5-R7 | Analytics aggregation. | Blocked by a dependency | none; no analytics domain | Depends on educator analytics/classrooms (§6.4). |
 | 11.5-R8 | Offline synchronization. | Implemented and verified | frontend/src/store/playerStore.js:132; frontend/src/features/courses/progressSync.test.js::sends reads the account lacks, as a superset of the account copy; frontend/src/features/courses/progressSyncPage.test.jsx::a course page opened before the account merge never sends stale reads over the account copy | Campaign operations are replayed; course progress is imported once for a guest, merged from the account, and unsynced reads and queued exams are sent on the next sync. |
@@ -1259,7 +1265,7 @@ only in order, but course pages, exams and certificates are not gated (3.1-AC7).
 | --- | --- | --- | --- | --- |
 | 14.5-R1 | Dashboard loading. | Blocked by a dependency | scripts/check.sh:25 | Depends on dashboard (§13.2); only a bundle-size budget exists, no load-time measurement. |
 | 14.5-R2 | Course catalogue response time. | Not implemented | none; no timing or load tests in backend/tests | Catalogue response time not measured. |
-| 14.5-R3 | Search latency. | Not implemented | none; no latency tests | Search latency not measured; global search unbuilt. |
+| 14.5-R3 | Search latency. | Not implemented | backend/app/services/search.py | Global search exists (3.3); latency is not budgeted or tested. Manual in-process sample 2026-12-07 (SQLite, empty community tables): median 3.7 ms, p95 6 ms. |
 | 14.5-R4 | Assessment submission latency. | Not implemented | none; no latency tests | Submission latency (e.g. certificate PDF build) not measured. |
 | 14.5-R5 | Simulator execution time. | Implemented and verified | frontend/src/engine/circuit/evaluate.test.js:479; frontend/src/engine/interpreter/vm.test.js::runs at least 2 million statements per second | Interpreter and circuit solver timed; test titled 'under 2 ms' asserts <20 ms (:496); other simulators unmeasured. |
 | 14.5-R6 | Background job throughput. | Blocked by a dependency | none; no background workers | Depends on background job infrastructure (11.5). |

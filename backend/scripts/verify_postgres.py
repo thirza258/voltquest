@@ -4,8 +4,8 @@ Usage: python scripts/verify_postgres.py postgresql+psycopg://user:password@host
 The server must allow the user to create databases; vq_legacy, vq_restore and vq_old are recreated.
 Checks: legacy create_all adoption with three concurrent `migrate upgrade` processes (schema equals the
 models), exact shared rate-limit counts under 40 concurrent hits, a backup round trip between databases,
-an older-revision backup restored into an empty current database, and a PostgreSQL backup restored
-into SQLite.
+an older-revision backup restored into an empty current database, a PostgreSQL backup restored
+into SQLite, and the global search queries (PostgreSQL LIKE is case-sensitive; SQLite's is not).
 """
 import os, subprocess, sys, tempfile, threading, time
 from pathlib import Path
@@ -116,4 +116,34 @@ assert backup.restore(lite, out) == counts
 with lite.connect() as c:
     assert c.execute(text("SELECT pdf FROM course_certificates")).scalar() == b"%PDF\x00\xff"
 print("5 PostgreSQL backup restored into SQLite: ok")
+
+# 6. Global search SQL: case-folded LIKE with escapes, visibility rules and category facets.
+from datetime import timedelta
+from sqlalchemy import select
+from app.db.models import Project, DiscussionThread
+from app.domain.search import like_pattern
+from app.services import community, search
+now = datetime.now(timezone.utc)
+with Session() as db:
+    db.add_all([
+        Project(owner_id="legacy-1", name="Greenhouse C++ node", description="Soil at 100% humidity", board="esp32",
+                board_mode="half", circuit={}, code="", is_public=True, share_slug="pg-greenhouse", created_at=now - timedelta(days=1)),
+        Project(owner_id="legacy-1", name="Greenhouse private", description="draft", board="uno", board_mode="half",
+                circuit={}, code="", is_public=False, share_slug=None, created_at=now),
+        DiscussionThread(author_id="legacy-1", category="help", title="GREENHOUSE fan_speed resets", body="relay",
+                         last_activity_at=now - timedelta(hours=1)),
+        DiscussionThread(author_id="legacy-1", category="builds", title="Withdrawn", body="greenhouse hidden body",
+                         is_deleted=True, reply_count=2, last_activity_at=now),
+    ])
+    db.commit()
+    found = search.search(q="greenhouse c++", types=["project", "thread"], difficulty="", category="", sort="relevance",
+                          limit=10, offset=0, db=db)
+    assert [(r.type, r.id) for r in found.results] == [("project", "pg-greenhouse")], found.results
+    found = search.search(q="Greenhouse", types=["thread"], difficulty="", category="", sort="recent", limit=10, offset=0, db=db)
+    assert [r.title for r in found.results] == ["GREENHOUSE fan_speed resets"], found.results
+    assert {f.id: f.count for f in found.facets.categories} == {"help": 1}, found.facets
+    literal = lambda q: db.scalars(select(DiscussionThread.title).where(community.thread_text_matches(like_pattern(q)))).all()
+    assert literal("fan_speed") == ["GREENHOUSE fan_speed resets"] and literal("fan%speed") == [] and literal("n_s") == ["GREENHOUSE fan_speed resets"]
+    assert literal("fanxspeed") == []  # "_" is literal, not "any character"
+print("6 search SQL (lowered LIKE, escapes, visibility, facets): ok")
 print("All PostgreSQL checks passed.")

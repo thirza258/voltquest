@@ -11,6 +11,8 @@ Disallow: /certificates/
 Disallow: /sandbox/
 Disallow: /showcase/
 Disallow: /community/
+# Search results repeat pages that are already listed in the sitemap.
+Disallow: /search
 
 # The JSON API serves data, not pages.
 Disallow: /api/

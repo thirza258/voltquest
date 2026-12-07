@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { CheckCircle2, Circle, Clock, Lock } from 'lucide-react'
 import { api } from '../../api/client.js'
 import { useI18n } from '../../i18n/index.jsx'
@@ -53,7 +53,7 @@ function Competencies({ competencies, states }) {
     <p className="mt-2 text-sm text-slate-600">{t('A competency is mastered when every related course exam is passed at its mastery threshold and graded on the server. Self-reported passes from browser history do not count.')}</p>
     <ul className="mt-4 grid gap-3 md:grid-cols-2">{competencies.map(item => {
       const state = states[item.id], meta = state ? COMPETENCY_STATE[state.state] : null
-      return <li key={item.id} className="rounded-lg border border-line bg-white p-4">
+      return <li key={item.id} id={`competency-${item.id}`} className="scroll-mt-16 rounded-lg border border-line bg-white p-4 target:ring-2 target:ring-brand-500">
         <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{item.title}</h3>{meta && <Badge tone={meta.tone}>{t(meta.label)} · {state.mastered_courses}/{state.total_courses}</Badge>}</div>
         <p className="mt-2 text-sm text-slate-600">{item.description}</p>
         <details className="mt-2 text-sm"><summary className="cursor-pointer text-brand-700">{t('Evidence and criteria')}</summary>
@@ -104,6 +104,14 @@ export default function PathPage() {
     return () => window.removeEventListener(COURSE_PROGRESS_EVENT, reload)
   }, [reload])
   const path = definition.data
+  const { hash } = useLocation()
+  // Search links to a competency as /paths/:id#competency-:id; the anchor exists only after loading.
+  useEffect(() => {
+    if (!path || !hash) return
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+    target?.scrollIntoView?.({ block: 'start' })
+    target?.querySelector('details')?.setAttribute('open', '')
+  }, [path, hash])
 
   if (definition.error) {
     return <div className="min-h-screen bg-surface-page"><AppHeader /><main className="mx-auto max-w-4xl px-4 py-8 sm:px-8">

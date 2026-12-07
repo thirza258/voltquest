@@ -13,6 +13,11 @@ learning, cloud, robotics and vision, security, HPC, data analysis) through the 
 modules that unlock in order on the server, a capstone module and 28 competencies. Course pages stay
 open; a path decides the order and what counts as done. See [CONTRACTS §35](docs/CONTRACTS.md).
 
+**Search:** `/search` (the magnifier in the header, or "Search" in the section menu on phones) finds
+learning paths, competencies, courses, tutorials, campaign levels, published projects and live
+discussions in one place, with type, difficulty and category filters. Course text is English, so
+English words work best. See [CONTRACTS §36](docs/CONTRACTS.md).
+
 **Verifiable PDF certificates:** pass any course exam (all 289 courses in the catalogue) with at least 80%, then issue
 a certificate with your name, course, score, date, QR code and verification link. `/certificates`
 recovers your certificates and checks public records or PDF fingerprints. These are unproctored

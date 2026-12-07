@@ -16,6 +16,7 @@ from app.db.models import DiscussionPost, DiscussionThread, Player, Project, utc
 from app.domain import community as rules
 from app.domain import xp
 from app.domain.errors import Conflict, InvalidInput, NotFound, PermissionDenied
+from app.domain.search import like_pattern
 from app.schemas.community import (
     AnswerIn,
     CategoryOut,
@@ -143,18 +144,25 @@ def _filters(category: str, board: str, project: str, q: str) -> list:
     if project.strip():
         where.append(DiscussionThread.project_slug == project.strip().lower())
     if q.strip():
-        pattern = f"%{q.strip().lower()[: rules.MAX_SEARCH_CHARS]}%"
-        where.append(
-            or_(
-                func.lower(DiscussionThread.title).like(pattern),
-                (DiscussionThread.is_deleted.is_(False)) & func.lower(DiscussionThread.body).like(pattern),
-            )
-        )
+        where.append(thread_text_matches(like_pattern(q.strip().lower()[: rules.MAX_SEARCH_CHARS])))
     return where
 
 
+def thread_text_matches(pattern: str):
+    """The title, or the opening post while it is not withdrawn, matches ``pattern``.
+
+    A withdrawn opening post is never searchable. Global search (``services/search.py``) uses the same
+    rule, so the two searches cannot disagree about what is visible.
+    """
+    return or_(
+        func.lower(DiscussionThread.title).like(pattern, escape="\\"),
+        (DiscussionThread.is_deleted.is_(False)) & func.lower(DiscussionThread.body).like(pattern, escape="\\"),
+    )
+
+
 #: A withdrawn opening post is only hidden once nobody has replied to it.
-_LIVE = or_(DiscussionThread.is_deleted.is_(False), DiscussionThread.reply_count > 0)
+LIVE_THREADS = or_(DiscussionThread.is_deleted.is_(False), DiscussionThread.reply_count > 0)
+_LIVE = LIVE_THREADS
 
 _ORDERS = {
     "active": (DiscussionThread.last_activity_at.desc(), DiscussionThread.id.desc()),

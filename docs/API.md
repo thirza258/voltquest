@@ -170,6 +170,34 @@ modules first).
 - `GET /api/competencies` → `{ competencies: [Competency] }`.
 - `GET /api/competencies/mine` (auth) → `{ competencies: [CompetencyStatus] }` for every competency.
 
+## Global search (2026-12-07)
+
+One public search over learning paths, competencies, catalogue courses, tutorials, campaign levels,
+published projects and live discussions (CONTRACTS §36). No auth; nothing about the caller is used.
+```
+SearchResult { type: path|course|topic|tutorial|level|project|thread, id, title, summary, url,
+               category: { id, label }|null, difficulty|null, date|null }
+Facet        { id, label, count }
+```
+`url` is the app route of the result (`/paths/{id}`, a course page, `/paths/{path}#competency-{id}`,
+`/tutorials/{id}`, `/play/{id}`, `/showcase/{slug}`, `/community/{threadId}`). `difficulty` is
+`Fundamental`, `Intermediate`, `Advanced` or a range such as `Fundamental → Advanced`; community results
+have none. `date` (ISO 8601) is set for projects (published) and discussions (last activity) only.
+- `GET /api/search?q=&type=&difficulty=&category=&sort=&limit=&offset=` →
+  `{ query, terms: [word], total, offset, limit, results: [SearchResult],
+     facets: { types: [Facet], difficulties: [Facet], categories: [Facet] }, recommendations: [SearchResult] }`.
+  `q` ≤ 200 characters (at most 8 words are used; an empty query lists everything the filters allow);
+  `type` may repeat (`type=course&type=tutorial`, none = all); `difficulty` is `Fundamental`,
+  `Intermediate` or `Advanced` and leaves out community results; `category` ≤ 80 characters (a track,
+  path, `tutorials`, campaign world, board or discussion category id); `sort` is `relevance` (default) or
+  `recent` (dated results first, newest first); `limit` 1–50 (default 20); `offset` 0–480. Each facet
+  counts with every filter applied except its own; at most 30 categories are listed.
+  `recommendations` holds up to six learning paths when `total` is 0, otherwise it is empty.
+- `GET /api/search/suggest?q=` → `{ suggestions: [{ type, title, url }] }` — up to eight content titles
+  containing every query word; never projects or discussions. Not rate limited.
+- 422 for out-of-range parameters; 429 `search_rate_limited` after 120 searches per client address in a
+  minute (suggestions excluded).
+
 ## Course certificates (2026-09-20)
 
 - `POST /api/certificates` (player auth, guests allowed):

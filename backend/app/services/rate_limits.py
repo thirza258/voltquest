@@ -73,3 +73,4 @@ LOGIN_CLIENT = SharedBudget("login-client", per_subject=100, overall=NO_OVERALL_
 GUEST_CREATION = SharedBudget("guest", per_subject=200, overall=NO_OVERALL_CAP, window_seconds=3600, error="guest_rate_limited")
 CLAIM = SharedBudget("claim", per_subject=10, overall=600, window_seconds=900, error="claim_rate_limited")
 CERTIFICATES = SharedBudget("certificate", per_subject=20, overall=2000, window_seconds=600, error="certificate_rate_limited")
+SEARCH = SharedBudget("search", per_subject=120, overall=NO_OVERALL_CAP, window_seconds=60, error="search_rate_limited")
