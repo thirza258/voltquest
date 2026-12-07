@@ -108,6 +108,11 @@ describe('collectRoutes', () => {
     expect(routes.filter(route => route.startsWith('/excel/'))).toEqual(expected)
   })
 
+  it('lists the learning-path hub and every path in content/paths.json', () => {
+    const ids = readJson(path.join(contentDir, 'paths.json')).paths.map((item) => item.id)
+    expect(routes.filter((route) => route.startsWith('/paths'))).toEqual(['/paths', ...ids.map((id) => `/paths/${id}`)])
+  })
+
   it('skips level ids that no quest file backs', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'voltquest-sitemap-'))
     try {
@@ -118,6 +123,8 @@ describe('collectRoutes', () => {
       fs.writeFileSync(path.join(dir, 'worlds.json'), JSON.stringify({
         worlds: [{ order: 2, levelIds: ['w2-l1'] }, { order: 1, levelIds: ['w1-l1', 'w1-l9'] }],
       }))
+      // The real registry: tracks whose files are absent here contribute no routes.
+      fs.copyFileSync(path.join(contentDir, 'course-catalog.json'), path.join(dir, 'course-catalog.json'))
       fs.writeFileSync(path.join(dir, 'tutorials.json'), JSON.stringify({ tutorials: [{ id: 'cpp-start' }] }))
       fs.writeFileSync(path.join(dir, 'courses.json'), JSON.stringify({ courses: [{ id: 'ee-circuits' }] }))
       fs.writeFileSync(path.join(dir, 'robotics.json'), JSON.stringify({ tutorials: [{ id: 'robot-motion' }] }))
@@ -139,20 +146,6 @@ describe('collectRoutes', () => {
         '/tutorials/cpp-start',
         '/courses',
         '/courses/ee-circuits',
-        '/vision',
-        '/vision/opencv-foundations',
-        '/robotics',
-        '/robotics/robot-motion',
-        '/hpc',
-        '/hpc/hpc-correctness',
-        '/matlab',
-        '/matlab/matlab-start',
-        '/cybersecurity',
-        '/cybersecurity/cyber-http',
-        '/ai-agents',
-        '/ai-agents?view=tutorials',
-        '/ai-agents/agents-cli',
-        '/ai-agents/agents-cli/tutorial',
         '/computer-architecture',
         '/computer-architecture?stage=assembly',
         '/computer-architecture/computer-bits',
@@ -160,6 +153,20 @@ describe('collectRoutes', () => {
         '/qt/qt-start',
         '/winui',
         '/winui/winui-start',
+        '/hpc',
+        '/hpc/hpc-correctness',
+        '/cybersecurity',
+        '/cybersecurity/cyber-http',
+        '/matlab',
+        '/matlab/matlab-start',
+        '/ai-agents',
+        '/ai-agents?view=tutorials',
+        '/ai-agents/agents-cli',
+        '/ai-agents/agents-cli/tutorial',
+        '/robotics',
+        '/robotics/robot-motion',
+        '/vision',
+        '/vision/opencv-foundations',
         '/sandbox',
         '/sandbox?bench=matlab',
         '/sandbox?bench=cybersecurity',

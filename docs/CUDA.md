@@ -5,7 +5,7 @@ the shared `features/courses/ReadingTrack.jsx` hub/course component and configur
 `features/cuda/CudaPage.jsx`. Each course has four sections with a practice question, a guided lab with an
 expected result, a complete self-contained `.cu` program (copy or download), an applied challenge and a
 five-question 80% exam using the shared `vq.courses.v1` progress and the certificate system (added to the
-certificate `CATALOGUES` in `backend/app/services/certificates.py`).
+certificate registry `content/course-catalog.json`).
 
 ## Courses
 

@@ -1,6 +1,6 @@
 # VoltQuest developer shortcuts. `make help` lists the targets.
 .DEFAULT_GOAL := help
-.PHONY: help install dev dev-backend dev-frontend test test-frontend test-backend test-hpc-native lint build check up up-lite down logs clean
+.PHONY: help install dev dev-backend dev-frontend test test-frontend test-backend test-hpc-native lint build check check-postgres migrate backup restore up up-lite down logs clean
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -38,6 +38,18 @@ build: ## Production build of the web client
 
 check: ## Full gate: lint + tests + build + payload budget + backend tests
 	./scripts/check.sh
+
+check-postgres: ## Migrations, shared rate limits and backups against a throwaway PostgreSQL (needs Docker)
+	./scripts/check-postgres.sh
+
+migrate: ## Apply database migrations to DATABASE_URL (the API also does this at startup)
+	cd backend && .venv/bin/python -m app.db.migrate upgrade
+
+backup: ## Export the database to backups/voltquest-<date>.json.gz
+	mkdir -p backups && cd backend && .venv/bin/python -m app.db.backup export ../backups/voltquest-$$(date +%Y%m%d-%H%M%S).json.gz
+
+restore: ## Restore FILE=<backup.json.gz> into an empty database
+	cd backend && .venv/bin/python -m app.db.backup restore $(abspath $(FILE))
 
 up: ## Start the full stack in Docker (http://localhost:8080)
 	docker compose up --build

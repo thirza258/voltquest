@@ -1,0 +1,13 @@
+<View>
+  <Labels name="entity" toName="log">
+    <Label value="Device" background="#0F766E"/>
+    <Label value="Component" background="#7C3AED"/>
+    <Label value="Measurement" background="#B45309"/>
+    <Label value="Location" background="#1D4ED8"/>
+  </Labels>
+  <Text name="log" value="$text" granularity="word"/>
+  <Relations>
+    <Relation value="located_at"/>
+    <Relation value="measured_on"/>
+  </Relations>
+</View>

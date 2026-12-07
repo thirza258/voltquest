@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Literal
 
 from sqlalchemy import func, or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.db.models import Player, Project
@@ -84,7 +85,19 @@ def fork_showcase_project(slug: str, player: Player, db: Session) -> ProjectOut:
 
 
 def seed_showcase_projects(db: Session) -> int:
-    """Seed initial showcase projects from content/showcase.json if not already present."""
+    """Seed initial showcase projects from content/showcase.json if not already present.
+
+    Several API workers start together on a new database; when another one seeds the same rows
+    first, this one rolls back and leaves them.
+    """
+    try:
+        return _insert_showcase_projects(db)
+    except IntegrityError:
+        db.rollback()
+        return 0
+
+
+def _insert_showcase_projects(db: Session) -> int:
     from app.services import content
 
     seeded = content.get_showcase()

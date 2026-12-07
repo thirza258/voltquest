@@ -278,6 +278,28 @@ describe('playerStore', () => {
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
   })
 
+  it('forgets course progress on logout and when another account logs in on this browser', async () => {
+    const CLAIMED = { ...GUEST, id: 'p2', username: 'someone' }
+    global.fetch = mockFetch({
+      'POST /players/guest': () => ({ status: 201, body: { token: 't', player: GUEST } }),
+      'POST /auth/login': () => ({ body: { token: 't2', player: CLAIMED } }),
+      'GET /players/me': () => ({ body: CLAIMED }),
+      'GET /progress': () => ({ body: { progress: {} } }),
+    })
+    const store = await freshStore()
+    await store.getState().ensureGuest()
+    const courses = JSON.stringify({ 'ee-circuits': { version: 1, read: ['lesson-1'] } })
+    localStorage.setItem('vq.courses.v1', courses)
+    localStorage.setItem('vq.courses.pending.v1', '[]')
+    await store.getState().login('someone', 'password1')
+    expect(localStorage.getItem('vq.courses.v1')).toBeNull()
+    expect(localStorage.getItem('vq.courses.pending.v1')).toBeNull()
+
+    localStorage.setItem('vq.courses.v1', courses)
+    store.getState().logout()
+    expect(localStorage.getItem('vq.courses.v1')).toBeNull()
+  })
+
   it('maps server settings onto the camelCase store shape', async () => {
     global.fetch = mockFetch({
       'GET /players/me': () => ({ body: { ...GUEST, settings: { audio: false, skin: 'slate', wire_palette: 'neon', monitor_baud: 57600 } } }),

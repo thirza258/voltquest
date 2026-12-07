@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
-import { readCourseProgress, saveCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, saveCourseProgress, useCourseProgress } from '../courses/progress.js'
 import Assessment from '../courses/Assessment.jsx'
 import ExcelLab from './ExcelLab.jsx'
 
@@ -9,7 +9,7 @@ export default function ExcelCourse({ course, previous, next }) {
   const { t } = useI18n()
   const { hash } = useLocation()
   const heading = useRef(null)
-  const [progress, setProgress] = useState(() => readCourseProgress(course))
+  const [progress, setProgress] = useCourseProgress(course)
   const [storageFailed, setStorageFailed] = useState(false)
 
   useEffect(() => {

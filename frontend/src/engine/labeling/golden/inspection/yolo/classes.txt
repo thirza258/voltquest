@@ -1,0 +1,5 @@
+Battery
+Drone
+Needs repair
+Ready
+Sensor

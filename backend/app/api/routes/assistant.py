@@ -18,8 +18,8 @@ def assistant_status() -> dict:
 
 
 @router.post("/chat", response_model=AssistantReply)
-async def assistant_chat(body: AssistantRequest, player: Player = Depends(get_current_player)):
-    return await service.ask(body=body, player_id=player.id)
+async def assistant_chat(body: AssistantRequest, player: Player = Depends(get_current_player), db: Session = Depends(get_db)):
+    return await service.ask(body=body, player_id=player.id, db=db)
 
 
 @router.get("/mcp/access")

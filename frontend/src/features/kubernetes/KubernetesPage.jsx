@@ -14,7 +14,7 @@ const track = {
   eyebrow: 'Cloud-native container orchestration · CKA / CKAD / CKS certification prep',
   title: 'Production Kubernetes Architecture & DevOps',
   intro: 'Master Kubernetes for production and professional certification (aligned with CNCF CKA, CKAD, and CKS curriculum domains). Cover control-plane architecture, workload design, Gateway API, persistent storage, security hardening, and GitOps automation — with verified YAML manifests and course certificates for every exam passed.',
-  metrics: '10 courses · 40 section checkpoints · 10 exams',
+  metrics: '{courses} courses · {lessons} section checkpoints · {exams} exams',
   continueLabel: 'Continue the Kubernetes path',
   capstoneId: 'k8s-capstone',
   capstoneLabel: 'Jump to the production capstone',

@@ -14,6 +14,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { prerenderRoutes } from './vite-prerender.js'
+import { readCourseCatalog } from './courseCatalog.js'
 
 /** The one deployed origin. `public/robots.txt` repeats it; a test holds the two in step. */
 export const SITE_ORIGIN = 'https://pcb.nevatal.id'
@@ -38,6 +39,14 @@ function levelRoutes(contentDir) {
     .map((id) => `/play/${id}`)
 }
 
+/** The learning-path hub and each path from `content/paths.json`; nothing when there are no paths. */
+function pathRoutes(contentDir) {
+  const file = path.join(contentDir, 'paths.json')
+  if (!fs.existsSync(file)) return []
+  const ids = (readJson(file).paths ?? []).map((item) => item.id).filter(Boolean)
+  return ids.length ? ['/paths', ...ids.map((id) => `/paths/${id}`)] : []
+}
+
 /** Every crawlable route, ordered the way a new player meets them. */
 export function collectRoutes(contentDir) {
   const tutorialsData = readJson(path.join(contentDir, 'tutorials.json'))
@@ -53,52 +62,37 @@ export function collectRoutes(contentDir) {
     (t.boards ?? []).slice(1).map((board) => `/tutorials/${t.id}?board=${board}`)
   )
 
-  const coursesData = readJson(path.join(contentDir, 'courses.json'))
-  const courses = (coursesData.courses ?? [])
-    .map(course => course.id)
-    .filter(Boolean)
-  const courseTracks = (coursesData.tracks ?? [])
+  // Course tracks come from content/course-catalog.json; only their extra hub/course views are listed here.
+  const catalog = readCourseCatalog(contentDir)
+  const idsOf = trackId => catalog.tracks.find(track => track.id === trackId)?.courses.map(course => course.id) ?? []
+  const courseTracks = (readJson(path.join(contentDir, 'courses.json')).tracks ?? [])
     .map(track => track.id)
     .filter(Boolean)
     .map(id => `/courses?track=${id}`)
+  const extraHubRoutes = {
+    'programming-iot': courseTracks,
+    'ai-agents': ['/ai-agents?view=tutorials'],
+    'computer-architecture': ['/computer-architecture?stage=assembly'],
+  }
+  const extraCourseRoutes = { 'ai-agents': id => [`/ai-agents/${id}/tutorial`] }
+  const trackRoutes = catalog.tracks.filter(track => track.courses.length).flatMap(track => [
+    track.route,
+    ...(extraHubRoutes[track.id] ?? []),
+    ...track.courses.map(course => `${track.route}/${course.id}`),
+    ...(extraCourseRoutes[track.id] ? track.courses.flatMap(course => extraCourseRoutes[track.id](course.id)) : []),
+  ])
+  const visionLessons = idsOf('vision')
+  const roboticsLessons = idsOf('robotics')
+  const hpcCourses = idsOf('hpc')
+  const matlabCourses = idsOf('matlab')
+  const cyberCourses = idsOf('cybersecurity')
+  const agentCourses = idsOf('ai-agents')
+  const computerCourses = idsOf('computer-architecture')
+  const excelCourses = idsOf('excel')
+  const networkingCourses = idsOf('networking')
+  const labelStudioCourses = idsOf('label-studio')
 
-  const roboticsData = readJson(path.join(contentDir, 'robotics.json')).tutorials ?? []
-  const robotics = roboticsData.map(item => `/robotics/${item.id}`)
-  const roboticsLessons = roboticsData.map(item => item.id).filter(Boolean)
-
-  const visionData = readJson(path.join(contentDir, 'vision.json')).tutorials ?? []
-  const vision = visionData.map(item => `/vision/${item.id}`)
-  const visionLessons = visionData.map(item => item.id).filter(Boolean)
-
-  const hpcData = readJson(path.join(contentDir, 'hpc.json')).courses ?? []
-  const hpc = hpcData.map(item => `/hpc/${item.id}`)
-  const hpcCourses = hpcData.map(item => item.id).filter(Boolean)
-
-  const matlabData = readJson(path.join(contentDir, 'matlab.json')).courses ?? []
-  const matlab = matlabData.map(item => `/matlab/${item.id}`)
-  const matlabCourses = matlabData.map(item => item.id).filter(Boolean)
-
-  const cybersecurityData = readJson(path.join(contentDir, 'cybersecurity.json')).courses ?? []
-  const cybersecurity = cybersecurityData.map(item => `/cybersecurity/${item.id}`)
-  const cyberCourses = cybersecurityData.map(item => item.id).filter(Boolean)
-
-  const agentCourses = (readJson(path.join(contentDir, 'ai-agents.json')).courses ?? []).map(item => item.id)
-  const computerCourses = (readJson(path.join(contentDir, 'computer-architecture.json')).courses ?? []).map(item => item.id)
-  const avrCourses = (fs.existsSync(path.join(contentDir, 'avr.json')) ? readJson(path.join(contentDir, 'avr.json')).courses ?? [] : []).map(item => item.id)
-  const qtCourses = (readJson(path.join(contentDir, 'qt.json')).courses ?? []).map(item => item.id)
-  const winuiCourses = (readJson(path.join(contentDir, 'winui.json')).courses ?? []).map(item => item.id)
-  const cudaCourses = (fs.existsSync(path.join(contentDir, 'cuda.json')) ? readJson(path.join(contentDir, 'cuda.json')).courses ?? [] : []).map(item => item.id)
-  const pytorchCourses = (fs.existsSync(path.join(contentDir, 'pytorch.json')) ? readJson(path.join(contentDir, 'pytorch.json')).courses ?? [] : []).map(item => item.id)
-  const kernelCourses = (fs.existsSync(path.join(contentDir, 'kernel.json')) ? readJson(path.join(contentDir, 'kernel.json')).courses ?? [] : []).map(item => item.id)
-  const loadbalancerCourses = (fs.existsSync(path.join(contentDir, 'loadbalancer.json')) ? readJson(path.join(contentDir, 'loadbalancer.json')).courses ?? [] : []).map(item => item.id)
-  const distributedCourses = (fs.existsSync(path.join(contentDir, 'distributed.json')) ? readJson(path.join(contentDir, 'distributed.json')).courses ?? [] : []).map(item => item.id)
-  const kubernetesCourses = (fs.existsSync(path.join(contentDir, 'kubernetes.json')) ? readJson(path.join(contentDir, 'kubernetes.json')).courses ?? [] : []).map(item => item.id)
-  const gamemoddingCourses = (fs.existsSync(path.join(contentDir, 'gamemodding.json')) ? readJson(path.join(contentDir, 'gamemodding.json')).courses ?? [] : []).map(item => item.id)
-  const iotCCourses = (fs.existsSync(path.join(contentDir, 'iot-c.json')) ? readJson(path.join(contentDir, 'iot-c.json')).courses ?? [] : []).map(item => item.id)
-  const excelCourses = (fs.existsSync(path.join(contentDir, 'excel.json')) ? readJson(path.join(contentDir, 'excel.json')).courses ?? [] : []).map(item => item.id)
-  const networkingCourses = (fs.existsSync(path.join(contentDir, 'networking.json')) ? readJson(path.join(contentDir, 'networking.json')).courses ?? [] : []).map(item => item.id)
-
-  const sandboxBenches = ['matlab', 'cybersecurity', 'hpc', 'vision', 'robotics', 'ai-agents', 'computer', 'excel', ...(networkingCourses.length ? ['network'] : [])].map(bench => `/sandbox?bench=${bench}`)
+  const sandboxBenches = ['matlab', 'cybersecurity', 'hpc', 'vision', 'robotics', 'ai-agents', 'computer', 'excel', ...(networkingCourses.length ? ['network'] : []), ...(labelStudioCourses.length ? ['label-studio'] : [])].map(bench => `/sandbox?bench=${bench}`)
   const sandboxPresets = [
     ...visionLessons.map(id => `/sandbox?bench=vision&lesson=${id}`),
     ...roboticsLessons.map(id => `/sandbox?bench=robotics&lesson=${id}`),
@@ -109,6 +103,7 @@ export function collectRoutes(contentDir) {
     ...computerCourses.map(id => `/sandbox?bench=computer&lesson=${id}`),
     ...excelCourses.map(id => `/sandbox?bench=excel&lesson=${id}`),
     ...networkingCourses.map(id => `/sandbox?bench=network&lesson=${id}`),
+    ...labelStudioCourses.map(id => `/sandbox?bench=label-studio&lesson=${id}`),
   ]
 
   return [
@@ -121,41 +116,8 @@ export function collectRoutes(contentDir) {
     ...tutorialTopics,
     ...tutorials.map((id) => `/tutorials/${id}`),
     ...tutorialVariants,
-    '/courses',
-    ...courseTracks,
-    ...courses.map(id => `/courses/${id}`),
-    '/vision',
-    ...vision,
-    '/robotics',
-    ...robotics,
-    '/hpc',
-    ...hpc,
-    '/matlab',
-    ...matlab,
-    '/cybersecurity',
-    ...cybersecurity,
-    '/ai-agents',
-    '/ai-agents?view=tutorials',
-    ...agentCourses.map(id => `/ai-agents/${id}`),
-    ...agentCourses.map(id => `/ai-agents/${id}/tutorial`),
-    '/computer-architecture',
-    '/computer-architecture?stage=assembly',
-    ...computerCourses.map(id => `/computer-architecture/${id}`),
-    ...(avrCourses.length ? ['/avr', ...avrCourses.map(id => `/avr/${id}`)] : []),
-    '/qt',
-    ...qtCourses.map(id => `/qt/${id}`),
-    '/winui',
-    ...winuiCourses.map(id => `/winui/${id}`),
-    ...(cudaCourses.length ? ['/cuda', ...cudaCourses.map(id => `/cuda/${id}`)] : []),
-    ...(pytorchCourses.length ? ['/pytorch', ...pytorchCourses.map(id => `/pytorch/${id}`)] : []),
-    ...(kernelCourses.length ? ['/kernel', ...kernelCourses.map(id => `/kernel/${id}`)] : []),
-    ...(loadbalancerCourses.length ? ['/loadbalancer', ...loadbalancerCourses.map(id => `/loadbalancer/${id}`)] : []),
-    ...(distributedCourses.length ? ['/distributed', ...distributedCourses.map(id => `/distributed/${id}`)] : []),
-    ...(kubernetesCourses.length ? ['/kubernetes', ...kubernetesCourses.map(id => `/kubernetes/${id}`)] : []),
-    ...(gamemoddingCourses.length ? ['/game-modding', ...gamemoddingCourses.map(id => `/game-modding/${id}`)] : []),
-    ...(iotCCourses.length ? ['/iot-c', ...iotCCourses.map(id => `/iot-c/${id}`)] : []),
-    ...(excelCourses.length ? ['/excel', ...excelCourses.map(id => `/excel/${id}`)] : []),
-    ...(networkingCourses.length ? ['/networking', ...networkingCourses.map(id => `/networking/${id}`)] : []),
+    ...trackRoutes,
+    ...pathRoutes(contentDir),
     '/sandbox',
     ...sandboxBenches,
     ...sandboxPresets,

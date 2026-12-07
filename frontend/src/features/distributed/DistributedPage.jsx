@@ -14,7 +14,7 @@ const track = {
   eyebrow: 'Distributed systems',
   title: 'Build reliable distributed systems',
   intro: 'Go from partial failure and the fallacies to a sharded, replicated key-value store. Learn logical and vector clocks, replication and quorums, consistency models and CAP, Raft consensus, partitioning, fault tolerance, distributed transactions and coordination — each with a small, runnable Python simulation.',
-  metrics: '10 courses · 40 section checkpoints · 10 exams',
+  metrics: '{courses} courses · {lessons} section checkpoints · {exams} exams',
   continueLabel: 'Continue the distributed-systems path',
   capstoneId: 'ds-capstone',
   capstoneLabel: 'Jump to the key-value store capstone',

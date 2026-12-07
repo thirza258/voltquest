@@ -1,6 +1,6 @@
 /**
  * Export conversions ported from label_studio_sdk 2.1.2's converter, the library Label Studio
- * 1.23.1 uses for JSON_MIN, CSV, YOLO, COCO, Pascal VOC and CONLL2003 exports. Behavior that
+ * 1.23.2 bundles for JSON_MIN, CSV, YOLO, COCO, Pascal VOC and CONLL2003 exports. Behavior that
  * surprises people is kept on purpose, because learners must recognise it in real exports:
  * skipped annotations are dropped, every remaining annotation becomes its own record (newest
  * first), YOLO/VOC files for an image are overwritten by later records, and CONLL2003 tokens come
@@ -127,7 +127,9 @@ export function exportCsv(tasks, report, separator = ',') {
     return row
   })
   const keys = [...new Set(['annotator', 'annotation_id', 'created_at', 'updated_at', 'lead_time', ...rows.flatMap(row => Object.keys(row))])].sort()
-  const lines = [keys.map(key => `"${key}"`).join(separator), ...rows.map(row => keys.map(key => Object.hasOwn(row, key) ? csvCell(row[key]) : '""').join(separator))]
+  // lead_time is a float column in Label Studio, so Python's csv writer prints 29.0, not 29.
+  const cell = (key, value) => key === 'lead_time' && typeof value === 'number' ? pythonFloat(value) : csvCell(value)
+  const lines = [keys.map(key => `"${key}"`).join(separator), ...rows.map(row => keys.map(key => Object.hasOwn(row, key) ? cell(key, row[key]) : '""').join(separator))]
   return lines.join('\r\n') + '\r\n'
 }
 

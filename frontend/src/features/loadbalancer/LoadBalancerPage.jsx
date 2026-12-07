@@ -14,7 +14,7 @@ const track = {
   eyebrow: 'Load balancing & traffic management',
   title: 'Load balancing with NGINX, HAProxy and Kubernetes',
   intro: 'Go from L4 vs L7 fundamentals to a self-scaling Kubernetes service. Learn balancing algorithms, health checks and resilience, then set it up hands-on with NGINX, HAProxy, Kubernetes Services with MetalLB, and the Gateway API — with a real config or manifest for every course.',
-  metrics: '8 courses · 32 section checkpoints · 8 exams',
+  metrics: '{courses} courses · {lessons} section checkpoints · {exams} exams',
   continueLabel: 'Continue the load-balancing path',
   capstoneId: 'lb-capstone',
   capstoneLabel: 'Jump to the auto-scaling capstone',

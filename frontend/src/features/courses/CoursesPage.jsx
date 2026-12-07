@@ -5,7 +5,7 @@ import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
 import { Badge, EmptyState } from '../../ui/index.js'
 import { COURSES, COURSE_TRACKS } from './content.js'
-import { readCourseProgress } from './progress.js'
+import { readCourseProgress, useCourseProgressUpdates } from './progress.js'
 import { fundamentalsForCourse } from './fundamentals.js'
 import { getLearningTutorial } from './learningCatalog.js'
 import FundamentalsExplorer from './FundamentalsExplorer.jsx'
@@ -22,6 +22,7 @@ export default function CoursesPage() {
   const track = params.get('track') ?? ''
   const difficulty = params.get('difficulty') ?? ''
   const query = params.get('q') ?? ''
+  useCourseProgressUpdates()
   const matches = COURSES.filter(course => (!track || course.track === track)
     && (!difficulty || course.difficulty === difficulty)
     && [course.title, course.summary, ...course.lessons.map(lesson => lesson.title),
@@ -46,9 +47,9 @@ export default function CoursesPage() {
         <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t('Programming, electronics & IoT courses')}</h1>
         <p className="mt-4 text-base leading-relaxed text-ink-secondary">{t('Learn C and Arduino C++ for Uno, Nano and ESP32 alongside electronics, IoT and drone foundations. Study examples, experiment in guided labs, answer practice questions and take a course exam.')}</p>
         <div className="mt-5 flex flex-wrap gap-2"><Badge tone="brand"><BookOpen size={12} />{t('{count} courses', { count: COURSES.length })}</Badge><Badge>{t('Fundamental → Intermediate')}</Badge><Badge tone="success">{t('{count} exams passed', { count: passed })}</Badge></div>
-        <p className="mt-4 text-sm text-slate-600">{t('Progress is saved in this browser, shared by people using it. These self-study exams do not award campaign XP or certification.')}</p>
+        <p className="mt-4 text-sm text-slate-600">{t('Progress is saved in this browser and, when online, to your VoltQuest account, including a guest account until you claim it. Exams are graded again on the server. Self-study exams do not award campaign XP or professional certification.')}</p>
       </div>
-      <nav className="mb-6 flex flex-wrap gap-4" aria-label={t('Continue your learning path')}><Link to="/courses?track=programming" className={courseLinkClass}>{t('C, C++ & Arduino / ESP32 programming')}</Link><Link to="/robotics" className={courseLinkClass}>{t('Robotics & ROS 2 learning path')}</Link><Link to="/vision" className={courseLinkClass}>{t('Computer vision: OpenCV, transformers & integration')}</Link></nav>
+      <nav className="mb-6 flex flex-wrap gap-4" aria-label={t('Continue your learning path')}><Link to="/paths" className={courseLinkClass}>{t('Learning paths: guided routes across every track')}</Link><Link to="/courses?track=programming" className={courseLinkClass}>{t('C, C++ & Arduino / ESP32 programming')}</Link><Link to="/robotics" className={courseLinkClass}>{t('Robotics & ROS 2 learning path')}</Link><Link to="/vision" className={courseLinkClass}>{t('Computer vision: OpenCV, transformers & integration')}</Link></nav>
       <ConnectedMap key={track || 'all'} current={topicForTrack(track)} initial="electronics" />
       <AllCoursesSection className="mb-8" />
       <FundamentalsExplorer />

@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import content from '@content/hpc.json'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
-import { readCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, useCourseProgressUpdates } from '../courses/progress.js'
 import HpcCourse, { hpcLinkClass } from './HpcCourse.jsx'
 import { fieldClass, panelClass } from './HpcLab.jsx'
 import HpcIde from './HpcIde.jsx'
@@ -14,6 +14,7 @@ export const HPC_COURSES = content.courses
 function HpcHub() {
   const { t } = useI18n()
   const [search, setSearch] = useSearchParams()
+  useCourseProgressUpdates()
   const query = search.get('q') ?? '', difficulty = search.get('difficulty') ?? ''
   const progress = Object.fromEntries(HPC_COURSES.map(course => [course.id, readCourseProgress(course)]))
   const passed = HPC_COURSES.filter(course => progress[course.id].bestPercent >= course.exam.passPercent)
@@ -28,7 +29,7 @@ function HpcHub() {
     <p role="status" className="mb-5 text-sm text-slate-600">{t('{count} courses found', { count: matches.length })} · {t('{count} of {total} exams passed', { count: passed.length, total: HPC_COURSES.length })}</p>
     <div className="grid gap-4 md:grid-cols-2">{matches.map(course => <Link key={course.id} to={`/hpc/${course.id}`} className={`${panelClass} flex flex-col hover:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500`}><p className="text-xs font-medium text-brand-700">{t(course.difficulty)} · {course.minutes} {t('min')} · C17 / C++17</p><h2 className="mt-3 text-xl font-semibold">{t(course.title)}</h2><p className="mt-3 flex-1 text-sm leading-6 text-ink-secondary">{t(course.summary)}</p><p className="mt-4 text-xs text-slate-600">{t('4 sections · interactive lab · native tests · 5-question exam')}</p><div className="mt-4 flex flex-wrap justify-between gap-2 border-t border-line pt-3 text-sm"><span className="text-slate-600">{progress[course.id].bestPercent >= course.exam.passPercent ? `${t('Passed')} · ${progress[course.id].bestPercent}%` : t('{count} of {total} sections read', { count: progress[course.id].read.length, total: course.lessons.length })}</span><span className="font-semibold text-brand-700">{t('Open course')} →</span></div></Link>)}</div>
     {!matches.length && <div className={panelClass}><h2 className="font-semibold">{t('No courses match')}</h2><button className={`${hpcLinkClass} mt-3 text-sm`} onClick={() => setSearch({})}>{t('Clear filters')}</button></div>}
-    <p className="mt-6 text-sm leading-6 text-slate-600">{t('Progress is saved in this browser, shared by people using it. These self-study exams do not award campaign XP or certification.')}</p>
+    <p className="mt-6 text-sm leading-6 text-slate-600">{t('Progress is saved in this browser and, when online, to your VoltQuest account, including a guest account until you claim it. Exams are graded again on the server. Self-study exams do not award campaign XP or professional certification.')}</p>
   </>
 }
 

@@ -27,6 +27,7 @@ import {
 } from 'lucide-react'
 import { Badge, Button, IconButton, Menu, SegmentedControl, Select, Tooltip, cx } from '../../ui/index.js'
 import { usePlayerStore } from '../../store/playerStore.js'
+import { trackForPath } from '../../content/tracks.js'
 import { LanguageSelect } from '../../i18n/index.jsx'
 
 const NAV_OPTIONS = [
@@ -41,8 +42,8 @@ const NAV_PATH = { campaign: '/campaign', tutorials: '/tutorials', sandbox: '/sa
 
 /** Which nav segment a pathname belongs to. */
 export function navSectionFor(pathname = '/') {
-  if (pathname.startsWith('/certificates')) return 'tutorials'
-  if (pathname.startsWith('/tutorials') || pathname.startsWith('/courses') || pathname.startsWith('/robotics') || pathname.startsWith('/vision') || pathname.startsWith('/hpc') || pathname.startsWith('/ai-agents') || pathname.startsWith('/matlab') || pathname.startsWith('/cybersecurity') || pathname.startsWith('/computer-architecture') || pathname.startsWith('/avr') || pathname.startsWith('/cuda') || pathname.startsWith('/pytorch') || pathname.startsWith('/kernel') || pathname.startsWith('/loadbalancer') || pathname.startsWith('/distributed') || pathname.startsWith('/kubernetes') || pathname.startsWith('/game-modding') || pathname.startsWith('/iot-c') || pathname.startsWith('/excel') || pathname.startsWith('/networking') || pathname.startsWith('/qt') || pathname.startsWith('/winui')) return 'tutorials'
+  if (pathname.startsWith('/certificates') || pathname.startsWith('/paths')) return 'tutorials'
+  if (pathname.startsWith('/tutorials') || trackForPath(pathname)) return 'tutorials'
   if (pathname.startsWith('/sandbox')) return 'sandbox'
   if (pathname.startsWith('/showcase')) return 'showcase'
   if (pathname.startsWith('/community')) return 'community'

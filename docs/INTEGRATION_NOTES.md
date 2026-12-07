@@ -1,5 +1,48 @@
 # Integration notes
 
+## Security foundation (2026-12-07)
+
+- Schema changes need an Alembic revision in `backend/app/db/migrations/versions`; editing a model alone
+  makes `tests/test_migrations.py` fail. `make migrate` applies migrations to `DATABASE_URL`.
+- Call `rate_limits.<BUDGET>.spend(db, subject)` before any change in the session: counting commits.
+- Tests freeze rate-limit windows (`frozen_rate_windows` fixture in `conftest.py`); a test that needs a
+  window to pass adds to `frozen_rate_windows[0]`. Rate-limit rows live in the per-test database.
+- Unhandled exceptions are answered inside `RequestContextMiddleware`, so the test client receives a
+  500 response instead of an exception, and the response keeps its `X-Request-ID`.
+- Services must not import `fastapi` or `starlette` (`tests/test_architecture.py`); the assistant runs
+  its synchronous rate-limit query with `asyncio.to_thread`.
+- Behind nginx, set `TRUST_PROXY_HEADERS=true`, otherwise every visitor shares one address budget.
+  Never set it when the API port is reachable directly: clients could then choose their own address.
+- Course shells read progress with `useCourseProgress(course)` (hubs: `useCourseProgressUpdates()`), never
+  `useState(() => readCourseProgress(course))`: account progress is merged in after the page mounts.
+- Two API workers start together on a fresh database: anything startup writes besides migrations must
+  tolerate the other worker writing the same rows (see `showcase.seed_showcase_projects`).
+  `make check-postgres` runs the PostgreSQL-only checks in Docker.
+- Per-address budgets assume nginx sees real client addresses. Behind a CDN or host proxy, configure
+  nginx `set_real_ip_from` and `real_ip_header` for that proxy, or every visitor shares one budget.
+
+## Label Studio track and labeling studio (2026-12-07)
+
+- Label Studio's export converter has behaviour that looks like bugs but is real: skipped annotations
+  vanish, each annotation is its own record (newest first), YOLO/VOC files for an image are overwritten
+  by later annotations, CSV `lead_time` prints as `29.0`, and CONLL2003 splits `/`. `convert.js` keeps
+  all of it on purpose; `engine/labeling/golden/` holds the real exports the tests compare against.
+- A VOC export of a project without boxes contains no annotation files. The golden folder keeps an
+  `.exported` marker so the empty directory survives Git.
+- The JSON export lists predictions by id only. `uncertainty_sampling.py` detects this and asks for
+  `--predictions predictions.json` or a snapshot export with `predictions.only_id = false`.
+- Importing annotations fails with HTTP 400 when `completed_by` names a user that does not exist.
+  The lab packs therefore ship data-only `tasks.json`; annotated examples are separate files.
+- Connecting a local ML backend or webhook needs `ML_BLOCK_LOCAL_IP=false` and
+  `USE_DEFAULT_BANNED_SUBNETS=false`. The first setting alone still fails. Both are for local labs
+  only; the Compose file keeps `SSRF_PROTECTION_ENABLED=true`.
+- `label-studio-ml create` scaffolds `_wsgi.py` that imports `NewModel`, and `self.set()` accepts only
+  strings. `model.py` uses that class name and stores JSON.
+- Word-span selection keeps the original whitespace between tokens (`StudioInterface.jsx`), so
+  punctuation and line breaks render where they are in the task text.
+- Python float formatting matters for exact export equality: `pythonFloat` reproduces `repr(float)`
+  for the values the studio writes, and percent geometry is rounded to 1e-10 before conversion.
+
 ## Sandbox shell and IDE benches (2026-09-28)
 
 - `workspace.css` holds the shell's viewport-height (`.vq-workspace` at ≥1280 px), header-wrap and rail

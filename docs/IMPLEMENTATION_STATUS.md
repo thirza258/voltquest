@@ -1,5 +1,66 @@
 # PRD implementation verification
 
+The platform PRD ("VoltQuest — Complete Engineering Learning Platform", phases P0–P2) is audited
+requirement by requirement in [PLATFORM_PRD_AUDIT.md](PLATFORM_PRD_AUDIT.md). After Phase 1 steps 1–5
+(2026-12-07): 772 requirements; 278 verified, 32 insufficiently tested, 148 incomplete, 208 not
+implemented, 101 blocked, 5 not applicable (snapshot before them: 211 verified). The entries below
+record what each request delivered.
+
+### Platform PRD Phase 1, step 5: learning paths and competencies (2026-12-07)
+
+| PRD item | Implementation | Evidence |
+| --- | --- | --- |
+| VQ-003 learning paths (§3.1) | `content/paths.json`: 8 versioned paths (embedded, networking, ML, cloud, robotics/vision, security, HPC, data analysis) with introduction, objectives, required and optional modules, a capstone module and next paths; validated against the catalogue | `backend/tests/test_paths.py` |
+| VQ-004 competencies (§3.1, §4.2) | 28 competencies with description, difficulty, related courses, required skills, assessment criteria and mastery threshold; mastery from server-graded exams only | `backend/tests/test_paths.py` |
+| VQ-006 prerequisites and locking | Module status (completed, available, locked) and path completion computed on the server; credit only in order; course pages stay open | `backend/tests/test_paths.py` |
+| VQ-007 enrollment and learner view | `path_enrollments` (migration 0004), `/api/paths/*`, `/api/competencies/*`; `/paths`, `/paths/:id`, paths and competencies on `/profile` | `frontend/src/features/paths/paths.test.jsx`, `make check-postgres` |
+
+**Limits:**
+- Course pages, exams and certificates are not gated by paths (PRD 3.1-AC7); the server enforces path
+  credit and its order. Course prerequisites stay advisory outside paths.
+- A pass imported from browser history unlocks modules but is self-reported: it never verifies a path
+  or masters a competency.
+- Competencies have three states (not started, in progress, mastered), not the five in PRD §4.2, and use
+  exam scores only (no lab, project or consistency evidence).
+- Capstone modules are exam courses; project submissions are PRD §4.4.
+- Path and competency text is English only; the interface around it is translated.
+- No placement test and no path-to-path prerequisites.
+- An account that was already claimed and signed in before server progress existed never imports its
+  browser history (the import is for guests only, CONTRACTS §34). Its course pages can show a browser
+  pass that the path page does not count until the exam is taken again.
+
+### Platform PRD Phase 1, steps 1–4 (2026-12-07)
+
+| PRD item | Implementation | Evidence |
+| --- | --- | --- |
+| VQ-008 catalogue consistency (§3.4) | `content/course-catalog.json` registry read by backend, sitemap, prerender, SEO, header and directory; computed counts; generated `docs/CATALOG.md` | `frontend/courseCatalog.test.js` |
+| §3.5 security foundation | Shared database-backed rate limits, audit events, revocable tokens, JWT secret checks, request ids, JSON logs, generic 500s, SQLite foreign keys | `backend/tests/test_security_foundation.py` |
+| §3.5 migrations and backups | Alembic (baseline adopts existing databases), `python -m app.db.backup export/restore` | `backend/tests/test_migrations.py`, `backend/tests/test_backup.py` |
+| VQ-005 server-side course progress (§3.2) | `/api/course-progress`: lesson reads, server-graded attempts, one-time browser import; `progressSync.js` keeps the browser copy for offline use | `backend/tests/test_course_progress.py`, `frontend/src/features/courses/progressSync.test.js` |
+
+**Limits:**
+- Search and the later PRD phases are not implemented (learning paths: see step 5 above).
+- Learning rewards stay browser-local; campaign completion still trusts the browser.
+- Imported browser exam scores are kept as self-reported and never count as server-graded passes.
+- Logging in or out clears this browser's course record (the account copy is pulled back), matching
+  the campaign; progress studied as a guest before logging in to another account stays with that guest.
+- No interface for sign-out-everywhere yet.
+- PostgreSQL behaviour is checked by `make check-postgres` (Docker), not by the default test gate.
+
+### Label Studio data-labeling track (2026-12-07)
+
+| Request | Implementation | Evidence |
+| --- | --- | --- |
+| Label Studio data-labeling courses for AI, including all training | `/label-studio`: 19 courses in four stages, from labeling design and installation through every data type, quality and agreement, production, exports, model training, the API/SDK and webhooks, ML backends, active learning and a capstone. Each has 4 checkpointed sections, guided steps against a local Label Studio 1.23.2, practice tasks, a challenge, an exam and a certificate | `features/labeling/labeling.test.jsx`; backend certificate issuance for all 289 courses |
+| Hands-on practice | A browser practice studio per course and `/sandbox?bench=label-studio`: configuration check, task import, text spans, boxes, polygons, keypoints, time-series ranges, pairwise/rating/text controls, Label Studio JSON results, exports, agreement and gold scoring | `engine/labeling/*.test.js` (46 configuration cases with Label Studio's outcome; exports equal to real Label Studio 1.23.2 exports of five projects) |
+| Model training | A Naive Bayes ticket classifier in the studio (metrics, confusion matrix, out-of-fold label checks, uncertainty ranking, learning curves); lab-pack scripts for scikit-learn training, prediction import, an ML backend, webhooks and uncertainty sampling | `companions.test.js` runs the stdlib scripts; the SDK, ML backend, webhook and training scripts were run against a real Label Studio 1.23.2 server |
+
+**Limits:**
+- The studio is a teaching subset in the browser: no audio or video labeling, brush masks, Data
+  Manager, users, storage or ML connections. Those are taught against the learner's own Label Studio.
+- Server behaviour was verified on Label Studio 1.23.2 only.
+- Course narratives are English; the interface is translated.
+
 ### Networking track, network simulator, OpenCV expansion and security bridges (2026-11-09)
 
 | Request | Implementation | Evidence |

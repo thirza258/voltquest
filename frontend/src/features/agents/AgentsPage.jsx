@@ -2,7 +2,7 @@ import CourseRewards from '../courses/CourseRewards.jsx'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
-import { readCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, useCourseProgressUpdates } from '../courses/progress.js'
 import { AGENT_COURSES } from './project.js'
 import SandboxBenchLayout from '../sandbox/SandboxBenchLayout.jsx'
 import AgentCourse, { GuidedSteps } from './AgentCourse.jsx'
@@ -12,6 +12,7 @@ import { fieldClass, linkClass, panelClass } from './styles.js'
 
 function AgentHub() {
   const { t } = useI18n(), [params, setParams] = useSearchParams()
+  useCourseProgressUpdates()
   const query = params.get('q') ?? '', difficulty = params.get('difficulty') ?? '', tutorials = params.get('view') === 'tutorials'
   const progress = Object.fromEntries(AGENT_COURSES.map(course => [course.id, readCourseProgress(course)]))
   const passed = AGENT_COURSES.filter(course => progress[course.id].bestPercent >= 80)
@@ -26,7 +27,7 @@ function AgentHub() {
     <p role="status" className="mb-5 text-sm text-slate-600">{t('{count} courses found', { count: matches.length })} · {t('{count} of {total} exams passed', { count: passed.length, total: 20 })}</p>
     <div className="grid gap-4 md:grid-cols-2">{matches.map(course => <Link className={`${panelClass} flex flex-col hover:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500`} key={course.id} to={`/ai-agents/${course.id}${tutorials ? '/tutorial' : ''}`}><p className="text-xs font-medium text-brand-700">{t(course.difficulty)} · {course.minutes} {t('min')}</p><h2 className="mt-3 text-xl font-semibold">{course.title}</h2><p className="mt-3 flex-1 text-sm leading-6 text-ink-secondary">{tutorials ? course.steps[0] : course.summary}</p><p className="mt-4 text-xs text-slate-600">{t(tutorials ? 'Guided steps · editable sandbox · observed evidence' : '4 sections with questions · guided tutorial · 5-question exam')}</p><div className="mt-4 flex flex-wrap justify-between gap-2 border-t border-line pt-3 text-sm"><span className="text-slate-600">{progress[course.id].bestPercent >= 80 ? `${t('Passed')} · ${progress[course.id].bestPercent}%` : t('{count} of {total} sections read', { count: progress[course.id].read.length, total: 4 })}</span><span className="font-semibold text-brand-700">{t(tutorials ? 'Open tutorial' : 'Open course')} →</span></div></Link>)}</div>
     {!matches.length && <div className={panelClass}><h2 className="font-semibold">{t('No courses match')}</h2><button className={`${linkClass} mt-3`} onClick={() => setParams({})}>{t('Clear filters')}</button></div>}
-    <p className="mt-6 text-sm leading-6 text-slate-600">{t('Progress is saved in this browser, shared by people using it. These self-study exams do not award campaign XP or certification.')}</p>
+    <p className="mt-6 text-sm leading-6 text-slate-600">{t('Progress is saved in this browser and, when online, to your VoltQuest account, including a guest account until you claim it. Exams are graded again on the server. Self-study exams do not award campaign XP or professional certification.')}</p>
   </>
 }
 

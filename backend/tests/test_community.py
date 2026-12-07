@@ -2,19 +2,7 @@
 
 from __future__ import annotations
 
-import pytest
-
 from app.services import community as service
-
-
-@pytest.fixture(autouse=True)
-def fresh_budgets():
-    """Per-process write budgets must not leak between tests."""
-    service.thread_budget.recent.clear()
-    service.reply_budget.recent.clear()
-    yield
-    service.thread_budget.recent.clear()
-    service.reply_budget.recent.clear()
 
 
 def _other_guest(client):
@@ -249,7 +237,7 @@ def test_double_submits_are_rejected_as_conflicts(client, guest):
 
 def test_write_budgets_bound_a_single_player(client, guest):
     headers, _ = guest
-    for index in range(service.thread_budget.per_player):
+    for index in range(service.thread_budget.per_subject):
         _new_thread(client, headers, title=f"Question number {index}")
     blocked = client.post(
         "/api/community/threads", json={"title": "One more question", "body": "and its body", "category": "help"}, headers=headers

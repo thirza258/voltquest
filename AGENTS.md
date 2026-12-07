@@ -1,6 +1,6 @@
 # VoltQuest — agent handoff log
 
-**Last verified: 2026-09-28.** This is the state document: what exists, what remains unfinished,
+**Last verified: 2026-12-07.** This is the state document: what exists, what remains unfinished,
 and what to do next. The specifications in `docs/` remain binding.
 
 | Read | When |
@@ -23,6 +23,8 @@ and what to do next. The specifications in `docs/` remain binding.
 | `docs/KERNEL.md`, `docs/LOADBALANCER.md`, `docs/DISTRIBUTED.md`, `docs/KUBERNETES.md`, `docs/GAMEMODDING.md`, `docs/IOT_C.md` | Before editing the Linux-kernel, load-balancing, distributed-systems, Kubernetes, Game Modding, or Embedded IoT in C reading tracks. |
 | `docs/EXCEL.md` | Before editing Microsoft Excel courses, the spreadsheet simulator engine, or the Excel IDE. |
 | `docs/COMMUNITY.md` | Before editing community discussions, their moderation limits or post rendering. |
+| `docs/LABEL_STUDIO.md` | Before editing the Label Studio track, the labeling studio engine, its golden exports or the lab-pack scripts. |
+| `docs/PLATFORM_PRD_AUDIT.md` | Before platform PRD work: every requirement's status with evidence, the data/API map and the Phase 1 plan. |
 
 ## 1. Current build, not the target product
 
@@ -173,6 +175,148 @@ their explanation or timing is correct. `features/tutorials/programming.test.js`
 numeric output, command dispatch and LED state transitions on all four C++ boards.
 
 ## 3. Completed in this continuation
+
+### Platform PRD Phase 1, step 5: learning paths and competencies (2026-12-07)
+
+Step 5 of `docs/PLATFORM_PRD_AUDIT.md` "Phase 1 plan" (VQ-003, VQ-004, VQ-006, VQ-007; CONTRACTS §35).
+The audit now counts 278 of 772 requirements verified (237 after steps 1–4).
+
+- **Content.** `content/paths.json` defines 8 versioned paths (embedded systems, network engineer,
+  ML engineer, cloud and distributed systems, robotics and vision, application and network security,
+  HPC, data analyst) and 28 competencies (the PRD's 13 examples plus 15 more) over catalogue courses.
+  Every path ends in a required `capstone` module. `services/paths.py` validates the whole document
+  against the catalogue on load; any problem serves no paths, and `tests/test_paths.py` keeps it valid.
+  Every course prerequisite must sit in its module or a module that module requires.
+- **Rules (server only).** A course passes at ≥ 80% at the current course version (`passed_by` is
+  `server` or `self_reported` for imported browser history). Modules are completed/available/locked;
+  a pass in a locked module waits until it unlocks. A path is complete when every required module is,
+  and *verified* only if every required pass was graded on the server. Competencies are
+  not_started/in_progress/mastered; mastery counts server-graded scores only. Nothing but the enrollment
+  is stored, so a course version bump takes path credit back. Course pages stay open (PRD 3.1-AC7).
+- **API.** `GET /api/paths`, `/api/paths/{id}`, `/api/paths/mine`, `/api/paths/{id}/progress`,
+  `POST|DELETE /api/paths/{id}/enrollment` (idempotent, audited once, rate limited),
+  `GET /api/competencies`, `/api/competencies/mine`. Migration `0004_path_enrollments`.
+  `course_progress.current_rows` is the one reader of current-version progress.
+- **Frontend.** `features/paths/`: `/paths`, `/paths/:pathId`, and `YourPaths`/`YourCompetencies` on
+  `/profile`; a link from `/courses`. Status comes from the API only (`pathsModel.js` just labels it);
+  the path page reloads on `vq:course-progress`. Sitemap, prerender titles and `SeoManager` include the
+  paths (`public/sitemap.xml` regenerated). 57 Indonesian interface strings added; path content is English.
+
+**Verification:** full `scripts/check.sh` — **127 files, 1,983 frontend tests pass**; ESLint clean;
+build succeeds; initial payload **690.7 kB** gzipped; **203 backend tests pass** (28 new in
+`test_paths.py`, including a threshold other than the 80% pass mark and a racing double enrollment).
+`make check-postgres` passes with a `path_enrollments` row in the PostgreSQL backup round trip. A live
+uvicorn server on a fresh SQLite database applied `0004_path_enrollments` and served the path, enrollment
+and competency endpoints (curl). The pages are tested in jsdom against a mocked API
+(`features/paths/paths.test.jsx`, including that a player switch never shows the previous player's
+progress); they were not opened in a real browser.
+
+**Remaining:** step 6, global search (VQ-009). Competency states beyond three, lab/project evidence,
+placement tests and path-to-path prerequisites are not implemented. No sign-out-everywhere button yet.
+
+### Platform PRD Phase 1, steps 1–4 (2026-12-07)
+
+Work from the platform PRD ("VoltQuest — Complete Engineering Learning Platform") in the order of
+`docs/PLATFORM_PRD_AUDIT.md` "Phase 1 plan". That document now carries the re-classified rows and a
+"Progress since the snapshot" table (237 of 772 requirements verified, up from 211).
+
+**1. Catalogue registry (VQ-008).** `content/course-catalog.json` lists all 22 tracks. The backend
+(`services/catalog.py`), the Vite virtual module `virtual:vq-course-catalog` (`frontend/courseCatalog.js`,
+`src/content/tracks.js`), sitemap, prerender titles, SEO, header and directory cards read it; card and
+hub counts are templates filled from content. `docs/CATALOG.md` is generated (`npm run catalog:doc`).
+`frontend/courseCatalog.test.js` fails on drift. **A new track needs a registry entry** (CONTRACTS §32).
+`content/catalog.json` is the unrelated BOM parts catalogue; do not overwrite it.
+
+**2–3. Security foundation and migrations (CONTRACTS §33).**
+- Alembic migrations `0001_baseline` (idempotent; adopts old `create_all` databases), `0002_security_foundation`,
+  `0003_course_progress`. Startup upgrades under a lock. `make migrate`. Model changes need a revision.
+- SQLite enforces foreign keys.
+- Tokens carry `ver`; `POST /api/players/me/sign-out-everywhere` revokes earlier tokens.
+- `APP_ENV=production` refuses a missing, published or short `JWT_SECRET`; development warns.
+- Database-backed rate limits shared by all workers (`services/rate_limits.py`) on login, guest
+  creation, claim, certificates, course exams, imports, community writes and the assistant. Sign-in
+  and guest creation have per-username/per-address limits only (an overall cap would be a lockout lever).
+- `audit_events` (`services/audit.py`) for sensitive actions, without secrets.
+- `X-Request-ID` on every response, JSON logs with `LOG_FORMAT=json`, generic 500 with the request id.
+- `python -m app.db.backup export|restore` (`make backup`, `make restore FILE=…`). Tables are reflected,
+  so a backup from an older schema restores into the current one (migrate to its revision, load, upgrade).
+- `make check-postgres` runs `backend/scripts/verify_postgres.py` in a throwaway PostgreSQL 16 container.
+- Fixed a pre-existing startup race: two workers seeding showcase projects on a fresh database crashed
+  the container (`UniqueViolation`); seeding now tolerates the other worker.
+- Compose sets `TRUST_PROXY_HEADERS=true` (API reachable only through nginx), `APP_ENV`, `LOG_FORMAT`.
+
+**4. Server-side course progress (VQ-005, CONTRACTS §34).** `/api/course-progress` stores lesson reads
+and server-graded exam attempts per player (guests included). `features/courses/progressSync.js`
+keeps `vq.courses.v1` as the offline working copy: reads are pushed, exam answers are graded again on
+the server (queued while offline), the browser record is imported once per *guest* and merged back, and
+reads the account lacks are sent on each sync. Imported browser scores stay "self-reported" and never
+set `passed`. **Behaviour change:** logging in or out now clears this browser's course record
+(`forgetCourseProgress`), as the campaign store already did, so a shared computer never moves one
+person's progress into another account. Course shells use `useCourseProgress`/`useCourseProgressUpdates`
+so a page opened before the merge cannot overwrite the account's reads. Course pages say progress syncs.
+
+**Verification:** full `scripts/check.sh` — **126 files, 1,973 frontend tests pass**; ESLint clean;
+build succeeds; initial payload **688.9 kB** gzipped; **175 backend tests pass** (new:
+`test_migrations.py`, `test_security_foundation.py`, `test_backup.py`, `test_course_progress.py`).
+`make check-postgres` passes (PostgreSQL 16). The backend image was built and run with its default two
+workers against a fresh PostgreSQL database: healthy, revision `0003_course_progress`, showcase seeded
+once, `X-Request-ID` present, course progress saved, sign-out-everywhere returned 401 for the old token,
+and `APP_ENV=production` with the example secret refused to start. No browser check was made of the
+sync; `progressSyncPage.test.jsx` renders a real course page in jsdom against a mocked API.
+
+**Remaining (next steps in the audit plan):**
+- Step 5 is done (see the entry above). Step 6: global search (VQ-009).
+- No interface button for sign-out-everywhere yet; tokens still live in localStorage.
+- Learning rewards (`vq.learning.v1`) remain browser-local. Campaign completion still trusts the client.
+- PRD Phases 2+ are not started.
+
+### Label Studio data-labeling track (2026-12-07)
+
+**Courses** (`/label-studio`, `content/label-studio.json`, `docs/LABEL_STUDIO.md`). Nineteen courses in
+four stages: set up labeling projects (01–04), label every data type (05–10), quality and operations
+(11–13), and automate and train models (14–19). Each course has four sections with an example, a
+common mistake and a checkpoint; four guided steps against the learner's own Label Studio Community
+1.23.2; three practice tasks; a challenge; and a five-question exam with a certificate (289 catalogue
+courses). The track uses `ReadingTrack` with the §30 slots.
+
+**Practice studio** (`engine/labeling/`, `features/labeling/`). A browser teaching subset of a Label
+Studio project, on every course page and at `/sandbox?bench=label-studio` (the thirteenth bench):
+- a bounded XML parser and a configuration check whose rejections match Label Studio's validator;
+- task import with plain-language errors, and a local-files path helper;
+- text spans and relations, boxes, polygons, keypoints, time-series ranges, choices, pairwise,
+  rating, number and text controls, all stored as Label Studio JSON;
+- JSON_MIN, CSV, YOLO, COCO, Pascal VOC and CONLL2003 exports ported from Label Studio's converter;
+- agreement (Cohen, Fleiss, box F1, spans) and gold scoring;
+- a Naive Bayes ticket classifier with out-of-fold label checks, uncertainty ranking and learning
+  curves;
+- a webhook-shaped event log and explicit notebook save/load/import/export.
+
+**Lab packs.** Each course has files and a ZIP: configuration, data-only tasks and course extras
+(Compose with PostgreSQL, agreement, YOLO conversion, scikit-learn training, prediction import, SDK
+pipeline, webhook receiver, an ML backend and uncertainty sampling).
+
+**Other wiring:** routes, header, SEO, prerender, sitemap, `scripts/check.sh`, the course directory
+(22 cards), the sandbox directory and rail (13 benches), the landing footer, certificates and
+Indonesian interface text. Course narratives stay English.
+
+**Verification:**
+- Full `scripts/check.sh`: **123 files, 1,953 frontend tests pass**; ESLint clean; build succeeds;
+  initial payload **686.8 kB** gzipped (`LabelStudioPage` is a lazy 128 kB gzip chunk); **130 backend
+  tests pass**, including certificates for all 289 courses.
+- `engine/labeling/golden/` holds real Label Studio 1.23.2 exports of five projects; the studio's
+  exports equal them. 46 configuration cases match Label Studio's validator. All 21 example
+  configurations in the content were accepted by a real server.
+- Run by hand against Label Studio 1.23.2 in Docker: SDK pipeline, ML backend predict and `fit()`,
+  signed webhook delivery, train → import 32 predictions → uncertainty ranking, `agreement.py --gold`.
+- Chromium at 390 and 1440 px (re-run after the final span-rendering change): no horizontal overflow
+  on the hub, three course pages and the bench; drawing a box and selecting a word span produce the
+  right regions and YOLO line; no console errors.
+
+**Not verified / remaining:**
+- The studio does not label audio or video, brush masks or arbitrary image URLs; those parts are
+  taught against a real Label Studio only.
+- Only Label Studio 1.23.2 was checked. A version bump needs the golden exports and validator cases
+  re-recorded from a real server (see `docs/LABEL_STUDIO.md`).
 
 ### Networking track, network simulator, six OpenCV courses and security bridges (2026-11-09)
 

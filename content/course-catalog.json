@@ -1,0 +1,226 @@
+{
+  "$comment": "The one registry of course catalogues. The backend catalogue (certificates, progress, learning paths, search), the sitemap, prerendered metadata, page titles, header navigation, directory counts and docs/CATALOG.md all read it; frontend/src/content/courseCatalog.test.js validates every entry.",
+  "version": 1,
+  "tracks": [
+    {
+      "id": "programming-iot",
+      "title": "Programming, Electronics & IoT",
+      "label": "Course",
+      "hubTitle": "Engineering Courses — VoltQuest",
+      "domain": "hardware",
+      "route": "/courses",
+      "file": "courses.json",
+      "key": "courses"
+    },
+    {
+      "id": "computer-architecture",
+      "title": "Computer Architecture & Assembly",
+      "label": "Computer Architecture",
+      "hubTitle": "Computer Architecture & Assembly — VoltQuest",
+      "domain": "hardware",
+      "route": "/computer-architecture",
+      "file": "computer-architecture.json",
+      "key": "courses"
+    },
+    {
+      "id": "qt",
+      "title": "Qt 6 / C++ Desktop Development",
+      "label": "Qt 6 & C++",
+      "hubTitle": "Build desktop apps with Qt and C++ — VoltQuest",
+      "domain": "desktop",
+      "route": "/qt",
+      "file": "qt.json",
+      "key": "courses"
+    },
+    {
+      "id": "winui",
+      "title": "C++ / WinUI 3 Desktop Development",
+      "label": "WinUI 3",
+      "hubTitle": "WinUI 3 & C++ Desktop Apps — VoltQuest",
+      "domain": "desktop",
+      "route": "/winui",
+      "file": "winui.json",
+      "key": "courses"
+    },
+    {
+      "id": "hpc",
+      "title": "High-Performance Computing (HPC) in C & C++",
+      "label": "HPC",
+      "hubTitle": "High Performance Computing — VoltQuest",
+      "domain": "security-hpc",
+      "route": "/hpc",
+      "file": "hpc.json",
+      "key": "courses"
+    },
+    {
+      "id": "cybersecurity",
+      "title": "Web Cybersecurity & Defense",
+      "label": "Cybersecurity",
+      "hubTitle": "Applied Cybersecurity — VoltQuest",
+      "domain": "security-hpc",
+      "route": "/cybersecurity",
+      "file": "cybersecurity.json",
+      "key": "courses"
+    },
+    {
+      "id": "matlab",
+      "title": "MATLAB Numerical Computing & Simulation",
+      "label": "MATLAB",
+      "hubTitle": "MATLAB & Numerical Computing — VoltQuest",
+      "domain": "ai-math",
+      "route": "/matlab",
+      "file": "matlab.json",
+      "key": "courses"
+    },
+    {
+      "id": "ai-agents",
+      "title": "AI Agents & Autonomous Systems",
+      "label": "AI Agents",
+      "hubTitle": "AI Agents & Systems — VoltQuest",
+      "domain": "ai-math",
+      "route": "/ai-agents",
+      "file": "ai-agents.json",
+      "key": "courses"
+    },
+    {
+      "id": "robotics",
+      "title": "Robotics & ROS 2 Kinematics",
+      "label": "Robotics",
+      "hubTitle": "Robotics & ROS 2 — VoltQuest",
+      "domain": "hardware",
+      "route": "/robotics",
+      "file": "robotics.json",
+      "key": "tutorials"
+    },
+    {
+      "id": "vision",
+      "title": "Computer Vision: OpenCV & Transformers",
+      "label": "Computer Vision",
+      "hubTitle": "Computer Vision & OpenCV — VoltQuest",
+      "domain": "ai-math",
+      "route": "/vision",
+      "file": "vision.json",
+      "key": "tutorials"
+    },
+    {
+      "id": "avr",
+      "title": "AVR 8-bit Assembly & Microcontrollers",
+      "label": "AVR",
+      "hubTitle": "AVR Assembly & Architecture — VoltQuest",
+      "domain": "hardware",
+      "route": "/avr",
+      "file": "avr.json",
+      "key": "courses"
+    },
+    {
+      "id": "cuda",
+      "title": "CUDA C++ GPU Programming",
+      "label": "CUDA",
+      "hubTitle": "CUDA C++ & GPU Computing — VoltQuest",
+      "domain": "ai-math",
+      "route": "/cuda",
+      "file": "cuda.json",
+      "key": "courses"
+    },
+    {
+      "id": "pytorch",
+      "title": "PyTorch Deep Learning",
+      "label": "PyTorch",
+      "hubTitle": "PyTorch Deep Learning — VoltQuest",
+      "domain": "ai-math",
+      "route": "/pytorch",
+      "file": "pytorch.json",
+      "key": "courses"
+    },
+    {
+      "id": "kernel",
+      "title": "Linux Kernel Programming",
+      "label": "Kernel",
+      "hubTitle": "Linux Kernel & Drivers — VoltQuest",
+      "domain": "systems",
+      "route": "/kernel",
+      "file": "kernel.json",
+      "key": "courses"
+    },
+    {
+      "id": "loadbalancer",
+      "title": "Load Balancing & Traffic Management",
+      "label": "Load Balancer",
+      "hubTitle": "Load Balancer Architecture — VoltQuest",
+      "domain": "systems",
+      "route": "/loadbalancer",
+      "file": "loadbalancer.json",
+      "key": "courses"
+    },
+    {
+      "id": "distributed",
+      "title": "Distributed Systems",
+      "label": "Distributed Systems",
+      "hubTitle": "Distributed Systems — VoltQuest",
+      "domain": "systems",
+      "route": "/distributed",
+      "file": "distributed.json",
+      "key": "courses"
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes Architecture & DevOps",
+      "label": "Kubernetes",
+      "hubTitle": "Kubernetes Architecture — VoltQuest",
+      "domain": "systems",
+      "route": "/kubernetes",
+      "file": "kubernetes.json",
+      "key": "courses"
+    },
+    {
+      "id": "game-modding",
+      "title": "Game Modding & Reverse Engineering",
+      "label": "Game Modding",
+      "hubTitle": "Game Architecture & Modding — VoltQuest",
+      "domain": "desktop",
+      "route": "/game-modding",
+      "file": "gamemodding.json",
+      "key": "courses"
+    },
+    {
+      "id": "iot-c",
+      "title": "Embedded IoT & Edge Systems in C",
+      "label": "Embedded C",
+      "hubTitle": "Embedded C for IoT — VoltQuest",
+      "domain": "hardware",
+      "route": "/iot-c",
+      "file": "iot-c.json",
+      "key": "courses"
+    },
+    {
+      "id": "networking",
+      "title": "Computer Networking & Network Simulator",
+      "label": "Networking",
+      "hubTitle": "Computer Networking & Network Simulator — VoltQuest",
+      "domain": "systems",
+      "route": "/networking",
+      "file": "networking.json",
+      "key": "courses"
+    },
+    {
+      "id": "label-studio",
+      "title": "Data Labeling for AI with Label Studio",
+      "label": "Label Studio",
+      "hubTitle": "Data Labeling with Label Studio — VoltQuest",
+      "domain": "ai-math",
+      "route": "/label-studio",
+      "file": "label-studio.json",
+      "key": "courses"
+    },
+    {
+      "id": "excel",
+      "title": "Microsoft Excel & Data Analytics",
+      "label": "Microsoft Excel",
+      "hubTitle": "Microsoft Excel & Data Analytics — VoltQuest",
+      "domain": "ai-math",
+      "route": "/excel",
+      "file": "excel.json",
+      "key": "courses"
+    }
+  ]
+}

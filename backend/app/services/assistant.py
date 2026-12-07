@@ -1,19 +1,19 @@
 """Server-side, stateless AI tutor. No project storage or firmware execution."""
 
 import asyncio
-from collections import deque
 import json
 import logging
 import random
 from threading import Lock
-from time import monotonic
 from typing import Any
 
 from openai import AsyncOpenAI, APIError, APITimeoutError, RateLimitError
+from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.domain.errors import AssistantUnavailable, AssistantUpstreamError, AssistantTimeout, TooManyRequests
 from app.schemas.assistant import AssistantRequest, AssistantReply
+from app.services.rate_limits import SharedBudget
 
 logger = logging.getLogger(__name__)
 
@@ -97,22 +97,16 @@ Suggest the sandbox for rewiring a tutorial. Preserve API names, code identifier
 
 
 class RequestBudget:
-    """Bounded per-process budget: at most 60/minute, 10/player/minute, four in flight."""
+    """Requests in flight in this process: one per player and four in total."""
 
     def __init__(self):
         self.lock = Lock()
-        self.recent = deque()
         self.active = set()
 
     def enter(self, player_id):
         with self.lock:
-            now = monotonic()
-            while self.recent and self.recent[0][0] <= now - 60:
-                self.recent.popleft()
-            if (player_id in self.active or len(self.active) >= 4 or len(self.recent) >= 60
-                    or sum(p == player_id for _, p in self.recent) >= 10):
+            if player_id in self.active or len(self.active) >= 4:
                 raise TooManyRequests("assistant_rate_limited")
-            self.recent.append((now, player_id))
             self.active.add(player_id)
 
     def leave(self, player_id):
@@ -121,6 +115,8 @@ class RequestBudget:
 
 
 budget = RequestBudget()
+#: Requests per minute, counted across every API worker: 10 per player and 60 in total.
+rate = SharedBudget("assistant", per_subject=10, overall=60, window_seconds=60, error="assistant_rate_limited")
 
 
 def is_enabled() -> bool:
@@ -139,12 +135,13 @@ def provider_messages(body: AssistantRequest) -> list[dict]:
     ]
 
 
-async def ask(*, body: AssistantRequest, player_id: str) -> AssistantReply:
+async def ask(*, body: AssistantRequest, player_id: str, db: Session) -> AssistantReply:
     if not is_enabled():
         raise AssistantUnavailable("assistant_not_configured")
     settings = get_settings()
     budget.enter(player_id)
     try:
+        await asyncio.to_thread(rate.spend, db, player_id)
         # Official OpenAI SDK, pointed at OpenRouter. No automatic paid retries.
         async with asyncio.timeout(45), AsyncOpenAI(
             api_key=settings.ai_api_key.get_secret_value(), base_url=settings.ai_base_url,

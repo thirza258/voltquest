@@ -1,13 +1,14 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
-import { readCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, useCourseProgressUpdates } from '../courses/progress.js'
 import CourseRewards from '../courses/CourseRewards.jsx'
 import QtCourse from './QtCourse.jsx'
 import { QT_COURSES, QT_STAGES, fieldClass, filterQtCourses, linkClass, panelClass } from './content.js'
 
 function QtHub() {
   const { t } = useI18n(), [params, setParams] = useSearchParams()
+  useCourseProgressUpdates()
   const query = params.get('q') ?? '', stage = params.get('stage') ?? '', difficulty = params.get('difficulty') ?? ''
   const progress = Object.fromEntries(QT_COURSES.map(course => [course.id, readCourseProgress(course)]))
   const passed = QT_COURSES.filter(course => progress[course.id].bestPercent >= 80)

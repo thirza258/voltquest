@@ -13,7 +13,9 @@ describe('vite-prerender', () => {
   const catalog = loadContentCatalog(contentDir)
 
   it('loads catalogs accurately', () => {
-    expect(Object.keys(catalog.qt).length).toBeGreaterThan(0)
+    // One section per track in content/course-catalog.json.
+    expect(Object.keys(catalog.sections.find(section => section.prefix === '/qt/').items).length).toBeGreaterThan(0)
+    expect(catalog.sections.map(section => section.prefix)).toContain('/label-studio/')
     expect(Object.keys(catalog.tutorials).length).toBeGreaterThan(0)
     expect(Object.keys(catalog.quests).length).toBeGreaterThan(0)
   })
@@ -46,6 +48,13 @@ describe('vite-prerender', () => {
 
     expect(qtAsync.title).not.toBe(qtGraphics.title)
     expect(qtAsync.title).not.toBe(qtStart.title)
+  })
+
+  it('titles learning paths from content/paths.json', () => {
+    expect(getRouteMetadata('/paths', catalog).title).toBe('Learning Paths — VoltQuest')
+    const network = getRouteMetadata('/paths/network-engineer', catalog)
+    expect(network.title).toBe('Network Engineer — Learning path — VoltQuest')
+    expect(network.description).toMatch(/ACLs and NAT/)
   })
 
   it('injects meta tags into an HTML template', () => {

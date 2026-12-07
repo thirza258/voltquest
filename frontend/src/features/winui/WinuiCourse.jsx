@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
-import { readCourseProgress, saveCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, saveCourseProgress, useCourseProgress } from '../courses/progress.js'
 import Assessment from '../courses/Assessment.jsx'
 import WinuiSources from './WinuiSources.jsx'
 import { codeClass, linkClass, panelClass, WINUI_REVIEWED_AT } from './content.js'
 
 export default function WinuiCourse({ course, previous, next }) {
   const { t } = useI18n(), { hash } = useLocation(), heading = useRef(null)
-  const [progress, setProgress] = useState(() => readCourseProgress(course))
+  const [progress, setProgress] = useCourseProgress(course)
   const [storageFailed, setStorageFailed] = useState(false)
   const [steps, setSteps] = useState([])
   useEffect(() => {
@@ -71,7 +71,7 @@ export default function WinuiCourse({ course, previous, next }) {
         <WinuiSources course={course} />
         <section id="challenge" className={`${panelClass} scroll-mt-6`}><h2 className="text-xl font-semibold">{t('Applied challenge')}</h2><p className="mt-3 leading-7 text-ink-secondary">{course.challenge.task}</p><h3 className="mt-4 font-semibold">{t('Evidence to include')}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">{course.challenge.acceptance.map(item => <li key={item}>{item}</li>)}</ul></section>
         <section id="exam" className={`${panelClass} scroll-mt-6`}><h2 className="mb-4 text-xl font-semibold">{t('Course exam')}</h2><Assessment exam course={course} questions={course.exam.questions} passPercent={course.exam.passPercent} onResult={grade} /></section>
-        <p className="text-sm leading-6 text-slate-600">{t('Section checks and exam scores are saved in this browser. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
+        <p className="text-sm leading-6 text-slate-600">{t('Section checks and exam scores are saved in this browser. Lessons marked as read and exam scores also sync to your account when online, where each exam is graded again. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
         <section className={panelClass}><h2 className="text-lg font-semibold">{t('Reference reading')}</h2><p className="mt-2 text-sm text-slate-600">{t('Microsoft documentation reviewed on {date}. Use the setup and deployment guidance for your selected SDK version.', { date: WINUI_REVIEWED_AT })}</p><ul className="mt-3 space-y-2 text-sm">{course.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{source.title}</a></li>)}</ul></section>
       </div>
     </div>

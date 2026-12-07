@@ -3,8 +3,8 @@ import { parseXml, walk, XmlError } from './xml.js'
 /**
  * Labeling configuration analysis for the practice studio.
  *
- * `rejections` mirror what Label Studio 1.23.1's `/api/projects/validate/` refused when probed on
- * 2026-09-28 (malformed XML, DTDs, missing name/toName/value, Choices or Labels without children,
+ * `rejections` mirror what Label Studio's `/api/projects/validate/` refused when probed on 1.23.1
+ * (2026-09-28) and again on 1.23.2 (2026-12-07) (malformed XML, DTDs, missing name/toName/value, Choices or Labels without children,
  * non-unique names, unknown toName targets). Everything else Label Studio saves, so the studio's
  * extra findings are `warnings`: configurations that save but label or export badly. This is a
  * teaching subset of the tag reference, not Label Studio's validator.

@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
-import { readCourseProgress } from '../courses/progress.js'
+import { readCourseProgress, useCourseProgressUpdates } from '../courses/progress.js'
 import { MATLAB_COURSES } from './project.js'
 import SandboxBenchLayout from '../sandbox/SandboxBenchLayout.jsx'
 import MatlabCourse from './MatlabCourse.jsx'
@@ -14,6 +14,7 @@ import { fieldClass, linkClass, panelClass } from './styles.js'
 function MatlabHub() {
   const { t } = useI18n(), { hash } = useLocation()
   const [search, setSearch] = useSearchParams()
+  useCourseProgressUpdates()
   const query = search.get('q') ?? '', difficulty = search.get('difficulty') ?? ''
   const progress = Object.fromEntries(MATLAB_COURSES.map(course => [course.id, readCourseProgress(course)]))
   const passed = MATLAB_COURSES.filter(course => progress[course.id].bestPercent >= course.exam.passPercent)
@@ -30,7 +31,7 @@ function MatlabHub() {
     <div className="grid gap-4 md:grid-cols-2">{matches.map(course => <Link key={course.id} to={`/matlab/${course.id}`} className={`${panelClass} flex flex-col hover:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500`}><p className="text-xs font-medium text-brand-700">{t(course.difficulty)} · {course.minutes} {t('min')}</p><h2 className="mt-3 text-xl font-semibold">{course.title}</h2><p className="mt-3 flex-1 text-sm leading-6 text-ink-secondary">{course.summary}</p><p className="mt-4 text-xs text-slate-600">{t('4 sections with questions · editable lab · 5-question exam')}</p><div className="mt-4 flex flex-wrap justify-between gap-2 border-t border-line pt-3 text-sm"><span className="text-slate-600">{progress[course.id].bestPercent >= course.exam.passPercent ? `${t('Passed')} · ${progress[course.id].bestPercent}%` : t('{count} of {total} sections read', { count: progress[course.id].read.length, total: course.lessons.length })}</span><span className="font-semibold text-brand-700">{t('Open course')} →</span></div></Link>)}</div>
     {!matches.length && <div className={panelClass}><h2 className="font-semibold">{t('No courses match')}</h2><button className={`${linkClass} mt-3 text-sm`} onClick={() => setSearch({})}>{t('Clear filters')}</button></div>}
     <FunctionReference />
-    <p className="mt-6 text-sm leading-6 text-slate-600">{t('Progress is saved in this browser, shared by people using it. These self-study exams do not award campaign XP or certification.')}</p>
+    <p className="mt-6 text-sm leading-6 text-slate-600">{t('Progress is saved in this browser and, when online, to your VoltQuest account, including a guest account until you claim it. Exams are graded again on the server. Self-study exams do not award campaign XP or professional certification.')}</p>
   </>
 }
 

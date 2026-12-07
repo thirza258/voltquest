@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
-import { readCourseProgress, saveCourseProgress } from './progress.js'
+import { saveCourseProgress, useCourseProgress } from './progress.js'
 import Assessment from './Assessment.jsx'
 import FundamentalsGuide from './FundamentalsGuide.jsx'
 import LessonConnections from './LessonConnections.jsx'
@@ -10,7 +10,7 @@ import LessonConnections from './LessonConnections.jsx'
 export default function StudyLesson({ lesson, children, next, basePath, sandboxLink }) {
   const { t } = useI18n()
   const { hash } = useLocation()
-  const [progress, setProgress] = useState(() => readCourseProgress(lesson))
+  const [progress, setProgress] = useCourseProgress(lesson)
   const [storageError, setStorageError] = useState(false)
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView?.({ block: 'start' })
@@ -26,7 +26,7 @@ export default function StudyLesson({ lesson, children, next, basePath, sandboxL
     <p className="my-4 text-sm"><Link className="text-brand-700 underline" to={sandboxLink} target="_blank" rel="noopener noreferrer">{t('Open a sandbox copy in a new tab')}</Link></p>
     <LessonConnections href={`${basePath}/${lesson.id}`} className="my-6" />
     <div className="mt-8 grid items-start gap-6 lg:grid-cols-2"><section><h2 className="mb-4 text-xl font-semibold">{t('Practice questions')}</h2><Assessment questions={lesson.practice} /></section><section><h2 className="mb-4 text-xl font-semibold">{t('Course exam')}</h2><p className="mb-4 text-sm text-slate-600">{t('Best exam score')}: {progress.bestPercent == null ? '—' : `${progress.bestPercent}%`} · {t('Attempts')}: {progress.attempts}</p><Assessment exam course={lesson} questions={lesson.exam.questions} passPercent={lesson.exam.passPercent} onResult={result => persist({ ...progress, attempts: progress.attempts + 1, bestPercent: Math.max(progress.bestPercent ?? 0, result.percent), lastPercent: result.percent })} /></section></div>
-    <p className="mt-6 text-sm text-slate-600">{t('Section checks and exam scores are saved in this browser. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
+    <p className="mt-6 text-sm text-slate-600">{t('Section checks and exam scores are saved in this browser. Lessons marked as read and exam scores also sync to your account when online, where each exam is graded again. Unsubmitted answers last for this visit. Self-study exams do not award campaign XP.')}</p>
     {storageError && <p role="alert" className="mt-2 text-sm text-amber-800">{t('Browser storage is unavailable. Progress will last only for this visit.')}</p>}
     <nav className="mt-8 flex flex-wrap gap-4 border-t border-line pt-5" aria-label={t('Lesson resources')}>{lesson.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-700 underline">{source.title}</a>)}{next && <Link className="text-sm font-semibold text-brand-700 underline" to={`${basePath}/${next.id}`}>{t('Next lesson')}: {t(next.title)}</Link>}</nav>
   </>

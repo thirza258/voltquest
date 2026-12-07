@@ -1,0 +1,10 @@
+<View>
+  <Header value="Which team should handle this ticket?"/>
+  <Text name="ticket" value="$text"/>
+  <Choices name="area" toName="ticket" choice="single" showInline="true" required="true">
+    <Choice value="Battery" hotkey="1"/>
+    <Choice value="Connectivity" hotkey="2"/>
+    <Choice value="Sensor" hotkey="3"/>
+    <Choice value="Other" hotkey="4"/>
+  </Choices>
+</View>

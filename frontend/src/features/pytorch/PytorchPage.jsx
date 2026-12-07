@@ -14,7 +14,7 @@ const track = {
   eyebrow: 'PyTorch deep learning',
   title: 'Build and train ML models with PyTorch',
   intro: 'Go from tensors and autograd to a complete, reproducible training pipeline. Learn nn.Module, the training loop, datasets, linear regression, an MLP classifier, a convolutional network, evaluation and saving — each with a runnable Python program.',
-  metrics: '10 courses · 40 section checkpoints · 10 exams',
+  metrics: '{courses} courses · {lessons} section checkpoints · {exams} exams',
   continueLabel: 'Continue the PyTorch path',
   capstoneId: 'torch-capstone',
   capstoneLabel: 'Jump to the ML capstone',

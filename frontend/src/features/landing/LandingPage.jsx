@@ -1018,6 +1018,7 @@ export function LandingPage() {
               <Link to="/iot-c" className="py-1 hover:text-brand-600">{t('Embedded IoT in C')}</Link>
               <Link to="/excel" className="py-1 hover:text-brand-600">{t('Microsoft Excel & Data Analytics')}</Link>
               <Link to="/networking" className="py-1 hover:text-brand-600">{t('Computer networking & network simulator')}</Link>
+              <Link to="/label-studio" className="py-1 hover:text-brand-600">{t('Data labeling with Label Studio')}</Link>
               <Link to="/sandbox" className="py-1 hover:text-brand-600">{t("Sandbox")}</Link>
               <Link to="/showcase" className="py-1 hover:text-brand-600">{t("Showcase")}</Link>
               <Link to="/community" className="py-1 hover:text-brand-600">{t("Community")}</Link>
