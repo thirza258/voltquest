@@ -6,7 +6,8 @@
 backend/.venv
 backend/tests
 backend/*.db
-# frontend/dist
+# Built inside the frontend image; never ship the host's bundle.
+frontend/dist
 frontend/test-results
 frontend/playwright-report
 frontend/.vite
