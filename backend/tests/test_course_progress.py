@@ -35,7 +35,7 @@ def answers_for(course, wrong=0):
 
 
 def test_every_catalogue_exam_grades_its_own_answer_key(courses):
-    assert len(courses) == 289
+    assert len(courses) == 329
     for course in courses.values():
         assert grade_exam(course, answers_for(course)) == 100
         assert grade_exam(course, answers_for(course, wrong=2)) == 60

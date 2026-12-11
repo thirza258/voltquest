@@ -140,7 +140,7 @@ lists what changed. Other rows still describe the original snapshot.
    tool first.
    *Addressed:* Alembic, with an idempotent baseline that adopts existing databases (`test_migrations.py`).
 8. **Course progress is browser-only.** `vq.courses.v1` and `vq.learning.v1` (`frontend/src/features/courses/progress.js`,
-   `learningRewards.js`) hold reads, exam scores and rewards for all 289 courses. Only campaign levels
+   `learningRewards.js`) hold reads, exam scores and rewards for all 329 courses. Only campaign levels
    have a server table. Progress therefore does not survive a new browser, and nothing server-side can
    enforce prerequisites.
    *Addressed for course progress:* `course_progress` and `course_exam_attempts`, `/api/course-progress`,
@@ -149,7 +149,7 @@ lists what changed. Other rows still describe the original snapshot.
    `coursesDirectory.js` (22 cards with typed counts such as "32+ Courses"), each track page's config,
    the `tracks` list in `content/courses.json`, `learningMap.js`, the backend `CATALOGUES` tuple,
    `vite-sitemap.js` and `SeoManager.jsx`. Course `prerequisites` are advisory links.
-10. **The catalogue has drifted.** `docs/API.md:100` says 150 certificate courses (there are 289),
+10. **The catalogue has drifted.** `docs/API.md:100` says 150 certificate courses (there are 329),
     `README.md:41` says 34 courses, and `CoursesPage.jsx:49` tells learners that these exams do not give a
     certificate, although they do.
     *Addressed:* `content/course-catalog.json` is the single registry; counts are computed and
@@ -320,7 +320,7 @@ checked by hand in a browser), 148 to 138 incomplete, 208 to 205 not implemented
 
 | ID | Requirement | Status | Evidence | Note |
 | --- | --- | --- | --- | --- |
-| 3.3-R1 | Courses. | Implemented and verified | backend/app/services/search.py _course_docs; backend/tests/test_search.py::test_every_content_result_opens_a_real_page; backend/tests/test_search.py::test_relevance_finds_the_obvious_result_first | All 289 catalogue courses are indexed (title, summary, track, lesson titles, outcomes, lesson text) in /api/search and /search. |
+| 3.3-R1 | Courses. | Implemented and verified | backend/app/services/search.py _course_docs; backend/tests/test_search.py::test_every_content_result_opens_a_real_page; backend/tests/test_search.py::test_relevance_finds_the_obvious_result_first | All 329 catalogue courses are indexed (title, summary, track, lesson titles, outcomes, lesson text) in /api/search and /search. |
 | 3.3-R2 | Learning paths. | Implemented and verified | backend/app/services/search.py _path_docs; backend/tests/test_search.py::test_every_content_result_opens_a_real_page; backend/tests/test_search.py::test_no_results_recommend_learning_paths | Every learning path is indexed; paths are also the empty-state recommendations. |
 | 3.3-R3 | Tutorials. | Implemented and verified | backend/app/services/search.py _tutorial_docs; backend/tests/test_search.py::test_every_content_result_opens_a_real_page | Every tutorial is indexed (title, summary, concepts, challenge, steps). |
 | 3.3-R4 | Projects. | Implemented and verified | backend/app/services/search.py _project_where; backend/tests/test_search.py::test_community_results_respect_visibility | Published projects (is_public with a share link), queried live; private projects never appear. |
@@ -352,7 +352,7 @@ checked by hand in a browser), 148 to 138 incomplete, 208 to 205 not implemented
 | 3.4-R5 | Verify that all listed courses resolve to valid content. | Implemented and verified | frontend/courseCatalog.test.js::has globally unique course ids and complete, gradable courses; frontend/courseCatalog.test.js::routes every hub and course page in the app | Every listed course is complete and gradable and has an app route. |
 | 3.4-R6 | Validate prerequisites and learning-path references. | Implemented and verified | frontend/courseCatalog.test.js::resolves every prerequisite to another course without cycles; backend/tests/test_paths.py::test_validation_rejects_broken_paths | Course prerequisites across all tracks, and every path and competency reference, are validated. |
 | 3.4-R7 | Generate course catalogue documentation automatically where practical. | Implemented and verified | frontend/catalogDoc.js; frontend/courseCatalog.test.js::keeps docs/CATALOG.md in step with the content (run `npm run catalog:doc`) | docs/CATALOG.md is generated (npm run catalog:doc) and checked. |
-| 3.4-AC1 | Every published course resolves successfully. | Implemented and verified | frontend/courseCatalog.test.js::routes every hub and course page in the app; backend/tests/test_certificates.py::test_issues_and_parses_exact_pdfs_for_all_160_courses | All 289 courses resolve in the app and the backend. |
+| 3.4-AC1 | Every published course resolves successfully. | Implemented and verified | frontend/courseCatalog.test.js::routes every hub and course page in the app; backend/tests/test_certificates.py::test_issues_and_parses_exact_pdfs_for_all_160_courses | All 329 courses resolve in the app and the backend. |
 | 3.4-AC2 | No duplicate course identifiers exist. | Implemented and verified | backend/app/services/catalog.py load_catalog; frontend/courseCatalog.test.js::has globally unique course ids and complete, gradable courses | Enforced at load and in the registry test. |
 | 3.4-AC3 | Documentation reflects the actual catalogue. | Implemented and verified | docs/CATALOG.md; frontend/courseCatalog.test.js::keeps docs/CATALOG.md in step with the content (run `npm run catalog:doc`) | Generated catalogue doc; stale counts in API.md and README removed. |
 | 3.4-AC4 | Missing resources are detected by automated tests. | Implemented and verified | frontend/courseCatalog.test.js::lists every hub and course in the sitemap and gives each a title | Missing routes, cards, sitemap entries, titles or content fail the test. |

@@ -32,7 +32,7 @@ def request_body(course, wrong=0):
 
 def test_issues_and_parses_exact_pdfs_for_all_160_courses(client, guest, courses, frozen_rate_windows):
     headers, player = guest
-    assert len(courses) == 289
+    assert len(courses) == 329
     for course in courses.values():
         frozen_rate_windows[0] += 600  # one certificate per rate window: the shared limit is tested separately
         response = client.post("/api/certificates", headers=headers, json=request_body(course, wrong=1))
@@ -57,7 +57,7 @@ def test_issues_and_parses_exact_pdfs_for_all_160_courses(client, guest, courses
         assert "Unproctored self-study exam" in text
         assert page["/Annots"][0].get_object()["/A"]["/URI"] == certificate["verification_url"]
         assert certificate["verification_url"].startswith("https://learn.example.test/certificates/")
-    assert len(client.get("/api/certificates/mine", headers=headers).json()["certificates"]) == 289
+    assert len(client.get("/api/certificates/mine", headers=headers).json()["certificates"]) == 329
     assert client.get("/api/players/me", headers=headers).json()["xp"] == player["xp"]
 
 

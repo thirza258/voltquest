@@ -1,6 +1,6 @@
 # VoltQuest — agent handoff log
 
-**Last verified: 2026-12-07.** This is the state document: what exists, what remains unfinished,
+**Last verified: 2026-12-10.** This is the state document: what exists, what remains unfinished,
 and what to do next. The specifications in `docs/` remain binding.
 
 | Read | When |
@@ -25,6 +25,10 @@ and what to do next. The specifications in `docs/` remain binding.
 | `docs/COMMUNITY.md` | Before editing community discussions, their moderation limits or post rendering. |
 | `docs/LABEL_STUDIO.md` | Before editing the Label Studio track, the labeling studio engine, its golden exports or the lab-pack scripts. |
 | `docs/PLATFORM_PRD_AUDIT.md` | Before platform PRD work: every requirement's status with evidence, the data/API map and the Phase 1 plan. |
+| `docs/ENGINEERING_STUDIO_PRD.md` | Before PCB/drone engineering work: the saved expansion PRD. |
+| `docs/ENGINEERING_STUDIO.md` | Shared architecture, assessment and verification for the two studios. |
+| `docs/PCB.md` | Before changing the schematic, solver, layout, ERC/DRC, manufacturing or PCB curriculum. |
+| `docs/DRONE_LAB.md` | Before changing PID, sensor fusion, missions, diagnostics, telemetry, HIL or the drone curriculum. |
 
 ## 1. Current build, not the target product
 
@@ -138,6 +142,42 @@ Read `docs/IMPLEMENTATION_STATUS.md` for requirement-to-implementation evidence 
 
 A git repository now exists (baseline `ff79723`). Preserve existing changes. Do not initialize another
 repository or commit without the user's explicit request.
+
+### PCB Engineering Studio, Drone Engineering Lab and 40-course expansion (2026-12-10)
+
+Implemented the PRD's recommended first-release core rather than the entire advanced roadmap:
+
+- **PCB Engineering Studio** (`/pcb`, `engine/pcb/`, `features/pcb/`): component library with
+  symbols/pins/footprints/datasheets/models; multi-sheet schematic editor with wires, junctions,
+  labels, power symbols, rotation/mirroring, move/delete, undo/redo and automatic netlist generation;
+  deterministic MNA DC, transient, AC/Bode, FFT, Monte Carlo, temperature, battery discharge and
+  fault-injection simulation in a Web Worker; two/four-layer layout with footprints, pads, traces,
+  vias, zones, airwires, board rules and dimensions; ERC and DRC with locateable findings; Gerber,
+  Excellon, BOM, pick-and-place, netlist, PDF and 3D-model exports with format checks; lazy Three.js
+  3D preview; grounded assistant review whose changes require approval; local autosave, JSON
+  import/export, checkpoints and bounded validation.
+- **Drone Engineering Lab** (`/drone-lab`, `engine/drone-lab/`, `features/drone-lab/`): cascaded
+  PID tuning with anti-windup, saturation, motor lag, disturbances, presets, response metrics,
+  before/after comparison and explanations; accelerometer/gyro simulation with calibration,
+  complementary, Madgwick and EKF comparison; mission planner/state machine with waypoints, geofence,
+  obstacles, receiver/GPS loss, pause/resume, RTH, emergency landing, planned-vs-flown replay;
+  twelve fault scenarios and rule-based diagnostic reports with evidence/corrections; telemetry
+  analysis, anomalies, CSV export and flight comparison; HIL contracts that are disabled and never
+  claim real-hardware compatibility. The existing Rotor Rising full simulator is unchanged.
+- **Curriculum**: 20 PCB and 20 drone courses (160 lessons, 200 exam questions, 160 checkpoint
+  questions) in `content/pcb-engineering.json` and `content/drone-engineering.json`, registered in
+  the catalogue, certificates/progress/search, course directory and sitemap. The catalogue is now
+  329 courses. The two course tracks link to the studios.
+- **Assessment**: reusable evidence-based scoring (`engine/engineering/assessment.js`) with the
+  PRD weights (15/20/20/20/10/15), configurable pass mark and safety-critical blocking. Assessment
+  tabs in both studios score the actual project/simulation/mission/diagnostic state.
+- **Verification:** full `scripts/check.sh` passes: **134 files, 2,057 frontend tests**, ESLint with
+  no errors, production build, **747.4 kB** initial gzip (below the 1,500 kB budget), and **223
+  backend tests**. Targeted suites: PCB engine 26, PCB UI 6, drone engine 19, drone UI 6, assessment
+  5, engineering courses 3, authored content 3; certificate/progress tests issue and parse PDFs for
+  all 329 courses. Sitemap has 688 URLs. Not verified:
+  real fabrication, manufacturer DFM, real flight/hardware, PX4/ArduPilot SITL, cross-browser and
+  screen-reader behaviour. Read `docs/ENGINEERING_STUDIO.md` for the precise boundaries.
 
 ## 2. Verification
 
