@@ -27,6 +27,10 @@ const IotCPage = lazy(() => import('./features/iot-c/IotCPage.jsx'))
 const ExcelPage = lazy(() => import('./features/excel/ExcelPage.jsx'))
 const NetworkingPage = lazy(() => import('./features/networking/NetworkingPage.jsx'))
 const LabelStudioPage = lazy(() => import('./features/labeling/LabelStudioPage.jsx'))
+const PcbStudioPage = lazy(() => import('./features/pcb/PcbStudioPage.jsx'))
+const PcbCoursesPage = lazy(() => import('./features/pcb/PcbCoursesPage.jsx'))
+const DroneLabPage = lazy(() => import('./features/drone-lab/DroneLabPage.jsx'))
+const DroneCoursesPage = lazy(() => import('./features/drone-lab/DroneCoursesPage.jsx'))
 const QtPage = lazy(() => import('./features/qt/QtPage.jsx'))
 const WinuiPage = lazy(() => import('./features/winui/WinuiPage.jsx'))
 const CybersecurityPage = lazy(() => import('./features/cybersecurity/CybersecurityPage.jsx'))
@@ -120,6 +124,14 @@ export default function App() {
       <Route path="/networking/:lessonId" element={<NetworkingPage />} />
       <Route path="/label-studio" element={<LabelStudioPage />} />
       <Route path="/label-studio/:lessonId" element={<LabelStudioPage />} />
+      <Route path="/pcb" element={<PcbStudioPage />} />
+      <Route path="/pcb/studio" element={<PcbStudioPage />} />
+      <Route path="/pcb-engineering" element={<PcbCoursesPage />} />
+      <Route path="/pcb-engineering/:lessonId" element={<PcbCoursesPage />} />
+      <Route path="/drone" element={<DroneCoursesPage />} />
+      <Route path="/drone-engineering" element={<DroneCoursesPage />} />
+      <Route path="/drone-engineering/:lessonId" element={<DroneCoursesPage />} />
+      <Route path="/drone-lab" element={<DroneLabPage />} />
       <Route path="/qt" element={<QtPage />} />
       <Route path="/qt/:lessonId" element={<QtPage />} />
       <Route path="/winui" element={<WinuiPage />} />

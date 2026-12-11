@@ -221,6 +221,26 @@
       "route": "/excel",
       "file": "excel.json",
       "key": "courses"
+    },
+    {
+      "id": "pcb-engineering",
+      "title": "PCB Engineering Studio",
+      "label": "PCB Engineering",
+      "hubTitle": "PCB Engineering — VoltQuest",
+      "domain": "hardware",
+      "route": "/pcb-engineering",
+      "file": "pcb-engineering.json",
+      "key": "courses"
+    },
+    {
+      "id": "drone-engineering",
+      "title": "Drone Engineering Studio",
+      "label": "Drone Engineering",
+      "hubTitle": "Drone Engineering — VoltQuest",
+      "domain": "hardware",
+      "route": "/drone-engineering",
+      "file": "drone-engineering.json",
+      "key": "courses"
     }
   ]
 }

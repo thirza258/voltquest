@@ -489,6 +489,48 @@
   <url><loc>https://pcb.nevatal.id/excel/excel-charts-visualization</loc></url>
   <url><loc>https://pcb.nevatal.id/excel/excel-statistical-analysis</loc></url>
   <url><loc>https://pcb.nevatal.id/excel/excel-analytics-capstone</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-fundamentals</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-components</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-digital</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-circuit-analysis</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-analog</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-transistors</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-opamps</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-power</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-schematic</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-footprints</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-placement-routing</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-multilayer</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-erc-drc</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-signal-integrity</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-power-integrity</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-manufacturing</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-esp32-board</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-bms</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-iot-sensor</loc></url>
+  <url><loc>https://pcb.nevatal.id/pcb-engineering/pcb-capstone</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-multirotor</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-frames</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-power</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-wiring</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-fc-architecture</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-imu</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-barometer</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-rc</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-dynamics</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-mixing</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-pid</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-estimation</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-esc</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-tuning</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-nav</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-telemetry</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-diagnostics</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-failsafe</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-hil</loc></url>
+  <url><loc>https://pcb.nevatal.id/drone-engineering/drone-capstone</loc></url>
   <url><loc>https://pcb.nevatal.id/paths</loc></url>
   <url><loc>https://pcb.nevatal.id/paths/embedded-systems</loc></url>
   <url><loc>https://pcb.nevatal.id/paths/network-engineer</loc></url>

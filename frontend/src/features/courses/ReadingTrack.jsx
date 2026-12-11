@@ -100,6 +100,10 @@ function TrackCourse({ track, course, previous, next }) {
       <h1 ref={heading} tabIndex={-1} className="mt-3 text-3xl font-semibold tracking-tight outline-none sm:text-4xl">{course.title}</h1>
       <p className="mt-4 leading-7 text-ink-secondary">{course.summary}</p>
       <div className="mt-4 flex flex-wrap gap-4 text-sm"><a className={linkClass} href="#guided-lab">{t('Jump to the guided lab')}</a>{course.code && <a className={linkClass} href="#source">{t('View and download the source')}</a>}</div>
+      {(course.objectives?.length || course.prerequisiteNote || course.prerequisites?.length) && <div className={`${panelClass} mt-5 grid gap-4 sm:grid-cols-2`}>
+        {Array.isArray(course.objectives) && course.objectives.length > 0 && <div><h2 className="text-sm font-semibold">{t('Learning objectives')}</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-ink-secondary">{course.objectives.map((objective) => <li key={objective}>{objective}</li>)}</ul></div>}
+        {course.prerequisiteNote || course.prerequisites?.length ? <div><h2 className="text-sm font-semibold">{t('Prerequisite knowledge')}</h2><p className="mt-2 text-sm leading-6 text-ink-secondary">{course.prerequisiteNote ?? course.prerequisites.join(', ')}</p></div> : null}
+      </div>}
     </header>
     <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
       <aside className={`${panelClass} lg:sticky lg:top-6`} aria-label={t('Course outline')}>

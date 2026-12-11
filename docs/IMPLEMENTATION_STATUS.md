@@ -6,6 +6,33 @@ requirement by requirement in [PLATFORM_PRD_AUDIT.md](PLATFORM_PRD_AUDIT.md). Af
 implemented, 95 blocked, 5 not applicable (snapshot before them: 211 verified). The entries below
 record what each request delivered.
 
+### PCB Engineering Studio, Drone Engineering Lab and 40-course expansion (2026-12-10)
+
+| PRD area | Implementation | Evidence |
+| --- | --- | --- |
+| PCB-01 schematic editor | Component library, symbols, pins, footprints, datasheets, nets, labels, power symbols, junctions, multi-sheet, move/rotate/mirror/delete, undo/redo, BOM | `engine/pcb/pcb.test.js`, `features/pcb/pcbStudio.test.jsx` |
+| PCB-02 simulation | DC, transient, AC/Bode, FFT, Monte Carlo, temperature, battery, power, short/open/component faults, tolerance; worker execution and deterministic seeds | `engine/pcb/simulate.js`, `engine/pcb/pcb.test.js` |
+| PCB-03 layout | Two-/four-layer board, footprints, pads, traces, vias, zones, airwires, dimensions, layer visibility | `engine/pcb/layout.js`, `features/pcb/LayoutCanvas.jsx` |
+| PCB-04 validation | ERC (unconnected pins, conflicts, power, values) and DRC (clearance, width, edge, drill, annular ring, overlap, unrouted); locateable findings | `engine/pcb/erc.js`, `engine/pcb/drc.js`, tests |
+| PCB-05 manufacturing | Gerber, Excellon, BOM, pick-and-place, netlist, PDF, 3D JSON with format checks and manifest | `engine/pcb/manufacturing.js`, tests |
+| PCB-06 3D | Lazy Three.js assembly preview with orbit/zoom/exploded view | `features/pcb/Pcb3DView.jsx` (manual) |
+| PCB-07 assistant | Grounded review and reviewable proposals; optional existing live tutor with bounded context | `engine/pcb/assistant.js`, `AssistantPanel.jsx` |
+| DRONE-03 PID lab | Cascaded PID, anti-windup, saturation, motor lag, disturbances, presets, metrics, comparison | `engine/drone-lab/control.js`, 19 engine tests |
+| DRONE-04 sensor fusion | IMU simulation, calibration, complementary/Madgwick/EKF, error comparison | `engine/drone-lab/sensorFusion.js`, tests |
+| DRONE-05 missions | Waypoints, geofence, obstacles, receiver/GPS loss, pause/resume, RTH, emergency landing, state timeline, planned vs flown, replay data | `engine/drone-lab/mission.js`, tests |
+| DRONE-06 diagnostics | 12 faults, feature extraction, root cause/evidence/correction, correction rerun | `engine/drone-lab/faults.js`, tests |
+| DRONE-07 telemetry | Analysis, anomalies, event markers, CSV, multi-run comparison | `engine/drone-lab/telemetry.js`, tests |
+| DRONE-08 HIL | Explicit profiles, message contract, bench checklist, hardware disabled | `engine/drone-lab/hil.js`, tests |
+| §5 curriculum | 20 PCB + 20 drone courses, 160 lessons, 200 exam questions, 160 checkpoints; catalogue/certificates/progress/search | content files; `test_engineering_content.py`; certificate tests 329 |
+| §6 assessment | Evidence-based weights, configurable pass mark, safety-critical blocking, attempts/trends | `engine/engineering/assessment.js`, tests, Assessment tabs |
+| §9 projects | Versioned PCB schema, experiments, checkpoints, exported/imported JSON, submission snapshot | `engine/pcb/project.js`, tests |
+| §10 safety/security | Bounded import, schema validation, worker isolation/cancellation, local-only persistence, hardware disabled, props-off checklist, explicit disclaimers | code/tests/docs |
+
+**Limits:** no server-backed engineering projects or submission upload; no ngspice; no arbitrary
+board outline drawing or copper-pour fill; no thermal/EMC analysis; no real hardware/HIL transport,
+PX4/ArduPilot lockstep or real-flight certification; no cross-browser/screen-reader certification.
+Read [ENGINEERING_STUDIO.md](ENGINEERING_STUDIO.md), [PCB.md](PCB.md) and [DRONE_LAB.md](DRONE_LAB.md).
+
 ### Platform PRD Phase 1, step 6: global search (2026-12-07)
 
 | PRD item | Implementation | Evidence |

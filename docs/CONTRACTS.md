@@ -1042,3 +1042,71 @@ sort and page in the address; typing updates it after 350 ms. Suggestions are pl
 links to `/search` from 640 px; below that it is an entry in the section menu. `/search` is in
 `robots.txt` `Disallow` and not in the sitemap (its results are pages that are). `PathPage` gives each
 competency an `id="competency-{id}"` anchor, scrolls to it and opens its details.
+
+## 37. PCB Engineering Studio and Drone Engineering Lab (2026-12-10)
+
+### Routes and content
+
+- `/pcb` and `/pcb/studio` render `features/pcb/PcbStudioPage.jsx`. `/pcb-engineering` and
+  `/pcb-engineering/:lessonId` render the 20-course track on the shared `ReadingTrack` shell.
+- `/drone-lab` renders `features/drone-lab/DroneLabPage.jsx`. `/drone`, `/drone-engineering` and
+  `/drone-engineering/:lessonId` render the 20-course drone track.
+- `content/pcb-engineering.json` and `content/drone-engineering.json` are registered entries in
+  `content/course-catalog.json` with `route`/`file`/`key`. They are therefore part of the backend
+  certificate/progress/search catalogue; the catalogue is now 329 courses. Do not add a route
+  without the registry entry.
+
+### PCB engine contracts (`frontend/src/engine/pcb/`)
+
+- **Units:** all physical project/simulation/layout data is SI. Symbol geometry is millimetres on a
+  1.27 mm grid. `formatSI`/`parseSI` are display helpers only.
+- **Project:** `createPcbProject`, `validatePcbProject`, `importPcbProject`, `exportPcbProject`,
+  `refreshProject`, `storeValidation`, `addExperiment`, `checkpoint`, `restoreCheckpoint`,
+  `duplicateProject`, `submissionSnapshot`. Schema version 1, import limit 2 MB, experiment limit 60,
+  checkpoint limit 20.
+- **Schematic/netlist:** `createSchematic`, `addComponent`, `addWire`, `addJunction`, `addLabel`,
+  `moveComponent`, `rotateComponent`, `mirrorComponent`, `buildNetlist`, `netlistToSpice`.
+  Connectivity is global by label/power name; crossings need an explicit junction; conflicting names
+  are errors.
+- **Simulation:** `runOperatingPoint`, `runTransient`, `runAc`, `runMonteCarlo`, `spectrum`,
+  `responseMetrics`, `summarizeTransient`. Inputs: `temperatureC`, `seed`, `faults`, mode options,
+  optional `cancel`/`progress`. Results include `inputs`; element results are keyed by reference and
+  carry `elementId`. Supported models and limits are in `docs/PCB.md §5`.
+- **Layout/validation/export:** `syncLayout`, `boardPads`, `computeAirwires`, `addTrace`, `addVia`,
+  `runErc`, `runDrc`, `validateDesign`, `manufacturingPackage`, `checkManufacturingOutputs`.
+  Findings always carry severity/category/message/explanation/recommendation/location/target.
+- **Assistant:** `assistantContext`, `reviewDesign`, `applyProposal`, `explainCircuit`. The reviewer
+  never mutates a project; only `applyProposal` returns a new project after explicit approval.
+
+### Drone lab contracts (`frontend/src/engine/drone-lab/`)
+
+- **Control:** `simulateTuning`, `tuningMetrics`, `explainTuning`, `PID`, `PRESETS`; deterministic for
+  a seed.
+- **Estimation:** `simulateImu`, `calibrate`, `complementaryFilter`, `madgwickFilter`,
+  `kalmanFilter`, `compareFusion`.
+- **Mission:** `MISSION_STATES`, `TRANSITIONS`, `createMission`, `validateMission`,
+  `simulateMission`; planned vs flown paths and event timeline.
+- **Faults/telemetry:** `FAULTS`, `simulateFaultRun`, `diagnose`, `diagnosticReport`,
+  `compareDiagnostic`, `analyzeTelemetry`, `detectAnomalies`, `telemetryCsv`, `compareFlights`.
+- **HIL:** `HIL_ENABLED` is false; profiles are never `verified`; compatibility is contract-level only
+  and always `realHardwareCompatible: false`. Do not present these helpers as flight firmware.
+
+### Assessment
+
+`engine/engineering/assessment.js` exports `DEFAULT_WEIGHTS` (15/20/20/20/10/15),
+`assessPcbLab`, `assessDroneLab`, `weightedScore`, `attemptSummary`. Scores come from project,
+netlist, ERC/DRC, simulation, mission, diagnostic and saved-artifact evidence. Any failed critical
+check returns `score: 0`, `safetyBlocked: true`, `passed: false`.
+
+### Persistence boundaries
+
+PCB projects and drone lab runs/checklists are local browser storage (`vq.pcb.*`,
+`vq.drone-lab.v1`), not account storage. Autosave is per-browser; JSON export is the durable copy.
+Server-backed engineering projects, submission uploads and a server assessment endpoint are not
+implemented. Imported PCB projects are schema-checked and bounded before load.
+
+### Verification
+
+See `docs/ENGINEERING_STUDIO.md §6` for the exact test files. Full-suite, lint, build and backend
+results are recorded in `AGENTS.md` when that verification is run. The studio is not a fabrication or
+flight certification, and the lab is not PX4/ArduPilot.

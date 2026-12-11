@@ -1,9 +1,10 @@
 # Course completion certificates
 
-All 289 self-study courses can issue a PDF after an 80% exam pass: 44 core, 5 robotics,
+All 329 self-study courses can issue a PDF after an 80% exam pass: 44 core, 5 robotics,
 12 vision, 10 HPC, 10 cybersecurity, 18 MATLAB, 20 AI agents, 18 computer/assembly, 13 C++/WinUI,
 16 Qt/C++, 8 AVR, 10 CUDA, 10 PyTorch, 8 kernel, 8 load balancing, 10 distributed systems,
-19 Label Studio, 10 Kubernetes, 10 game modding, 10 embedded IoT in C, 10 Excel and 10 networking.
+19 Label Studio, 10 Kubernetes, 10 game modding, 10 embedded IoT in C, 10 Excel, 10 networking,
+20 PCB engineering and 20 drone engineering.
 The shared exam presents the certificate form after a passing result. Existing records recover
 on course load and at `/certificates`; `/certificates/:certificateId` is the public verifier.
 
@@ -66,7 +67,7 @@ File checking needs HTTPS or localhost. The record and exact original remain dow
 
 ## Verification
 
-Backend tests issue/parse PDFs for all 289 courses, checking extracted names, titles, scores,
+Backend tests issue/parse PDFs for all 329 courses, checking extracted names, titles, scores,
 identifiers, clickable URLs and exact hashes. They cover rejected answers, version/auth/consent,
 immutable replay, ownership, account recovery, catalogue changes, codes and untrusted Host headers.
 Frontend tests cover form gating, submitted answers, downloads, locale/account changes, unavailable
