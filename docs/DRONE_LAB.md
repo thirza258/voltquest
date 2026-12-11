@@ -1,6 +1,6 @@
 # Drone Engineering Lab
 
-Open `/drone-lab`; the 20-course track is `/drone-engineering`. The lab adds control, estimation,
+Open `/drone-lab`, or the sandbox bench `/sandbox?bench=drone-lab`; the 20-course track is `/drone-engineering`. The lab adds control, estimation,
 mission, diagnostics and telemetry tools beside the existing Rotor Rising builder (`/sandbox?bench=drone`),
 which remains the full 6-DOF/ESC/blackbox simulator. Read [ENGINEERING_STUDIO.md](ENGINEERING_STUDIO.md)
 for the shared contracts and [ENGINEERING_STUDIO_PRD.md](ENGINEERING_STUDIO_PRD.md) for requirements.

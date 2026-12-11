@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
+import SandboxBenchLayout from '../sandbox/SandboxBenchLayout.jsx'
 import { Badge, Button, NumberField } from '../../ui/index.js'
 import { LineChart } from '../pcb/Charts.jsx'
 import { downloadJson, downloadText } from '../../lib/download.js'
@@ -55,7 +56,7 @@ function MissionPlot({ result }) {
   </svg>
 }
 
-export default function DroneLabPage() {
+export default function DroneLabPage({ sandbox = false }) {
   const { t } = useI18n()
   const [tab, setTab] = useState('pid')
   const [store, setStore] = useState(loadStore)
@@ -131,9 +132,7 @@ export default function DroneLabPage() {
     { name: 'Roll', points: diagnostic.series.map((sample) => ({ x: sample.t, y: sample.roll })), color: '#be123c' },
   ] : [], [diagnostic])
 
-  return <div className="min-h-screen bg-surface-page">
-    <AppHeader center={<div className="flex min-w-0 items-center gap-2"><span className="truncate text-xs font-semibold sm:text-sm">{t('Drone Engineering Lab')}</span><Badge tone="brand">{t('Teaching model')}</Badge></div>} />
-    <main className="mx-auto max-w-[1400px] px-3 py-4 sm:px-5">
+  const content = <main className="mx-auto max-w-[1400px] px-3 py-4 sm:px-5">
       <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-line bg-white p-2 text-xs"><Link className="font-semibold text-brand-700 underline" to="/drone-engineering">{t('All drone courses')}</Link><span className="text-slate-300">/</span><Link className="text-slate-600 underline" to="/sandbox?bench=drone">{t('Full drone sandbox')}</Link><span className="ml-auto text-slate-500">{t('Experiments save in this browser')} · {store.runs.length}/{SAVE_LIMIT}</span></div>
       <div className="rounded-lg border border-line bg-white p-2"><div className="flex flex-wrap gap-1" role="tablist" aria-label={t('Drone lab views')}>{TABS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className={`rounded px-2.5 py-1.5 text-xs font-medium ${tab === id ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`} onClick={() => setTab(id)}>{t(label)}</button>)}</div></div>
       {notice && <p role="status" className="mt-2 rounded bg-teal-50 p-2 text-xs text-brand-800">{notice}</p>}
@@ -202,6 +201,12 @@ export default function DroneLabPage() {
       </div>}
       {tab === 'assessment' && <div className="mt-3 space-y-3"><label className="block rounded-lg border border-line bg-white p-3 text-xs">{t('Experiment notes')}<textarea className="mt-1 min-h-20 w-full rounded border border-line p-2 text-sm" value={assessmentNotes} onChange={(event) => setAssessmentNotes(event.target.value)} placeholder={t('Record the configuration, seed, test procedure and observed results.')} /></label><EngineeringAssessment label="Drone laboratory assessment" result={assessmentResult} onRun={() => setAssessmentResult(assessDroneLab({ pidResult, missionResult, diagnosticReport: diagnosticReportState, requirements: { sensorEvidence: fusion ? `Complementary RMSE ${fusion.metrics.complementary.rmse.toFixed(2)}°, Madgwick ${fusion.metrics.madgwick.rmse.toFixed(2)}°, Kalman ${fusion.metrics.kalman.rmse.toFixed(2)}°` : null, notes: assessmentNotes, artifactSaved: store.runs.length > 0, diagnostics: Boolean(diagnosticReportState) } }))} /></div>}
       <p className="mt-4 text-xs leading-5 text-slate-500">{t('Drone Engineering Lab: deterministic teaching models for control, estimation, mission sequencing, diagnostics and telemetry. It is separate from the full Rotor Rising sandbox and does not certify real flight.')}</p>
-    </main>
+  </main>
+  if (sandbox) return <SandboxBenchLayout bench="drone-lab" variant="app" description={t('PID tuning, sensor fusion, missions, fault diagnostics and telemetry. Runs save in this browser.')} courseLink="/drone-engineering" courseLinkLabel={t('All drone courses')}>
+    <div className="h-full overflow-y-auto">{content}</div>
+  </SandboxBenchLayout>
+  return <div className="min-h-screen bg-surface-page">
+    <AppHeader center={<div className="flex min-w-0 items-center gap-2"><span className="truncate text-xs font-semibold sm:text-sm">{t('Drone Engineering Lab')}</span><Badge tone="brand">{t('Teaching model')}</Badge></div>} />
+    {content}
   </div>
 }

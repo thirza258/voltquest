@@ -679,8 +679,10 @@ is extended. The showcase detail page gains one link to `/community?project=<slu
 
 `features/sandbox/sandboxDirectory.js` is the single list of benches. Each entry has an `id`, a short
 `name` for the rail and footer, a page `title`, a `description` of only what the bench executes, a
-`path`, a `bench` query value, an `icon` and a `saving` mode. `saving` is `'draft'` for the circuit
-and drone workspaces, which autosave, and `'manual'` for everything else. The exported counts
+`path`, a `bench` query value, an `icon` and a `saving` mode. `saving` is `'draft'` for the circuit,
+drone and PCB studios, which autosave, and `'manual'` for everything else. The PCB studio and
+Drone Engineering Lab are also reachable as sandbox benches at `/sandbox?bench=pcb` and
+`/sandbox?bench=drone-lab`. The exported counts
 (`CIRCUIT_PART_TYPES`, `MATLAB_BROWSER_FUNCTIONS`, `CYBER_DEFENSES`, `HPC_LABS`) are asserted against the
 registry and content in `sandboxNav.test.jsx`.
 
@@ -1049,7 +1051,8 @@ competency an `id="competency-{id}"` anchor, scrolls to it and opens its details
 
 - `/pcb` and `/pcb/studio` render `features/pcb/PcbStudioPage.jsx`. `/pcb-engineering` and
   `/pcb-engineering/:lessonId` render the 20-course track on the shared `ReadingTrack` shell.
-- `/drone-lab` renders `features/drone-lab/DroneLabPage.jsx`. `/drone`, `/drone-engineering` and
+- `/drone-lab` renders `features/drone-lab/DroneLabPage.jsx`; `/sandbox?bench=pcb` and
+  `/sandbox?bench=drone-lab` render the same pages inside the sandbox shell. `/drone`, `/drone-engineering` and
   `/drone-engineering/:lessonId` render the 20-course drone track.
 - `content/pcb-engineering.json` and `content/drone-engineering.json` are registered entries in
   `content/course-catalog.json` with `route`/`file`/`key`. They are therefore part of the backend

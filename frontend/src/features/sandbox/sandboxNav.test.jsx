@@ -76,14 +76,16 @@ describe('Course catalog consistency', () => {
 })
 
 describe('Sandbox sidebar navigation', () => {
-  it('lists eleven benches with canonical names and counts checked against the real content', () => {
-    expect(ALL_SANDBOXES).toHaveLength(13)
+  it('lists fifteen benches with canonical names and counts checked against the real content', () => {
+    expect(ALL_SANDBOXES).toHaveLength(15)
     expect(getSandbox('circuit').name).toBe('Circuit & breadboard')
     expect(getSandboxByBench('avr')).toMatchObject({ name: 'AVR assembler IDE', title: 'AVR assembler sandbox', saving: 'manual' })
     expect(getSandboxByBench('matlab')).toMatchObject({ name: 'MATLAB', title: 'MATLAB sandbox', saving: 'manual' })
     expect(getSandboxByBench('excel')).toMatchObject({ name: 'Microsoft Excel', title: 'Microsoft Excel sandbox', saving: 'manual' })
     expect(getSandboxByBench('drone').saving).toBe('draft')
-    expect(new Set(ALL_SANDBOXES.map(item => item.title)).size).toBe(13)
+    expect(getSandboxByBench('pcb')).toMatchObject({ name: 'PCB engineering', title: 'PCB Engineering Studio', saving: 'draft' })
+    expect(getSandboxByBench('drone-lab')).toMatchObject({ name: 'Drone engineering', title: 'Drone Engineering Lab', saving: 'manual' })
+    expect(new Set(ALL_SANDBOXES.map(item => item.title)).size).toBe(15)
     expect(CIRCUIT_PART_TYPES).toBe(listDefs().length)
     expect(MATLAB_BROWSER_FUNCTIONS).toBe(matlabReference.functions.filter(item => item.scope === 'browser').length)
     expect(CYBER_DEFENSES).toBe(Object.keys(CONTROLS).length)
@@ -104,7 +106,7 @@ describe('Sandbox sidebar navigation', () => {
     const rail = screen.getByRole('complementary', { name: 'All available sandboxes' })
     for (const sandbox of ALL_SANDBOXES) expect(within(rail).getByText(sandbox.name)).toBeTruthy()
     expect(within(rail).getByRole('link', { current: 'page' }).textContent).toContain('Circuit & breadboard')
-    expect(rail.textContent).toContain('Circuit and drone drafts save automatically')
+    expect(rail.textContent).toContain('Circuit, drone and PCB drafts save automatically')
     expect(rail.textContent).not.toContain('Local work is saved')
   })
 

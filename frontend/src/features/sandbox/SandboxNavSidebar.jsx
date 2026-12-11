@@ -110,7 +110,7 @@ export default function SandboxNavSidebar({ currentBench = 'circuit', className 
         </nav>
         {!collapsed && (
           <p className="border-t border-line p-3 text-xxs leading-4 text-slate-600">
-            {t('Circuit and drone drafts save automatically. Other benches store work only when you save; this rail asks before leaving unsaved changes.')}
+            {t('Circuit, drone and PCB drafts save automatically. Other benches store work only when you save; this rail asks before leaving unsaved changes.')}
           </p>
         )}
       </aside>

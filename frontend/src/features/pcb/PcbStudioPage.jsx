@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
+import SandboxBenchLayout from '../sandbox/SandboxBenchLayout.jsx'
 import { Badge, Button } from '../../ui/index.js'
 import { downloadJson } from '../../lib/download.js'
 import { COMPONENT_LIST, COMPONENT_CATEGORIES, getComponent } from '../../engine/pcb/library.js'
@@ -43,7 +44,7 @@ function loadInitial() {
   return stored ?? createPcbProject({ name: nextLocalName(listPcbProjects()) })
 }
 
-export default function PcbStudioPage() {
+export default function PcbStudioPage({ sandbox = false }) {
   const { t } = useI18n()
   const [searchParams] = useSearchParams()
   const courseParam = searchParams.get('course')
@@ -328,9 +329,7 @@ export default function PcbStudioPage() {
 
   const selectedPlacement = selection?.kind === 'placement' ? project.layout.placements.find((entry) => entry.id === selection.id) : null
 
-  return <div className="min-h-screen bg-surface-page">
-    <AppHeader center={<div className="flex min-w-0 items-center gap-2"><span className="truncate text-xs font-semibold sm:text-sm">{t('PCB Engineering Studio')}</span><Badge tone="brand">{t('Prototype')}</Badge></div>} />
-    <main className="mx-auto max-w-[1600px] px-3 py-4 sm:px-5">
+  const content = <main className="mx-auto max-w-[1600px] px-3 py-4 sm:px-5">
       <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-line bg-white p-2">
         <Link to="/courses" className="rounded px-2 py-1 text-xs font-semibold text-brand-700 underline">{t('All courses')}</Link>{project.courseId && <><span className="text-slate-300">/</span><Link to={`/pcb-engineering/${project.courseId}`} className="rounded px-2 py-1 text-xs font-semibold text-brand-700 underline">{t('Course lab')}</Link></>}
         <span className="text-slate-300">/</span>
@@ -424,6 +423,12 @@ export default function PcbStudioPage() {
           <p className="px-1 text-[11px] leading-5 text-slate-500">{t('Teaching solver: MNA DC, transient, AC, FFT, Monte Carlo, temperature and battery discharge. Not ngspice, not a fabrication or hardware certification.')}</p>
         </aside>
       </div>
-    </main>
+  </main>
+  if (sandbox) return <SandboxBenchLayout bench="pcb" variant="app" description={t('Schematic capture, simulation, PCB layout, ERC/DRC and manufacturing exports. Projects autosave in this browser.')} courseLink="/pcb-engineering" courseLinkLabel={t('All PCB courses')}>
+    <div className="h-full overflow-y-auto">{content}</div>
+  </SandboxBenchLayout>
+  return <div className="min-h-screen bg-surface-page">
+    <AppHeader center={<div className="flex min-w-0 items-center gap-2"><span className="truncate text-xs font-semibold sm:text-sm">{t('PCB Engineering Studio')}</span><Badge tone="brand">{t('Prototype')}</Badge></div>} />
+    {content}
   </div>
 }

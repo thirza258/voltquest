@@ -11,6 +11,13 @@ beforeEach(() => installMemoryStorage())
 afterEach(() => cleanup())
 const lab = () => render(<LocaleProvider><MemoryRouter><DroneLabPage /></MemoryRouter></LocaleProvider>)
 
+it('opens inside the sandbox shell when requested', () => {
+  render(<LocaleProvider><MemoryRouter><DroneLabPage sandbox /></MemoryRouter></LocaleProvider>)
+  expect(screen.getByRole('complementary', { name: 'All available sandboxes' })).toBeTruthy()
+  expect(screen.getByRole('tab', { name: 'PID lab' })).toBeTruthy()
+  expect(screen.getAllByRole('link', { name: 'All drone courses' }).length).toBeGreaterThan(0)
+})
+
 it('opens the PID lab with a live response and metrics', () => {
   lab()
   expect(screen.getByText('Drone Engineering Lab')).toBeTruthy()

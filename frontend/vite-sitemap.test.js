@@ -176,6 +176,8 @@ describe('collectRoutes', () => {
         '/sandbox?bench=ai-agents',
         '/sandbox?bench=computer',
         '/sandbox?bench=excel',
+        '/sandbox?bench=pcb',
+        '/sandbox?bench=drone-lab',
         '/sandbox?bench=vision&lesson=opencv-foundations',
         '/sandbox?bench=robotics&lesson=robot-motion',
         '/sandbox?bench=hpc&lesson=hpc-correctness',

@@ -1,6 +1,6 @@
 # PCB Engineering Studio
 
-Open `/pcb`. The studio is a browser teaching EDA workflow: schematic → netlist → simulation →
+Open `/pcb`, or the sandbox bench `/sandbox?bench=pcb`. The studio is a browser teaching EDA workflow: schematic → netlist → simulation →
 layout → ERC/DRC → manufacturing export → 3D preview, with a grounded design review. The course
 track is `/pcb-engineering`. Read [ENGINEERING_STUDIO.md](ENGINEERING_STUDIO.md) for the shared
 contracts and [ENGINEERING_STUDIO_PRD.md](ENGINEERING_STUDIO_PRD.md) for the requirements.

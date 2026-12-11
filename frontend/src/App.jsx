@@ -61,6 +61,8 @@ function SandboxRoute() {
   if (search.get('bench') === 'excel') return <ExcelPage sandbox />
   if (search.get('bench') === 'network') return <NetworkingPage sandbox />
   if (search.get('bench') === 'label-studio') return <LabelStudioPage sandbox />
+  if (search.get('bench') === 'pcb') return <PcbStudioPage sandbox />
+  if (search.get('bench') === 'drone-lab') return <DroneLabPage sandbox />
   if (search.get('bench') === 'cybersecurity') return <CybersecurityPage sandbox />
   if (search.get('bench') === 'hpc') return <HpcPage sandbox />
   if (search.get('bench') === 'vision') return <VisionPage sandbox />

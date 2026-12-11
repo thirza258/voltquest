@@ -14,6 +14,13 @@ function studio() {
   return render(<LocaleProvider><MemoryRouter><PcbStudioPage /></MemoryRouter></LocaleProvider>)
 }
 
+it('opens inside the sandbox shell when requested', () => {
+  render(<LocaleProvider><MemoryRouter><PcbStudioPage sandbox /></MemoryRouter></LocaleProvider>)
+  expect(screen.getByRole('complementary', { name: 'All available sandboxes' })).toBeTruthy()
+  expect(screen.getByRole('application', { name: 'Schematic editor' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'All PCB courses' })).toBeTruthy()
+})
+
 it('opens the PCB studio with the starter schematic and local project controls', () => {
   studio()
   expect(screen.getByText('PCB Engineering Studio')).toBeTruthy()

@@ -92,7 +92,7 @@ export function collectRoutes(contentDir) {
   const networkingCourses = idsOf('networking')
   const labelStudioCourses = idsOf('label-studio')
 
-  const sandboxBenches = ['matlab', 'cybersecurity', 'hpc', 'vision', 'robotics', 'ai-agents', 'computer', 'excel', ...(networkingCourses.length ? ['network'] : []), ...(labelStudioCourses.length ? ['label-studio'] : [])].map(bench => `/sandbox?bench=${bench}`)
+  const sandboxBenches = ['matlab', 'cybersecurity', 'hpc', 'vision', 'robotics', 'ai-agents', 'computer', 'excel', 'pcb', 'drone-lab', ...(networkingCourses.length ? ['network'] : []), ...(labelStudioCourses.length ? ['label-studio'] : [])].map(bench => `/sandbox?bench=${bench}`)
   const sandboxPresets = [
     ...visionLessons.map(id => `/sandbox?bench=vision&lesson=${id}`),
     ...roboticsLessons.map(id => `/sandbox?bench=robotics&lesson=${id}`),

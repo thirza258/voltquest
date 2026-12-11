@@ -9,9 +9,9 @@ Engineering Studio and Drone Engineering Lab. The source requirements are in
 
 | Area | Route | Source |
 | --- | --- | --- |
-| PCB studio (schematic, simulation, layout, validation, manufacture, 3D, assistant) | `/pcb` | `features/pcb/`, `engine/pcb/` |
+| PCB studio (schematic, simulation, layout, validation, manufacture, 3D, assistant) | `/pcb` · sandbox `/sandbox?bench=pcb` | `features/pcb/`, `engine/pcb/` |
 | PCB curriculum (20 courses, labs, exams, certificates) | `/pcb-engineering` | `content/pcb-engineering.json` |
-| Drone engineering lab (PID, fusion, missions, diagnostics, telemetry, HIL) | `/drone-lab` | `features/drone-lab/`, `engine/drone-lab/` |
+| Drone engineering lab (PID, fusion, missions, diagnostics, telemetry, HIL) | `/drone-lab` · sandbox `/sandbox?bench=drone-lab` | `features/drone-lab/`, `engine/drone-lab/` |
 | Drone curriculum (20 courses, labs, exams, certificates) | `/drone-engineering` | `content/drone-engineering.json` |
 | Reusable engineering assessment | shared engine | `engine/engineering/assessment.js` |
 
@@ -81,7 +81,7 @@ score for feedback but returns `score: 0`, `safetyBlocked: true`, `passed: false
   exams and server-compatible exam keys.
 - Certificate and course-progress tests now cover all 329 catalogue courses.
 
-Full `scripts/check.sh` passes: 134 frontend files / 2,057 tests, ESLint clean, build and 747.4 kB
+Full `scripts/check.sh` passes: 134 frontend files / 2,059 tests, ESLint clean, build and 748.0 kB
 initial gzip, 223 backend tests. **Not verified / not claimed:** real fabrication of any exported board, manufacturer-specific DFM,
 thermal or EMC performance, real drone flight, real hardware-in-the-loop transport, PX4/ArduPilot
 lockstep, hardware timing, browser cross-device performance and screen-reader behaviour. The solver

@@ -6946,5 +6946,15 @@
   "Suggestions": "Saran",
   "Try fewer or shorter words, or remove a filter. Course and path text is in English.": "Coba kata yang lebih sedikit atau lebih pendek, atau hapus filter. Teks kursus dan jalur belajar berbahasa Inggris.",
   "Too many searches from this connection. Wait a minute and try again.": "Terlalu banyak pencarian dari koneksi ini. Tunggu satu menit lalu coba lagi.",
-  "Search is not available right now. Courses and learning paths remain available from their own pages.": "Pencarian sedang tidak tersedia. Kursus dan jalur belajar tetap dapat dibuka dari halamannya masing-masing."
+  "Search is not available right now. Courses and learning paths remain available from their own pages.": "Pencarian sedang tidak tersedia. Kursus dan jalur belajar tetap dapat dibuka dari halamannya masing-masing.",
+  "PCB engineering": "Rekayasa PCB",
+  "PCB Engineering Studio": "Studio Rekayasa PCB",
+  "Drone engineering": "Rekayasa drone",
+  "Drone Engineering Lab": "Lab Rekayasa Drone",
+  "Schematic capture, simulation, PCB layout, ERC/DRC and manufacturing exports. Projects autosave in this browser.": "Tangkap skematik, simulasi, tata letak PCB, ERC/DRC, dan ekspor manufaktur. Proyek tersimpan otomatis di peramban ini.",
+  "PID tuning, sensor fusion, waypoint missions, fault diagnostics and telemetry analysis. Save experiments and runs in this browser.": "Penyetelan PID, fusi sensor, misi waypoint, diagnostik kesalahan, dan analisis telemetri. Simpan eksperimen dan rekaman di peramban ini.",
+  "PID tuning, sensor fusion, missions, fault diagnostics and telemetry. Runs save in this browser.": "Penyetelan PID, fusi sensor, misi, diagnostik kesalahan, dan telemetri. Rekaman tersimpan di peramban ini.",
+  "Circuit, drone and PCB drafts save automatically. Other benches store work only when you save; this rail asks before leaving unsaved changes.": "Draf sirkuit, drone, dan PCB tersimpan otomatis. Bangku lain menyimpan pekerjaan hanya saat Anda menyimpannya; panel ini bertanya sebelum meninggalkan perubahan yang belum disimpan.",
+  "All PCB courses": "Semua kursus PCB",
+  "All drone courses": "Semua kursus drone"
 }

@@ -549,6 +549,8 @@
   <url><loc>https://pcb.nevatal.id/sandbox?bench=ai-agents</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=computer</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=excel</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=pcb</loc></url>
+  <url><loc>https://pcb.nevatal.id/sandbox?bench=drone-lab</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=network</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=label-studio</loc></url>
   <url><loc>https://pcb.nevatal.id/sandbox?bench=vision&amp;lesson=opencv-foundations</loc></url>
