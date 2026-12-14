@@ -58,12 +58,13 @@ export default function CourseTrackCard({ course }) {
     <div className="group flex flex-col justify-between rounded-xl border border-line bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-md">
       <div>
         {/* Card Header: Category badge, Icon, Metrics */}
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+        {/* Wraps: translated categories and metrics can be longer than a 375 px card. */}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
             <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${tone.bg} ${tone.text} border ${tone.border}`}>
               <IconComponent size={18} />
             </span>
-            <Badge tone="brand">{t(course.category)}</Badge>
+            <Badge tone="brand" className="!whitespace-normal">{t(course.category)}</Badge>
           </div>
           <span className="text-xs font-medium text-slate-500">{t(course.metrics, metricsValues(trackById(course.id)))}</span>
         </div>

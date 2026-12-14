@@ -44,5 +44,5 @@ Nothing runs in the browser. VoltQuest does not execute native C binaries or fla
 - Course directory card in `frontend/src/features/courses/coursesDirectory.js` (`hardware` domain, `ALL_COURSES` count at 19).
 - Sitemap generation in `frontend/vite-sitemap.js` and regenerated `frontend/public/sitemap.xml` (539 URLs).
 - Certificate catalogue entry in `backend/app/services/certificates.py` (`iot-c.json`, 244 total courses).
-- Indonesian translations in `frontend/src/i18n/id.json`.
+- Indonesian translations in `frontend/src/i18n/locales/id.json`.
 - Test suites: `frontend/src/features/iot-c/iotC.test.jsx`, `frontend/vite-sitemap.test.js`, `backend/tests/test_iot_c_content.py`, `backend/tests/test_certificates.py`.

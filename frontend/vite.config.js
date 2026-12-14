@@ -58,6 +58,7 @@ export default defineConfig({
     // `// @vitest-environment jsdom` docblock on their first line.
     environment: 'node',
     include: ['src/**/*.test.{js,jsx}', '*.test.js'],
+    setupFiles: ['./src/test-utils/locales.js'],
     globals: false,
     testTimeout: 30000,
     hookTimeout: 30000,

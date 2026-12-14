@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { COURSES, COURSE_TRACKS, getCourse, getTrack, gradeQuestions } from './content.js'
 import { TUTORIALS } from '../../content/index.js'
-import dictionary from '../../i18n/id.json'
+import dictionary from '../../i18n/locales/id.json'
 
 const narratives = course => [course.title, course.summary, course.workedExample, course.application, course.lab.task, ...(course.extraLabs ?? []).map(lab => lab.task), ...course.formulas.flatMap(formula => [formula.title, formula.symbols, formula.assumptions, formula.example]),
   ...course.lessons.flatMap(lesson => [lesson.title, lesson.text]),

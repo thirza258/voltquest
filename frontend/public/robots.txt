@@ -14,6 +14,38 @@ Disallow: /community/
 # Search results repeat pages that are already listed in the sitemap.
 Disallow: /search
 
+# The same pages in every other language (/id, /es, /ja, /ru, /zh-cn; see ../localeRoutes.js).
+Disallow: /id/profile
+Disallow: /id/certificates/
+Disallow: /id/sandbox/
+Disallow: /id/showcase/
+Disallow: /id/community/
+Disallow: /id/search
+Disallow: /es/profile
+Disallow: /es/certificates/
+Disallow: /es/sandbox/
+Disallow: /es/showcase/
+Disallow: /es/community/
+Disallow: /es/search
+Disallow: /ja/profile
+Disallow: /ja/certificates/
+Disallow: /ja/sandbox/
+Disallow: /ja/showcase/
+Disallow: /ja/community/
+Disallow: /ja/search
+Disallow: /ru/profile
+Disallow: /ru/certificates/
+Disallow: /ru/sandbox/
+Disallow: /ru/showcase/
+Disallow: /ru/community/
+Disallow: /ru/search
+Disallow: /zh-cn/profile
+Disallow: /zh-cn/certificates/
+Disallow: /zh-cn/sandbox/
+Disallow: /zh-cn/showcase/
+Disallow: /zh-cn/community/
+Disallow: /zh-cn/search
+
 # The JSON API serves data, not pages.
 Disallow: /api/
 

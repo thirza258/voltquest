@@ -29,6 +29,6 @@ Boot and crash-risk caveats. Lab step checkboxes record the learner's own observ
 Route in `App.jsx` (`/kernel`, `/kernel/:lessonId`), nav section in `AppHeader.jsx`, sitemap in
 `vite-sitemap.js` (guarded read + conditional inclusion), directory card in
 `features/courses/coursesDirectory.js` (the `systems` domain), certificate catalogue entry (`kernel.json`),
-and Indonesian chrome in `i18n/id.json`. `features/kernel/kernel.test.jsx` validates the content shape and
+and Indonesian chrome in `i18n/locales/id.json`. `features/kernel/kernel.test.jsx` validates the content shape and
 the hub/course/exam/download behaviour. See also `docs/LOADBALANCER.md` and `docs/DISTRIBUTED.md`, which
 share the same `ReadingTrack` shell.

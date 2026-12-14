@@ -216,6 +216,54 @@ numeric output, command dispatch and LED state transitions on all four C++ board
 
 ## 3. Completed in this continuation
 
+### Six languages with indexable language URLs (2026-12-14)
+
+Merged `origin/main` (a1e24f1: machine-translated `src/i18n/locales/{id,es,ja,ru,zh-CN}.json`, PCB/drone
+studios) and wired the locales. Contract: `docs/CONTRACTS.md` §38.
+
+- **Routing**: `frontend/localeRoutes.js` (locale list, prefixes, `splitLocale`, `localizePath`,
+  `alternateLinks`, `localizeTitle`) is shared by the app and the build. `src/i18n/localeHistory.js` wraps
+  the browser history for `unstable_HistoryRouter`: routes see unprefixed paths, links get the prefix,
+  a language change rewrites the URL in place (no remount), Back/Forward follow the URL's language.
+  `main.jsx` loads the start locale first; URL prefix beats the stored `vq.locale`.
+- **Dictionaries**: lazy (`loadLocale`, `import.meta.glob`); `src/i18n/id.json` is gone, its curated
+  values won in `locales/id.json`. The English initial JS payload fell from 691.6 to 410.2 kB gzipped
+  (the budget step measures English only). `main.jsx` waits for the dictionary before the first render, so
+  a first visit in another language loads 410 kB plus its chunk before anything paints: about 1.63 MB
+  for Indonesian (691.6 kB before this change), up to about 2.0 MB for Russian, which is over the
+  1,500 kB budget. Possible fix, not done: a small blocking chunk with the ~3.8k keys used as literals in
+  the source, content strings loaded after. Vitest preloads Indonesian
+  (`src/test-utils/locales.js`) so existing synchronous language-switch tests still hold.
+- **Translation repair**: `src/i18n/codeGuard.js` finds code damaged by machine translation (identifiers,
+  calls, file names, code keywords). 996 damaged entries were retranslated with code kept verbatim
+  (id 174, es 254, ja 162, ru 225, zh-CN 181) and 287 code-only entries reset to the English source.
+  Then 2,166 short interface labels taken from the source code were reviewed in context per locale
+  (changed: id 244, es 863, ja 1,050, ru 1,037, zh-CN 1,039), e.g. Run ≠ "jog", Save ≠ "economize",
+  Lv ≠ "lion", Board ≠ "wooden plank". 58 page titles/descriptions were added for SEO.
+  `i18n.test.jsx` holds all five files to the same key set, zero code damage, unchanged placeholders.
+- **SEO**: `SeoManager` (translated title, self canonical, `og:locale`, seven `hreflang` links);
+  `vite-prerender.js` writes every route in every language (`dist/<prefix>/<path>.html`, plus
+  `<path>/index.html` for paths with child pages so `/ja/courses/` is not a 403; 3,489 HTML files,
+  dist 32 → 71 MB); `public/sitemap.xml` lists 4,128 URLs with `xhtml:link` alternates; `robots.txt`
+  repeats its rules under each prefix. nginx needed no change (`try_files $uri.html`).
+- **Layout fixes for longer labels**: course cards wrap their header and get `grid-cols-1`; the tutorial
+  toolbar wraps; the header shows the account name from `lg` up (was `md`).
+- **Links**: three raw `<a href="/…">` (new-tab links in `AgentIde.jsx`, `MatlabIde.jsx`) use
+  `localizePath`. Share URLs (`/showcase/<slug>`) stay unprefixed on purpose. No code feeds
+  `window.location.pathname` back into navigation.
+- **Verification**: `scripts/check.sh` passes (2,069 frontend, 223 backend tests). Chromium against a
+  preview build: 31 checks on `/ja`, `/id`, `/ru`, `/zh-cn`, `/es` URLs (head tags, prefixed links, in-place
+  switch keeping editor text, Back/Forward, stored-choice redirect) and a 216-page overflow sweep at
+  375/768/1024/1280 px in all six languages; 0 console errors.
+
+**Known limits:** es/ja/ru/zh-CN prose is machine translation; only code damage (all 25,233 entries)
+and the 2,166 short interface labels were reviewed. About 1,600 longer interface strings found in the
+source (tooltips, headings, errors) and about 20k content strings are unreviewed machine translation. The
+nginx behaviour was reasoned from `nginx.conf`, not run (no Docker daemon or nginx here). Course narratives that pages render without `t()` stay English in every language;
+the "currently in English" notices show only for Indonesian (their text names Indonesian). The sandbox
+header overflows at 768 px in every language (English +20 px before this work too; Russian +122 px).
+A new English string must be added to all five locale files.
+
 ### Platform PRD Phase 1, step 6: global search (2026-12-07)
 
 Step 6 of `docs/PLATFORM_PRD_AUDIT.md` "Phase 1 plan" (VQ-009, PRD §3.3; CONTRACTS §36). Uncommitted

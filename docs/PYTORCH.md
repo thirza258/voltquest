@@ -29,4 +29,4 @@ Python 3 + `pip install torch` requirement.
 Route in `App.jsx` (`/pytorch`, `/pytorch/:lessonId`), nav section in `AppHeader.jsx`, sitemap in
 `vite-sitemap.js` (guarded read + conditional inclusion), directory card in
 `features/courses/coursesDirectory.js`, certificate catalogue entry (`pytorch.json`), and Indonesian chrome
-in `i18n/id.json`. The same `ReadingTrack` shell renders the CUDA track (`docs/CUDA.md`).
+in `i18n/locales/id.json`. The same `ReadingTrack` shell renders the CUDA track (`docs/CUDA.md`).

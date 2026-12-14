@@ -273,7 +273,8 @@ export function AppHeader({
               >
                 {(player?.display_name ?? 'Cadet').slice(0, 1).toUpperCase()}
               </span>
-              <span className="hidden max-w-28 truncate text-xxs font-medium text-ink md:inline">
+              {/* lg: up: at 768–1023 px longer translated section labels need the room. */}
+              <span className="hidden max-w-28 truncate text-xxs font-medium text-ink lg:inline">
                 {player?.display_name ?? t("Cadet")}
               </span>
               <Badge tone="volt">{t("Lv ")}{player?.level ?? 1}</Badge>

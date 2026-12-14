@@ -42,5 +42,5 @@ requirements and the macOS reachability caveat. Lab checkboxes verify nothing.
 
 Route in `App.jsx`, nav section in `AppHeader.jsx`, sitemap in `vite-sitemap.js`, directory card in
 `coursesDirectory.js` (`systems` domain), certificate catalogue entry (`loadbalancer.json`), Indonesian
-chrome in `i18n/id.json`. `features/loadbalancer/loadbalancer.test.jsx` validates the content shape, the
+chrome in `i18n/locales/id.json`. `features/loadbalancer/loadbalancer.test.jsx` validates the content shape, the
 per-course `codeExt` download filenames, and the hub/course/exam behaviour.

@@ -77,7 +77,8 @@ it('keeps section answers independent from exam attempts and retains working sta
   change('Language / Bahasa', 'id')
   expect(screen.getByLabelText(translate('id', 'Windows lab step {number}', { number: 1 })).checked).toBe(true)
   expect(screen.getByLabelText(translate('id', 'Lesson source file')).value).toBe('MainWindow.xaml.cpp')
-  expect(within(screen.getByRole('form', { name: translate('id', 'Course exam') })).getByLabelText(course.exam.questions[0].options[1].text).checked).toBe(true)
+  // Exam options are translated too, so the checked option is found by its Indonesian label.
+  expect(within(screen.getByRole('form', { name: translate('id', 'Course exam') })).getByLabelText(translate('id', course.exam.questions[0].options[1].text)).checked).toBe(true)
   expect(readCourseProgress(course).attempts).toBe(0)
 })
 

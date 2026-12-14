@@ -31,5 +31,5 @@ learner's own observations and verify nothing. The hub disclosure states the NVI
 Route in `App.jsx` (`/cuda`, `/cuda/:lessonId`), nav section in `AppHeader.jsx`, sitemap in
 `vite-sitemap.js` (guarded read + conditional inclusion), directory card in
 `features/courses/coursesDirectory.js`, certificate catalogue entry (`cuda.json`), and Indonesian chrome in
-`i18n/id.json`. `features/cuda/cuda.test.jsx` validates the content shape and the hub/course/exam/download
+`i18n/locales/id.json`. `features/cuda/cuda.test.jsx` validates the content shape and the hub/course/exam/download
 behaviour. The same `ReadingTrack` shell renders the PyTorch track (`docs/PYTORCH.md`).

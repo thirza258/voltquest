@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { TUTORIALS } from '../../content/index.js'
-import dictionary from '../../i18n/id.json'
+import dictionary from '../../i18n/locales/id.json'
 import { fundamentalsForCourse, getTutorialFundamentals, TUTORIAL_FUNDAMENTALS } from './fundamentals.js'
 import { getFundamentalReading, getLearningTutorial, LEARNING_TUTORIALS } from './learningCatalog.js'
 

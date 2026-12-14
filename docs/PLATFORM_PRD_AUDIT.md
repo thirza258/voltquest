@@ -238,6 +238,11 @@ Step 6 re-classified: every §3.3 row except 3.3-R6 (documentation is still not 
 checked by hand in a browser), 148 to 138 incomplete, 208 to 205 not implemented and 101 to 95 blocked.
 3.3-R7 counts the 28 competencies as the searchable engineering topics.
 
+Languages (2026-12-14, not a PRD step): six locales with language URLs (CONTRACTS §38). Re-described,
+same status: 9.2-R2, 9.2-R4, 9.2-R5. Totals unchanged. Spanish, Japanese, Russian and Simplified Chinese
+are not PRD requirements; they are machine translations, held only to the code-damage, placeholder and
+key-set checks in `i18n.test.jsx`, plus a context review of the short interface labels.
+
 ## Requirement classifications
 
 ### §3.1 Unified Learning Path System
@@ -929,10 +934,10 @@ checked by hand in a browser), 148 to 138 incomplete, 208 to 205 not implemented
 | ID | Requirement | Status | Evidence | Note |
 | --- | --- | --- | --- | --- |
 | 9.2-R1 | English. | Implemented and verified | frontend/src/i18n/index.jsx:20; frontend/src/i18n/i18n.test.jsx::defaults to English, persists Indonesian and keeps editor contents through changes | English is the default and the source language. |
-| 9.2-R2 | Indonesian. | Implemented and verified | frontend/src/i18n/id.json:1; frontend/src/i18n/i18n.test.jsx::covers every tutorial narrative and campaign objective without translating code | 6,858-entry Indonesian catalog. Tests cover tutorials, the campaign and 44 courses. |
+| 9.2-R2 | Indonesian. | Implemented and verified | frontend/src/i18n/locales/id.json:1; frontend/src/i18n/i18n.test.jsx::covers every tutorial narrative and campaign objective without translating code | 25,233-entry Indonesian catalog (the earlier curated 6,940 entries kept, the rest machine-translated and checked for code damage). Served at /id/… URLs. Tests cover tutorials, the campaign and 44 courses. |
 | 9.2-R3 | Translation-ready interface. | Implemented and verified | frontend/src/i18n/index.jsx:6; frontend/src/i18n/i18n.test.jsx::preserves whitespace and interpolated identifiers with English fallback | t() with interpolation, keyed by English source strings. No plural rules or ICU message format. |
-| 9.2-R4 | Localized dates and numbers. | Implemented, incomplete | frontend/src/lib/format.js:68 | Numbers are hard-coded to en-US; only CourseRewards.jsx:35 localizes dates. Relative times are translated, not Intl-based. Untested. |
-| 9.2-R5 | Language preferences. | Implemented and verified | frontend/src/i18n/index.jsx:22; frontend/src/i18n/i18n.test.jsx::defaults to English, persists Indonesian and keeps editor contents through changes | Stored per browser in vq.locale, not in account settings, so it does not follow the user across devices. |
+| 9.2-R4 | Localized dates and numbers. | Implemented, incomplete | frontend/src/lib/format.js:68 | Numbers are hard-coded to en-US; only CourseRewards.jsx:35 localizes dates (weekday names, in every locale). Relative times are translated, not Intl-based. Untested. |
+| 9.2-R5 | Language preferences. | Implemented and verified | frontend/src/i18n/index.jsx:22; frontend/src/i18n/localeHistory.test.jsx::switches language in place: new address, same page, nothing typed is lost | Stored per browser in vq.locale and carried by the URL prefix (/id, /es, /ja, /ru, /zh-cn), which wins on load; not in account settings, so it does not follow the user across devices. |
 | 9.2-R6 | Localized learning content metadata. | Implemented, incomplete | frontend/src/features/courses/ReadingTrack.jsx:167; frontend/src/features/courses/content.test.js::has substantive lessons, distinct assessment questions, valid preparation and a working lab target | 44 core courses are fully translated (tested). Reading tracks such as networking, CUDA and Qt have zero translated titles. |
 | 9.2-R7 | Fallback behavior for untranslated content. | Implemented and verified | frontend/src/i18n/index.jsx:9; frontend/src/i18n/i18n.test.jsx::preserves whitespace and interpolated identifiers with English fallback | Missing keys fall back to English. Reading tracks show an English-only notice in Indonesian (ReadingTrack.jsx:167). |
 

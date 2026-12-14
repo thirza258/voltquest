@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { JSDOM } from 'jsdom'
 import { SITE_ORIGIN, collectRoutes, renderSitemap, sitemapPlugin } from './vite-sitemap.js'
+import { LOCALES } from './localeRoutes.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const contentDir = path.resolve(here, '../content')
@@ -225,10 +226,12 @@ describe('renderSitemap', () => {
     expect(routes.filter(route => route.startsWith('/winui/'))).toEqual(courses.map(course => `/winui/${course.id}`))
   })
 
-  it('writes absolute URLs under the site origin', () => {
+  it('writes absolute URLs under the site origin, in every language', () => {
     const xml = renderSitemap(['/', '/play/w1-l1'], 'https://example.test')
     expect(xml).toContain('<loc>https://example.test/</loc>')
     expect(xml).toContain('<loc>https://example.test/play/w1-l1</loc>')
+    expect(xml).toContain('<loc>https://example.test/ja/play/w1-l1</loc>')
+    expect(xml).toContain('<loc>https://example.test/zh-cn</loc>')
   })
 
   it('is well-formed XML with one absolute loc per route', () => {
@@ -238,8 +241,17 @@ describe('renderSitemap', () => {
     expect(parsed.querySelector('parsererror')).toBeNull()
 
     const locs = [...parsed.getElementsByTagName('loc')].map((node) => node.textContent)
-    expect(locs).toHaveLength(routes.length)
+    expect(locs).toHaveLength(routes.length * LOCALES.length)
+    expect(new Set(locs).size).toBe(locs.length)
     for (const loc of locs) expect(new URL(loc).origin).toBe(SITE_ORIGIN)
+
+    // Each URL names all its language versions and x-default (English), including itself.
+    for (const url of parsed.getElementsByTagName('url')) {
+      const loc = url.getElementsByTagName('loc')[0].textContent
+      const links = [...url.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link')]
+      expect(links.map((link) => link.getAttribute('hreflang'))).toEqual([...LOCALES, 'x-default'])
+      expect(links.map((link) => link.getAttribute('href'))).toContain(loc)
+    }
   })
 
   it('escapes characters that would break the document', () => {
@@ -259,6 +271,12 @@ describe('robots.txt', () => {
     expect(robots).toMatch(/^Disallow: \/sandbox\/$/m)
     expect(robots).toMatch(/^Disallow: \/showcase\/$/m)
     expect(robots).toMatch(/^Disallow: \/api\/$/m)
+    // The same rules hold under every language prefix.
+    for (const prefix of ['/id', '/es', '/ja', '/ru', '/zh-cn']) {
+      for (const rule of ['/profile', '/certificates/', '/sandbox/', '/showcase/', '/community/', '/search']) {
+        expect(robots).toContain(`\nDisallow: ${prefix}${rule}\n`)
+      }
+    }
     // A client-rendered app whose bundle is blocked renders empty for a crawler.
     expect(robots).not.toMatch(/Disallow:\s*\/assets/)
   })

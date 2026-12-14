@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Bot, ChevronDown, Download, FileCode2, FileJson, FileText, Files, FolderOpen, GitCompare, Inbox, ListChecks, NotebookPen, Plus, RotateCcw, Save, SlidersHorizontal, Upload } from 'lucide-react'
 import { useI18n } from '../../i18n/index.jsx'
+import { localizePath } from '../../../localeRoutes.js'
 import { Button, Modal } from '../../ui/index.js'
 import { readJson } from '../../lib/storage.js'
 import { downloadText } from '../../lib/download.js'
@@ -30,7 +31,7 @@ function lint(skill) {
  * in-memory fixtures, so the IDE shows real harness behaviour, not a real agent product.
  */
 export default function AgentIde({ initialLesson }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const nb = useAgentNotebook({ initialLesson, free: true })
   const { project, run, config, checks, language } = nb
   const root = useRef(null)
@@ -174,7 +175,7 @@ export default function AgentIde({ initialLesson }) {
         <pre className="wb-pre" tabIndex={0}>{language === 'javascript' ? '# Node.js 22+; no packages required\nnode agent.mjs --self-test\nnode agent.mjs --demo' : '# Python 3.11+; standard library only\npython3 agent.py --self-test\npython3 agent.py --demo'}</pre>
         <p className="wb-note">{t('The demo asks for a title and requires typing yes before its virtual write. It does not save host files. The virtual tools are an application boundary, not an OS sandbox.')}</p>
         <details className="text-xs"><summary className="cursor-pointer font-semibold" style={{ color: 'var(--wb-accent)' }}>{t('Connect a real model and GitHub from your terminal')}</summary><p className="wb-note mt-2">{t('Set OPENAI_API_KEY and OPENAI_MODEL privately in your terminal environment. Choose a model available to your account using current official documentation. Never paste credentials into this notebook. Live mode can incur API charges: at most eight requests with 800 output tokens each, no automatic retries, and no hard dollar cap.')}</p><pre className="wb-pre mt-2" tabIndex={0}>{`${language === 'javascript' ? 'node agent.mjs' : 'python3 agent.py'} --live "Read report.txt and draft an issue; ask before writing."\n\n# Optional: configure GITHUB_REPOSITORY=owner/repo\n# and GITHUB_TOKEN if the repository requires it.\n${language === 'javascript' ? 'node agent.mjs' : 'python3 agent.py'} --live --github "Summarize repository issues; do not write."`}</pre></details>
-        <a href="/ai-agents/agents-cli" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold underline" style={{ color: 'var(--wb-accent)' }}>{t('Read the CLI capstone')}</a>
+        <a href={localizePath('/ai-agents/agents-cli', locale)} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold underline" style={{ color: 'var(--wb-accent)' }}>{t('Read the CLI capstone')}</a>
       </div>}
     </div>
   </div>

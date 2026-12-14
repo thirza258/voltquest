@@ -6,6 +6,17 @@ requirement by requirement in [PLATFORM_PRD_AUDIT.md](PLATFORM_PRD_AUDIT.md). Af
 implemented, 95 blocked, 5 not applicable (snapshot before them: 211 verified). The entries below
 record what each request delivered.
 
+### Six languages with indexable language URLs (2026-12-14)
+
+| Area | Implementation | Evidence |
+| --- | --- | --- |
+| Locales | en (default), id, es, ja, ru, zh-CN; lazy dictionaries; code-damage guard; reviewed interface labels | `frontend/src/i18n/i18n.test.jsx` (same keys, zero code damage, placeholders, async load) |
+| Language URLs | `/id`, `/es`, `/ja`, `/ru`, `/zh-cn` prefixes; in-place switch; Back/Forward; stored choice | `frontend/src/i18n/localeHistory.test.jsx`, `frontend/localeRoutes.test.js`; Chromium check |
+| SEO | translated titles/descriptions, self canonical, hreflang, og:locale, per-language prerendered HTML, 4,128-URL sitemap, robots rules per prefix | `frontend/src/ui/SeoManager.test.jsx`, `frontend/vite-prerender.test.js`, `frontend/vite-sitemap.test.js` |
+
+es/ja/ru/zh-CN are machine translations checked for code damage, with short interface labels
+reviewed in context. The sandbox header overflows at 768 px in every language (pre-existing).
+
 ### PCB Engineering Studio, Drone Engineering Lab and 40-course expansion (2026-12-10)
 
 | PRD area | Implementation | Evidence |
@@ -445,7 +456,7 @@ JavaScript, uses an SVG breadboard, and runs its teaching VM on the client.
 | Gallery, publish/unpublish, preview and fork | `/showcase`, `/showcase/:slug`; search/filter/retry tests and backend ownership/round-trip tests; browser publish → preview → editable fork | Implemented |
 | Guest/account UX, profile, cosmetics and leaderboard | `playerStore`, `features/profile`; deduplicated guests, real completion response shape, queue concurrency, identity-response guards, XP/cosmetics/leaderboard tests; browser claim/logout/login | Implemented |
 | Offline drafts/progress/settings, keyboard, audio and runtime lifecycle | Existing helpers integrated into workspace; final-draft save/disposal, optimistic progress/replay and keyboard tests; browser offline reopen/Resume preserved the exact edited sketch | Implemented |
-| English/Indonesian interface and learning guidance | `i18n`, translated UI/tutorial/quest/component cards; coverage and state-preservation tests; browser switch retains edited runnable code | Implemented; English default |
+| Interface in six languages (en, id, es, ja, ru, zh-CN) and learning guidance | `i18n`, `localeRoutes.js`, translated UI/tutorial/quest/component cards; coverage, code-damage and state-preservation tests; language URLs, hreflang, sitemap and prerendered metadata (CONTRACTS §38); browser switch retains edited runnable code | Implemented; English default; es/ja/ru/zh-CN machine-translated |
 | Context-aware AI guide | `features/assistant`, backend OpenAI SDK → OpenRouter; latest code/inspector/circuit/runtime/lesson snapshot; request/error/cancellation tests with mocked provider transport | Implemented; live provider key required |
 | Claude Code/Codex MCP project creation | In-panel configuration and scoped credentials; official MCP endpoint, all six boards, ownership/conflict/expiry tests; browser shared context → MCP create/edit → saved sandbox → real Worker LED blink | Implemented; individual CLI setup required |
 | Initial payload and lazy editors | `vite.config.js`, `scripts/check.sh`; 423.1 KiB initial gzipped JS; build rejects eager Monaco/Blockly/phone chunks | Verified build budget |

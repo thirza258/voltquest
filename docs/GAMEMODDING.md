@@ -44,5 +44,5 @@ Nothing runs in the browser. VoltQuest does not execute native game binaries, ho
 - Course directory card in `frontend/src/features/courses/coursesDirectory.js` (`desktop` domain, `ALL_COURSES` count at 18).
 - Sitemap generation in `frontend/vite-sitemap.js` and regenerated `frontend/public/sitemap.xml` (528 URLs).
 - Certificate catalogue entry in `backend/app/services/certificates.py` (`gamemodding.json`, 234 total courses).
-- Indonesian translations in `frontend/src/i18n/id.json`.
+- Indonesian translations in `frontend/src/i18n/locales/id.json`.
 - Test suites: `frontend/src/features/gamemodding/gamemodding.test.jsx`, `frontend/src/features/sandbox/sandboxNav.test.jsx`, `frontend/vite-sitemap.test.js`, `backend/tests/test_gamemodding_content.py`, `backend/tests/test_certificates.py`.

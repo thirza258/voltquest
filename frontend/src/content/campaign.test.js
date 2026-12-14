@@ -4,7 +4,7 @@ import { resolvePins } from '../engine/components/registry.js'
 import { createSimulation } from '../engine/sim/index.js'
 import { evaluateObjectives, RULE_TYPES } from '../engine/validator/index.js'
 import { runLevelSolution } from '../engine/headless.js'
-import dictionary from '../i18n/id.json'
+import dictionary from '../i18n/locales/id.json'
 
 const additions = LEVEL_ORDER.filter(id => /^w[67]-/.test(id))
 const clone = value => structuredClone(value)

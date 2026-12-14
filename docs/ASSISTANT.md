@@ -118,7 +118,7 @@ Only the browser can run firmware, including the restricted Raspberry Pi GPIO Py
 
 ## Maintenance and verification
 
-`frontend/src/i18n/id.json` maps English messages to Indonesian. Add display translations with
+`frontend/src/i18n/locales/id.json` maps English messages to Indonesian. Add display translations with
 `useI18n().t(message, values)`, preserving identifiers and user content. Adjacent tests check narrative
 and component-guide coverage, language persistence and editor preservation.
 

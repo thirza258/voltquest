@@ -30,4 +30,27 @@ describe('SeoManager', () => {
     expect(canonical?.getAttribute('href')).toBe(`${SITE_ORIGIN}/qt/qt-async`)
     expect(document.title).toContain('Qt')
   })
+
+  it('points a translated page at itself and lists every language once', () => {
+    document.head.innerHTML = '<title>Default Title</title>'
+    const t = (text, values = {}) => ({ 'Learning Paths': '学習パス', 'Level {id}': 'レベル {id}' }[text] ?? text)
+      .replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match)
+    updateHeadSeo('/paths', 'ja', t)
+    updateHeadSeo('/paths?x=1', 'ja', t) // a second update replaces the links instead of adding more
+
+    expect(document.title).toBe('学習パス — VoltQuest')
+    expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toBe(`${SITE_ORIGIN}/ja/paths`)
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe(`${SITE_ORIGIN}/ja/paths`)
+    expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('ja_JP')
+    const alternates = Object.fromEntries([...document.querySelectorAll('link[rel="alternate"][hreflang]')]
+      .map(link => [link.getAttribute('hreflang'), link.getAttribute('href')]))
+    expect(alternates).toEqual({
+      en: `${SITE_ORIGIN}/paths`, id: `${SITE_ORIGIN}/id/paths`, es: `${SITE_ORIGIN}/es/paths`, ja: `${SITE_ORIGIN}/ja/paths`,
+      ru: `${SITE_ORIGIN}/ru/paths`, 'zh-CN': `${SITE_ORIGIN}/zh-cn/paths`, 'x-default': `${SITE_ORIGIN}/paths`,
+    })
+    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(7)
+
+    updateHeadSeo('/play/w1-l1', 'ja', t)
+    expect(document.title).toBe('レベル W1-L1 — VoltQuest')
+  })
 })

@@ -94,7 +94,9 @@ The **32-quest campaign**, freeform **sandbox**, local **Monaco/Blockly editors*
 **showcase with interactive previews and forking**, and **profile/leaderboard** are implemented.
 Sandbox projects support account saves, independent local drafts, JSON import, JSON/PNG/code/BOM
 exports, and public sharing. Campaign progress and settings recover after connectivity returns.
-English is the default, with a persistent Indonesian switch. The circuit's **AI** section offers
+English is the default; the interface is also in Indonesian, Spanish, Japanese, Russian and
+Simplified Chinese, each at its own URL prefix (`/id`, `/es`, `/ja`, `/ru`, `/zh-cn`) with translated,
+prerendered page metadata, `hreflang` links and sitemap entries (see `docs/CONTRACTS.md` §38). The circuit's **AI** section offers
 OpenRouter guidance from the current code, wiring and inspector, plus **Claude Code / Codex MCP**
 setup for creating and editing saved projects. See [assistant setup](docs/ASSISTANT.md) for the
 server key, agent configuration and context-sharing workflow.

@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, ChartLine, ChevronDown, ChevronRight, CircleHelp, Download, Eraser, FileCode, FilePlus, FileText, Folder, FolderOpen, History, IndentDecrease, IndentIncrease, Play, Save, Search, Square, Trash2 } from 'lucide-react'
 import { useI18n } from '../../i18n/index.jsx'
+import { localizePath } from '../../../localeRoutes.js'
 import { Button, Modal } from '../../ui/index.js'
 import { downloadText } from '../../lib/download.js'
 import { formatNumber } from '../../engine/matlab/model.js'
@@ -77,7 +78,7 @@ function Group({ label, children }) {
  * browser MATLAB-style subset rather than MATLAB.
  */
 export default function MatlabIde({ initialLesson }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const nb = useMatlabNotebook({ initialLesson, free: true })
   const { project, course, result, running } = nb
   const root = useRef(null), editor = useRef(null), prompt = useRef(null), scriptFile = useRef(null), transcriptRef = useRef(null), sessionStart = useRef(new Date())
@@ -171,8 +172,8 @@ export default function MatlabIde({ initialLesson }) {
       <Group label={t('Resources')}>
         <Big icon={<CircleHelp size={22} className="text-[var(--ml-accent)]" />} label={t('Help')} onClick={() => open('help')} />
         <div className="ml-smalls">
-          <a className="ml-small" href={`/matlab/${project.lesson}`} target="_blank" rel="noopener noreferrer"><BookOpen size={14} /><span>{t('Open the course')}</span></a>
-          <a className="ml-small" href="/matlab#function-reference" target="_blank" rel="noopener noreferrer"><Search size={14} /><span>{t('Reference page')}</span></a>
+          <a className="ml-small" href={localizePath(`/matlab/${project.lesson}`, locale)} target="_blank" rel="noopener noreferrer"><BookOpen size={14} /><span>{t('Open the course')}</span></a>
+          <a className="ml-small" href={localizePath('/matlab#function-reference', locale)} target="_blank" rel="noopener noreferrer"><Search size={14} /><span>{t('Reference page')}</span></a>
         </div>
       </Group>
     </>,

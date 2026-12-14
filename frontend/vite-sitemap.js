@@ -15,6 +15,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { prerenderRoutes } from './vite-prerender.js'
 import { readCourseCatalog } from './courseCatalog.js'
+import { LOCALES, localizePath } from './localeRoutes.js'
 
 /** The one deployed origin. `public/robots.txt` repeats it; a test holds the two in step. */
 export const SITE_ORIGIN = 'https://pcb.nevatal.id'
@@ -133,13 +134,21 @@ const escapeXml = (value) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 
 /**
- * A minimal sitemaps.org 0.9 document. `lastmod`, `changefreq` and `priority` are omitted on
+ * A sitemaps.org 0.9 document with hreflang alternates. `lastmod`, `changefreq` and `priority` are omitted on
  * purpose: search engines ignore the latter two, and a uniform build-date stamp on every URL
  * tells a crawler nothing about which page actually changed.
  */
-export function renderSitemap(routes, origin = SITE_ORIGIN) {
-  const body = routes.map((route) => `  <url><loc>${escapeXml(origin + route)}</loc></url>`).join('\n')
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`
+export function renderSitemap(routes, origin = SITE_ORIGIN, locales = LOCALES) {
+  // Every route in every language. Each <url> lists all language versions (and x-default = English) as
+  // xhtml:link alternates, which is how search engines pair translations listed in a sitemap.
+  const body = routes.flatMap((route) => {
+    const links = locales.length > 1
+      ? [...locales.map((locale) => ({ hreflang: locale, href: origin + localizePath(route, locale) })), { hreflang: 'x-default', href: origin + route }]
+          .map(({ hreflang, href }) => `\n    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`).join('')
+      : ''
+    return locales.map((locale) => `  <url><loc>${escapeXml(origin + localizePath(route, locale))}</loc>${links}${links ? '\n  ' : ''}</url>`)
+  }).join('\n')
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`
 }
 
 /** Emits `dist/sitemap.xml` alongside the static files Vite copies out of `public/`. */

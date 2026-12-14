@@ -37,5 +37,5 @@ with `python3` locally. Lab checkboxes verify nothing.
 
 Route in `App.jsx`, nav section in `AppHeader.jsx`, sitemap in `vite-sitemap.js`, directory card in
 `coursesDirectory.js` (`systems` domain), certificate catalogue entry (`distributed.json`), Indonesian chrome
-in `i18n/id.json`. `features/distributed/distributed.test.jsx` validates the content shape and the
+in `i18n/locales/id.json`. `features/distributed/distributed.test.jsx` validates the content shape and the
 hub/course/exam/download behaviour, and the backend test runs the programs.

@@ -1,7 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { SITE_ORIGIN, collectRoutes } from './vite-sitemap.js'
 import { readCourseCatalog } from './courseCatalog.js'
+import { DEFAULT_LOCALE, LOCALES, LOCALE_PREFIX, OG_LOCALE, alternateLinks, localizePath, localizeTitle } from './localeRoutes.js'
 
 const readJsonSafe = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null)
 
@@ -66,8 +68,14 @@ const STATIC_ROUTES = {
   '/networking': { title: 'Computer Networking & Network Simulator — VoltQuest', description: 'Subnetting, switching and ARP, VLANs, static and OSPF routing, DHCP, DNS, access lists and NAT, practised in an in-browser network simulator.' },
   '/label-studio': { title: 'Data Labeling with Label Studio — VoltQuest', description: 'Label text, images, audio, video, time series and LLM data in Label Studio, measure agreement, export YOLO, COCO and CoNLL, train a model and run active learning.' },
   '/avr': { title: 'AVR Assembly & Architecture — VoltQuest', description: 'AVR registers, assembly instructions, timers, and bare-metal programming.' },
+  // Descriptions reuse each hub's own intro, so the locale files already translate them.
+  '/pcb-engineering': { title: 'PCB Engineering — VoltQuest', description: "Progress from voltage and current through component selection, analog and digital design, schematic capture, simulation, placement and routing, design rules, signal and power integrity, and manufacturing. Every course ends in the studio: build a circuit, simulate it, lay it out, pass ERC/DRC and export a fabrication package." },
+  '/drone-engineering': { title: 'Drone Engineering — VoltQuest', description: "Learn the complete quadcopter stack: frames, motors and propellers; ESC, battery and power distribution; ESP32 flight-controller architecture; IMU, barometer and receiver integration; 6-DOF flight dynamics; motor mixing; PID tuning; sensor fusion; mission planning; telemetry; fault diagnosis; failsafe and HIL contracts." },
+  '/privacy': { title: 'Privacy Policy — VoltQuest', description: 'The VoltQuest privacy policy.' },
+  '/terms': { title: 'Terms of Service — VoltQuest', description: 'The VoltQuest terms of service.' },
 }
 
+/** English metadata for one route; `localizeMetadata` turns it into another language. */
 export function getRouteMetadata(route, catalog, origin = SITE_ORIGIN) {
   const cleanPath = route.split('?')[0].replace(/\/+$/, '') || '/'
   const canonical = `${origin}${cleanPath}`
@@ -111,6 +119,36 @@ export function getRouteMetadata(route, catalog, origin = SITE_ORIGIN) {
   }
 }
 
+/** Reads the locale files (`src/i18n/locales/<locale>.json`); English needs none. */
+export function loadDictionaries(localesDir) {
+  const dictionaries = { [DEFAULT_LOCALE]: {} }
+  for (const locale of LOCALES) {
+    const file = path.join(localesDir, `${locale}.json`)
+    if (locale !== DEFAULT_LOCALE && fs.existsSync(file)) dictionaries[locale] = JSON.parse(fs.readFileSync(file, 'utf8'))
+  }
+  return dictionaries
+}
+
+/**
+ * The page's metadata in `locale`: translated title and description (English where a string has no
+ * translation), its own canonical URL, `hreflang` alternates for every language plus `x-default`.
+ */
+export function localizeMetadata(meta, route, locale, dictionary = {}, origin = SITE_ORIGIN) {
+  const cleanPath = route.split('?')[0].replace(/\/+$/, '') || '/'
+  const translate = (text, values = {}) => {
+    const translated = Object.hasOwn(dictionary, text.trim()) ? dictionary[text.trim()] : text
+    return translated.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? String(values[key]) : match)
+  }
+  return {
+    ...meta,
+    title: locale === DEFAULT_LOCALE ? meta.title : localizeTitle(meta.title, translate),
+    description: locale === DEFAULT_LOCALE ? meta.description : translate(meta.description),
+    canonical: `${origin}${localizePath(cleanPath, locale)}`,
+    locale,
+    alternates: alternateLinks(cleanPath, origin),
+  }
+}
+
 export function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -130,45 +168,72 @@ export function injectHeadMetadata(templateHtml, metadata) {
     `<meta property="og:url" content="${escapeHtml(metadata.canonical)}" />`,
     `<meta name="twitter:title" content="${escapeHtml(metadata.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(metadata.description)}" />`,
+    ...(metadata.locale ? [`<meta property="og:locale" content="${OG_LOCALE[metadata.locale]}" />`] : []),
+    ...(metadata.alternates ?? []).map(({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}" />`),
   ].join('\n    ')
+  const html = !metadata.locale ? templateHtml
+    : /<html[^>]*\slang="/.test(templateHtml) ? templateHtml.replace(/(<html[^>]*\slang=")[^"]*"/, `$1${metadata.locale}"`)
+      : templateHtml.replace(/<html/, `<html lang="${metadata.locale}"`)
 
   // If template already has a title tag, replace it and add meta
-  if (templateHtml.includes('<title>')) {
-    return templateHtml.replace(/<title>[\s\S]*?<\/title>/, metaTags)
+  if (html.includes('<title>')) {
+    return html.replace(/<title>[\s\S]*?<\/title>/, metaTags)
   }
   // Otherwise inject right before </head>
-  return templateHtml.replace('</head>', `    ${metaTags}\n  </head>`)
+  return html.replace('</head>', `    ${metaTags}\n  </head>`)
 }
 
-export function prerenderRoutes({ contentDir, distDir, origin = SITE_ORIGIN }) {
+/**
+ * One static HTML file per route and language, so a crawler that does not run JavaScript still gets
+ * the right language, title, description, canonical URL and alternates. English pages keep their
+ * original paths (`dist/courses.html` and `dist/courses/index.html`); other languages are written under
+ * their prefix (`dist/ja/courses.html`, which nginx's `try_files $uri.html` serves for `/ja/courses`), plus
+ * `<path>/index.html` where the path has child pages (so `/ja/courses/` is not a 403) and
+ * `dist/ja/index.html` for the language's home page.
+ */
+export function prerenderRoutes({ contentDir, distDir, origin = SITE_ORIGIN, localesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'src/i18n/locales') }) {
   const indexHtmlPath = path.join(distDir, 'index.html')
   if (!fs.existsSync(indexHtmlPath)) return { count: 0 }
 
   const templateHtml = fs.readFileSync(indexHtmlPath, 'utf8')
   const catalog = loadContentCatalog(contentDir)
+  const dictionaries = loadDictionaries(localesDir)
   const allRoutes = collectRoutes(contentDir)
 
   // Deduplicate routes by clean path so /tutorials/uno-blink and /tutorials/uno-blink?board=uno
   // map to the exact same canonical static page
   const cleanPaths = [...new Set(allRoutes.map((r) => r.split('?')[0].replace(/\/+$/, '') || '/'))]
+  const write = (file, html) => {
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, html, 'utf8')
+  }
+
+  // Paths with child pages are also directories in dist/<prefix>/. nginx's `try_files $uri/` would match
+  // the directory for a trailing-slash URL (`/ja/courses/`) and answer 403 without an index.html in it.
+  const parents = new Set(cleanPaths.flatMap(p => p.split('/').slice(1, -1).map((_, i, parts) => `/${parts.slice(0, i + 1).join('/')}`)))
 
   let count = 0
-  for (const pathname of cleanPaths) {
-    const meta = getRouteMetadata(pathname, catalog, origin)
-    const pageHtml = injectHeadMetadata(templateHtml, meta)
-
-    if (pathname === '/') {
-      fs.writeFileSync(indexHtmlPath, pageHtml, 'utf8')
+  for (const locale of LOCALES.filter(code => dictionaries[code])) {
+    for (const pathname of cleanPaths) {
+      const meta = localizeMetadata(getRouteMetadata(pathname, catalog, origin), pathname, locale, dictionaries[locale], origin)
+      const pageHtml = injectHeadMetadata(templateHtml, meta)
       count++
-      continue
+      if (locale === DEFAULT_LOCALE) {
+        if (pathname === '/') { write(indexHtmlPath, pageHtml); continue }
+        const subPath = pathname.slice(1)
+        write(path.join(distDir, subPath, 'index.html'), pageHtml)
+        write(`${path.join(distDir, subPath)}.html`, pageHtml)
+        continue
+      }
+      const prefix = LOCALE_PREFIX[locale].slice(1)
+      if (pathname === '/') {
+        write(path.join(distDir, `${prefix}.html`), pageHtml)
+        write(path.join(distDir, prefix, 'index.html'), pageHtml)
+        continue
+      }
+      write(`${path.join(distDir, prefix, pathname.slice(1))}.html`, pageHtml)
+      if (parents.has(pathname)) write(path.join(distDir, prefix, pathname.slice(1), 'index.html'), pageHtml)
     }
-
-    const subPath = pathname.slice(1) // remove leading slash
-    const dirPath = path.join(distDir, subPath)
-    fs.mkdirSync(dirPath, { recursive: true })
-    fs.writeFileSync(path.join(dirPath, 'index.html'), pageHtml, 'utf8')
-    fs.writeFileSync(`${path.join(distDir, subPath)}.html`, pageHtml, 'utf8')
-    count++
   }
 
   return { count }

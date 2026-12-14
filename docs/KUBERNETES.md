@@ -96,6 +96,6 @@ During authoring, every YAML manifest was parsed and structurally validated:
 - Course directory card in `frontend/src/features/courses/coursesDirectory.js` (`systems` domain).
 - Sitemap generation in `frontend/vite-sitemap.js` and regenerated `frontend/public/sitemap.xml` (517 URLs).
 - Certificate catalogue entry in `backend/app/services/certificates.py` (`kubernetes.json`, 224 total courses).
-- Indonesian translations in `frontend/src/i18n/id.json`.
+- Indonesian translations in `frontend/src/i18n/locales/id.json`.
 - Test suites: `frontend/src/features/kubernetes/kubernetes.test.jsx`, `backend/tests/test_kubernetes_content.py`,
   `frontend/src/features/sandbox/sandboxNav.test.jsx`, and `frontend/vite-sitemap.test.js`.

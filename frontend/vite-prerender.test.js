@@ -97,6 +97,26 @@ describe('vite-prerender', () => {
       expect(fs.existsSync(sandboxFile)).toBe(true)
       const sandboxHtml = fs.readFileSync(sandboxFile, 'utf8')
       expect(sandboxHtml).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/sandbox" />`)
+      expect(sandboxHtml).toContain('<html lang="en"')
+      expect(sandboxHtml).toContain(`<link rel="alternate" hreflang="ja" href="${SITE_ORIGIN}/ja/sandbox" />`)
+
+      // Every language has its own page: lang, translated title, its own canonical URL, all alternates.
+      const jaFile = path.join(tmpDist, 'ja/sandbox.html')
+      expect(fs.existsSync(jaFile)).toBe(true)
+      const jaHtml = fs.readFileSync(jaFile, 'utf8')
+      expect(jaHtml).toContain('<html lang="ja"')
+      expect(jaHtml).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/ja/sandbox" />`)
+      expect(jaHtml).toContain('<meta property="og:locale" content="ja_JP" />')
+      expect(jaHtml.match(/<link rel="alternate" hreflang=/g)).toHaveLength(7)
+      expect(jaHtml).toContain(`<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/sandbox" />`)
+      expect(jaHtml.match(/<title>(.*)<\/title>/)[1]).not.toBe(sandboxHtml.match(/<title>(.*)<\/title>/)[1])
+      expect(fs.existsSync(path.join(tmpDist, 'zh-cn.html'))).toBe(true)
+      // A path with child pages is a directory too; it gets an index.html (trailing-slash URLs), a leaf does not.
+      expect(fs.existsSync(path.join(tmpDist, 'ja/courses.html'))).toBe(true)
+      expect(fs.existsSync(path.join(tmpDist, 'ja/courses/index.html'))).toBe(true)
+      expect(fs.existsSync(path.join(tmpDist, 'ja/sandbox/index.html'))).toBe(fs.existsSync(path.join(tmpDist, 'ja/sandbox')))
+      expect(fs.existsSync(path.join(tmpDist, 'zh-cn/index.html'))).toBe(true)
+      expect(fs.readFileSync(path.join(tmpDist, 'zh-cn.html'), 'utf8')).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/zh-cn" />`)
     } finally {
       fs.rmSync(tmpDist, { recursive: true, force: true })
     }

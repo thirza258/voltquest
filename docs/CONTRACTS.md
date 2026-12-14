@@ -422,7 +422,8 @@ Educator Portal (classes/assignments), Custom Component Creator, virtual oscillo
 ## 14. Localization and circuit assistant extension (2026-09-12)
 
 `i18n/index.jsx` exports `LocaleProvider`, `useI18n() → { locale, setLocale, t }`, `LanguageSelect`,
-`translate(locale, message, values?)`, and `LOCALES`. Default is `en`; supported alternative is `id`.
+`translate(locale, message, values?)`, and `LOCALES`. Default is `en`; supported alternative is `id`
+(six locales and language URLs since §38).
 The provider persists the choice in `vq.locale`, updates HTML `lang`, and never remounts a workspace
 on a language change. Source content and engine data stay locale-neutral. UI labels, including
 accessible canvas names, are translated at rendering; identifiers/code/output are preserved.
@@ -1110,3 +1111,43 @@ implemented. Imported PCB projects are schema-checked and bounded before load.
 See `docs/ENGINEERING_STUDIO.md §6` for the exact test files. Full-suite, lint, build and backend
 results are recorded in `AGENTS.md` when that verification is run. The studio is not a fabrication or
 flight certification, and the lab is not PX4/ArduPilot.
+
+## 38. Languages and language URLs (2026-12-14)
+
+Six locales: `en` (default, source text), `id`, `es`, `ja`, `ru`, `zh-CN`. `frontend/localeRoutes.js` is the
+single list, shared by the app and the build: `LOCALES`, `LOCALE_NAMES`, `LOCALE_PREFIX`, `OG_LOCALE`,
+`splitLocale(pathname) → { locale, path }`, `localizePath(path, locale)`, `alternateLinks(path, origin)` and
+`localizeTitle(title, translate)`.
+
+**Dictionaries.** `src/i18n/locales/<locale>.json` maps English display text to a translation, one flat
+object per locale, all with the same keys (the old `src/i18n/id.json` is gone; its curated Indonesian
+won where both had a key). `es`, `ja`, `ru` and `zh-CN` are machine translations; `id` is curated for the
+6,940 strings the old file had and machine-translated for the rest. They are loaded on demand with
+`loadLocale(locale)`; English needs no file. A dictionary key never has edge whitespace (`translate`
+trims before lookup), placeholders (`{name}`) appear in the translation unchanged, and
+`i18n/codeGuard.js` `codeDamage(source, translated)` must report nothing: code-like entries stay English,
+and identifiers, calls, member access, file names and code keywords inside statements appear verbatim.
+`i18n.test.jsx` holds every file to these rules. A new English string goes into all five files; the
+English text itself is an allowed value until someone translates it.
+
+**URLs.** English pages have no prefix and are `x-default`. Other languages use `/id`, `/es`, `/ja`, `/ru`,
+`/zh-cn` before the same path (`/ja/courses`, `/zh-cn` for the home page). `src/i18n/localeHistory.js`
+`createLocaleHistory` wraps the browser history so the router and every route see unprefixed paths and
+every link, `navigate()` and `useHref` gets the current prefix. Changing language replaces the current
+URL in place (`history.replaceState`): nothing remounts and unsaved editor text survives. Back/Forward
+into an entry of another language switch the language to match. On start-up the URL prefix wins over
+the stored `vq.locale`; an unprefixed URL with a stored non-English choice is replaced client-side by
+the prefixed one. There is no server or `Accept-Language` redirect, so crawlers always get the URL they asked for.
+
+**SEO.** `SeoManager` sets the translated title (`localizeTitle`: segments around ` — ` are dictionary
+keys, `VoltQuest` stays, `Level <id>` uses `Level {id}`), the canonical URL of the page in its own
+language, `og:url`, `og:locale` and seven `<link rel="alternate" hreflang>` (six locales plus
+`x-default`). `vite-prerender.js` writes the same head into static HTML for every route and language
+(`localizeMetadata`): English as before; other languages once as `dist/<prefix>/<path>.html`, which nginx
+serves for `/<prefix>/<path>` via `try_files $uri.html`, plus `<path>/index.html` where the path has child
+pages (otherwise `/ja/courses/` would hit a directory without an index and return 403), and
+`dist/<prefix>.html` and `dist/<prefix>/index.html` for each home page; each with `<html lang>`. Strings without a translation
+fall back to English. The sitemap lists every route in every language, each `<url>` with all seven
+`xhtml:link` alternates (including itself). `robots.txt` repeats the per-player, user-generated and
+search `Disallow` rules under every prefix.
+
