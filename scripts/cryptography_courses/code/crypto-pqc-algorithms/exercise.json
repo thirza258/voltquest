@@ -1,0 +1,56 @@
+{
+  "title": "Hybrid X25519 + ML-KEM key combiner",
+  "prompt": "Write async hybridSecret(classicalHex, pqHex, transcriptHex), which combines a 32-byte X25519 shared secret (classicalHex) and a 32-byte ML-KEM shared secret (pqHex) into one 32-byte key with HKDF-SHA-256 from Web Crypto. Note the order: the arguments come classical first, but the input keying material is the ML-KEM secret followed by the X25519 secret (pq ‖ classical), as in X25519MLKEM768. Use an empty salt and info = the UTF-8 bytes of \"hybrid-demo-v1\" followed by the transcript bytes (the transcript may be empty). Hex input may use upper or lower case; return the key as lowercase hex, or null when an argument is not a string of hex digit pairs or a secret is not exactly 32 bytes.",
+  "entry": "hybridSecret",
+  "async": true,
+  "hints": [
+    "Check each argument with /^(?:[0-9a-fA-F]{2})*$/ and convert pairs with parseInt(pair, 16).",
+    "Build the input keying material as new Uint8Array([...pq, ...classical]): the post-quantum secret comes first.",
+    "crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']), then deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info }, key, 256).",
+    "The lesson's vector: the RFC 7748 X25519 secret and the ACVP ML-KEM-768 secret with the transcript 8e2901a0… give 0f0bb01c…."
+  ],
+  "tests": [
+    {
+      "name": "Lesson vector: RFC 7748 X25519 secret, ACVP ML-KEM-768 secret, transcript stand-in",
+      "args": ["4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742", "35ef26ba6059871449db4367b76aac203869e75362f6e6af7864af6e0de22c88", "8e2901a0e0619667c3337c84412fd3c99c2641fb3bad9f6a717a54f9a156e5dc"],
+      "expect": "0f0bb01c6f78a404de16ad418c5d87df71ace1cf3161c8ef45cac3a3db68a8b1"
+    },
+    {
+      "name": "Empty transcript: info is the label only",
+      "args": ["4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742", "35ef26ba6059871449db4367b76aac203869e75362f6e6af7864af6e0de22c88", ""],
+      "expect": "527cb460c1787703e7a40aa2ff6321e8ec55fa071f3ff24c9f128736f4cea674"
+    },
+    {
+      "name": "A different classical secret gives a different key",
+      "args": ["0000000000000000000000000000000000000000000000000000000000000000", "35ef26ba6059871449db4367b76aac203869e75362f6e6af7864af6e0de22c88", "8e2901a0e0619667c3337c84412fd3c99c2641fb3bad9f6a717a54f9a156e5dc"],
+      "expect": "7c3130729ce02cf08114773cce76faa62b85849b624af5e09a564273d6fe65e5"
+    },
+    {
+      "name": "Invalid hex returns null",
+      "args": ["xyz", "35ef26ba6059871449db4367b76aac203869e75362f6e6af7864af6e0de22c88", "8e2901a0e0619667c3337c84412fd3c99c2641fb3bad9f6a717a54f9a156e5dc"],
+      "expect": null
+    }
+  ],
+  "hiddenTests": [
+    {
+      "name": "Upper-case hex gives the same key",
+      "args": ["4A5D9D5BA4CE2DE1728E3BF480350F25E07E21C947D19E3376F09B3C1E161742", "35EF26BA6059871449DB4367B76AAC203869E75362F6E6AF7864AF6E0DE22C88", "8E2901A0E0619667C3337C84412FD3C99C2641FB3BAD9F6A717A54F9A156E5DC"],
+      "expect": "0f0bb01c6f78a404de16ad418c5d87df71ace1cf3161c8ef45cac3a3db68a8b1"
+    },
+    {
+      "name": "Order matters: swapping the two secrets changes the key",
+      "args": ["35ef26ba6059871449db4367b76aac203869e75362f6e6af7864af6e0de22c88", "4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742", "8e2901a0e0619667c3337c84412fd3c99c2641fb3bad9f6a717a54f9a156e5dc"],
+      "expect": "c8ef7b36b977ad43e0edca6a8cba6f422fb01c295f12864896576764bd30d8d1"
+    },
+    {
+      "name": "A 31-byte secret returns null",
+      "args": ["5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742", "35ef26ba6059871449db4367b76aac203869e75362f6e6af7864af6e0de22c88", ""],
+      "expect": null
+    },
+    {
+      "name": "An odd-length transcript returns null",
+      "args": ["4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742", "35ef26ba6059871449db4367b76aac203869e75362f6e6af7864af6e0de22c88", "abc"],
+      "expect": null
+    }
+  ]
+}

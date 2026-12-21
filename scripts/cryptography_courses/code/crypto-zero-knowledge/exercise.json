@@ -1,0 +1,25 @@
+{
+  "title": "Schnorr verification and extraction",
+  "prompt": "Implement schnorr(action, params) for Schnorr's protocol in the subgroup of prime order q of Z_p*, with all numbers given as decimal strings (use BigInt). For action \"verify\", params is { p, q, g, y, t, c, s }: return true only if y and t lie in the subgroup (0 < v < p and v^q ≡ 1 mod p), c and s lie in 0 … q − 1, and g^s ≡ t·y^c (mod p); otherwise return false. For action \"extract\", params is { q, c1, s1, c2, s2 } from two accepting transcripts with the same commitment: return the secret x = (s1 − s2)·(c1 − c2)⁻¹ mod q as a BigInt or decimal string, or null when c1 ≡ c2 (mod q). Return null for any other action.",
+  "entry": "schnorr",
+  "async": false,
+  "hints": [
+    "Write modPow(base, exp, m) with BigInt square-and-multiply: while (exp > 0n) { if (exp & 1n) r = r * b % m; b = b * b % m; exp >>= 1n }.",
+    "BigInt % keeps the sign of the dividend, so reduce with ((a % m) + m) % m after subtracting.",
+    "q is prime, so d⁻¹ mod q = d^(q − 2) mod q for d ≢ 0.",
+    "Check membership before the equation: a value of order 2q, such as p − y, can still satisfy g^s ≡ t·y^c when c is even."
+  ],
+  "tests": [
+    { "name": "honest transcript verifies", "args": ["verify", { "p": "2039", "q": "1019", "g": "4", "y": "1073", "t": "921", "c": "17", "s": "813" }], "expect": true },
+    { "name": "a wrong response is rejected", "args": ["verify", { "p": "2039", "q": "1019", "g": "4", "y": "1073", "t": "921", "c": "17", "s": "814" }], "expect": false },
+    { "name": "a simulated transcript (made without x) verifies", "args": ["verify", { "p": "2039", "q": "1019", "g": "4", "y": "1073", "t": "1361", "c": "5", "s": "100" }], "expect": true },
+    { "name": "nonce reuse reveals the secret", "args": ["extract", { "q": "1019", "c1": "17", "s1": "813", "c2": "300", "s2": "272" }], "expect": "567" },
+    { "name": "extraction works in either order", "args": ["extract", { "q": "1019", "c1": "300", "s1": "272", "c2": "17", "s2": "813" }], "expect": "567" }
+  ],
+  "hiddenTests": [
+    { "name": "equal challenges reveal nothing", "args": ["extract", { "q": "1019", "c1": "17", "s1": "813", "c2": "17", "s2": "813" }], "expect": null },
+    { "name": "a public key outside the subgroup is rejected", "args": ["verify", { "p": "2039", "q": "1019", "g": "4", "y": "966", "t": "921", "c": "300", "s": "272" }], "expect": false },
+    { "name": "a response outside 0 … q − 1 is rejected", "args": ["verify", { "p": "2039", "q": "1019", "g": "4", "y": "1073", "t": "921", "c": "17", "s": "1832" }], "expect": false },
+    { "name": "unknown action", "args": ["prove", { "q": "1019" }], "expect": null }
+  ]
+}

@@ -46,6 +46,8 @@ export default defineConfig({
           if (id.includes('/src/engine/computer/')) return 'computer-model'
           if (id.includes('/src/engine/labeling/')) return 'labeling-model'
           if (id.includes('/src/engine/cybersecurity/')) return 'cybersecurity-model'
+          if (id.includes('/src/engine/cryptography/')) return 'cryptography-model'
+          if (id.includes('node_modules/@noble/')) return 'noble-crypto'
           if (id.includes('/src/engine/')) return 'engine'
           if (id.includes('node_modules/react') || id.includes('node_modules/scheduler') || id.includes('node_modules/zustand') || id.includes('node_modules/react-router')) return 'vendor'
           return undefined

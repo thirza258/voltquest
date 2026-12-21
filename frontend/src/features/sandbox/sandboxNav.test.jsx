@@ -6,11 +6,12 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { LocaleProvider } from '../../i18n/index.jsx'
 import { installMemoryStorage } from '../../test-utils/localStorage.js'
 import matlabReference from '@content/matlab-functions.json'
-import { ALL_SANDBOXES, CIRCUIT_PART_TYPES, CYBER_DEFENSES, getSandbox, getSandboxByBench, HPC_LABS, MATLAB_BROWSER_FUNCTIONS } from './sandboxDirectory.js'
+import { ALL_SANDBOXES, CIRCUIT_PART_TYPES, CRYPTO_TOOLS, CYBER_DEFENSES, getSandbox, getSandboxByBench, HPC_LABS, MATLAB_BROWSER_FUNCTIONS } from './sandboxDirectory.js'
 import { unsavedBenchWork, useUnsavedBenchWork } from './benchGuard.js'
 import { listDefs } from '../../engine/components/registry.js'
 import { CONTROLS } from '../../engine/cybersecurity/model.js'
 import { LABS as HPC_MODEL_LABS } from '../../engine/hpc/model.js'
+import { TOOLS as CRYPTO_LAB_TOOLS } from '../cryptography/lab/registry.js'
 import SandboxNavSidebar from './SandboxNavSidebar.jsx'
 import SandboxBenchLayout from './SandboxBenchLayout.jsx'
 import AllCoursesSection from '../courses/AllCoursesSection.jsx'
@@ -37,7 +38,7 @@ afterEach(() => {
 
 describe('Course catalog consistency', () => {
   it('contains all 24 specialized courses with consistent metadata', () => {
-    expect(ALL_COURSES).toHaveLength(24)
+    expect(ALL_COURSES).toHaveLength(25)
     for (const course of ALL_COURSES) {
       expect(course.id).toBeTruthy()
       expect(course.title).toBeTruthy()
@@ -61,7 +62,7 @@ describe('Course catalog consistency', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'All Courses & Learning Tracks' })).toBeTruthy()
     // All 24 courses rendered as h4 titles
     const courseHeadings = screen.getAllByRole('heading', { level: 4 })
-    expect(courseHeadings.length).toBe(24)
+    expect(courseHeadings.length).toBe(25)
 
     // Filter by domain button: Desktop & Systems (3 tracks: Qt, WinUI & Game Modding)
     fireEvent.click(screen.getByRole('button', { name: /Desktop & Systems/ }))
@@ -77,17 +78,18 @@ describe('Course catalog consistency', () => {
 
 describe('Sandbox sidebar navigation', () => {
   it('lists eleven benches with canonical names and counts checked against the real content', () => {
-    expect(ALL_SANDBOXES).toHaveLength(13)
+    expect(ALL_SANDBOXES).toHaveLength(14)
     expect(getSandbox('circuit').name).toBe('Circuit & breadboard')
     expect(getSandboxByBench('avr')).toMatchObject({ name: 'AVR assembler IDE', title: 'AVR assembler sandbox', saving: 'manual' })
     expect(getSandboxByBench('matlab')).toMatchObject({ name: 'MATLAB', title: 'MATLAB sandbox', saving: 'manual' })
     expect(getSandboxByBench('excel')).toMatchObject({ name: 'Microsoft Excel', title: 'Microsoft Excel sandbox', saving: 'manual' })
     expect(getSandboxByBench('drone').saving).toBe('draft')
-    expect(new Set(ALL_SANDBOXES.map(item => item.title)).size).toBe(13)
+    expect(new Set(ALL_SANDBOXES.map(item => item.title)).size).toBe(14)
     expect(CIRCUIT_PART_TYPES).toBe(listDefs().length)
     expect(MATLAB_BROWSER_FUNCTIONS).toBe(matlabReference.functions.filter(item => item.scope === 'browser').length)
     expect(CYBER_DEFENSES).toBe(Object.keys(CONTROLS).length)
     expect(HPC_LABS).toBe(Object.keys(HPC_MODEL_LABS).length)
+    expect(CRYPTO_TOOLS).toBe(CRYPTO_LAB_TOOLS.length)
   })
 
   it('describes only what each bench executes', () => {

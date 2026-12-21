@@ -1,0 +1,23 @@
+{
+  "title": "Crack a Caesar cipher with chi-squared",
+  "prompt": "Implement crackCaesar(ciphertext), which returns the Caesar shift (0–25) that was used to encrypt the text. Decrypt the letters with every shift and score each result with chi-squared against English: χ² = Σ (O − E)² / E over the 26 letters, where O is the observed count and E = (ENGLISH[i] / 100) × the number of letters. Return the shift with the lowest score. Count A–Z and a–z only, ignoring case, and ignore every other character. Return null when the text has no letters.",
+  "entry": "crackCaesar",
+  "async": false,
+  "hints": [
+    "Count the letters once: counts[i] for i = 0 (A) … 25 (Z), plus the total number of letters.",
+    "Decrypting with shift k moves the count of ciphertext letter (i + k) mod 26 to plaintext letter i, so you do not need to build the decrypted string.",
+    "Keep the shift with the smallest χ²; the rule 'the commonest letter is E' fails on the first test, so score the whole histogram."
+  ],
+  "tests": [
+    { "name": "short text where the commonest letter is not E", "args": ["DBECD DRO GRYVO RSCDYQBKW, XYD YXO VODDOB"], "expect": 10 },
+    { "name": "mixed case and punctuation", "args": ["Fxxm fx tm max hew fbee paxg max uxeel kbgz mpbvx."], "expect": 19 },
+    { "name": "longer sentence", "args": ["Rllw aol shualyu spa buaps aol shza ivha ylabyuz zhmlsf av aol ohyivy"], "expect": 7 },
+    { "name": "ROT13", "args": ["gur yvtugubhfr xrrcre jevgrf gur jrngure vagb gur ybtobbx rirel riravat"], "expect": 13 }
+  ],
+  "hiddenTests": [
+    { "name": "plaintext itself gives shift 0", "args": ["Send the report to the harbor office before noon on Friday."], "expect": 0 },
+    { "name": "shift 25 wraps around", "args": ["Ydaqzr zmc sgdhq enzkr vzmcdq zbqnrr sgd ctrsx okzhm zs czvm"], "expect": 25 },
+    { "name": "accented letters are ignored", "args": ["Hfké tbsjwx hqtxj ymj xmzyyjwx bmjs ymj xytwr wjfhmjx ymj htfxy"], "expect": 5 },
+    { "name": "no letters returns null", "args": ["12345 !?"], "expect": null }
+  ]
+}

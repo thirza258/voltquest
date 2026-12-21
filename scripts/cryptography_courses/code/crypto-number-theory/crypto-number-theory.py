@@ -1,0 +1,163 @@
+"""crypto-number-theory.py - the number theory under RSA, checked on a real key.
+
+Run: python3 crypto-number-theory.py   (Python 3.11+, pip install 'cryptography>=50')
+
+Real RSA keys come from pyca/cryptography (OpenSSL). Python's built-in pow() does modular
+exponentiation (pow(b, e, m)) and modular inverses (pow(a, -1, m)).
+
+The trial division, totient and Miller-Rabin functions below are TEACHING CODE that shows the
+mathematics. Never generate primes or keys for real use with hand-written code: use a vetted
+library such as pyca/cryptography. Textbook RSA (no padding) appears only to check the arithmetic;
+real RSA encryption needs OAEP and real signatures need PSS (course 11).
+"""
+
+import math
+import secrets
+
+from cryptography.hazmat.primitives.asymmetric import rsa
+
+SMALL_PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]
+
+
+def factorize(n):
+    """Trial division (teaching code): '2^4 × 3 × 5 × 13'. Fine below about 10^15."""
+    factors = []
+    d = 2
+    while d * d <= n:
+        exponent = 0
+        while n % d == 0:
+            n //= d
+            exponent += 1
+        if exponent:
+            factors.append((d, exponent))
+        d += 1 if d == 2 else 2
+    if n > 1:
+        factors.append((n, 1))
+    return factors
+
+
+def format_factors(factors):
+    return " × ".join(str(p) if k == 1 else str(p) + "^" + str(k) for p, k in factors)
+
+
+def totient(n):
+    """φ(n) = n × ∏(1 − 1/p), computed from the factorization."""
+    result = n
+    for p, _ in factorize(n):
+        result = result // p * (p - 1)
+    return result
+
+
+def fermat_passes(n, base):
+    return pow(base, n - 1, n) == 1
+
+
+def miller_rabin(n, rounds=40):
+    """Teaching Miller-Rabin: False means composite for sure, True means prime with error < 4^-rounds."""
+    if n < 2:
+        return False
+    for p in SMALL_PRIMES:
+        if n % p == 0:
+            return n == p
+    s, d = 0, n - 1
+    while d % 2 == 0:
+        s, d = s + 1, d // 2
+    for _ in range(rounds):
+        a = 2 + secrets.randbelow(n - 3)
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(s - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def is_carmichael(n):
+    """Korselt's criterion: n composite, square-free, and p − 1 divides n − 1 for every prime p | n."""
+    factors = factorize(n)
+    if n < 3 or len(factors) < 2:
+        return False
+    return all(k == 1 and (n - 1) % (p - 1) == 0 for p, k in factors)
+
+
+def check(label, condition):
+    if not condition:
+        raise SystemExit("FAIL: " + label)
+    print("ok  " + label)
+
+
+def main():
+    # Lesson 1: factorization.
+    check("3120 = 2^4 × 3 × 5 × 13", format_factors(factorize(3120)) == "2^4 × 3 × 5 × 13")
+    check("561 = 3 × 11 × 17 and 3233 = 53 × 61",
+          format_factors(factorize(561)) == "3 × 11 × 17" and format_factors(factorize(3233)) == "53 × 61")
+
+    # Lesson 2: Fermat's little theorem, its weakness and Miller-Rabin.
+    check("Fermat: 2^12 mod 13 = 1 and 2^14 mod 15 = 4", pow(2, 12, 13) == 1 and pow(2, 14, 15) == 4)
+    check("561 passes the Fermat test for bases 2 and 7", fermat_passes(561, 2) and fermat_passes(561, 7))
+    check("square root of 1 found on the way: 7^280 mod 561 = 67, 67^2 mod 561 = 1",
+          pow(7, 280, 561) == 67 and 67 * 67 % 561 == 1)
+    check("that root reveals factors: gcd(66, 561) = 33, gcd(68, 561) = 17",
+          math.gcd(66, 561) == 33 and math.gcd(68, 561) == 17)
+    check("Miller-Rabin rejects 561", not miller_rabin(561))
+    carmichael = [n for n in range(3, 10000, 2) if is_carmichael(n)]
+    check("Carmichael numbers below 10000: " + ", ".join(map(str, carmichael)),
+          carmichael == [561, 1105, 1729, 2465, 2821, 6601, 8911])
+    m127 = 2 ** 127 - 1
+    check("Mersenne prime 2^127 - 1 passes Fermat (base 3) and Miller-Rabin",
+          pow(3, m127 - 1, m127) == 1 and miller_rabin(m127))
+
+    # Lessons 3 and 4: totient, Euler's theorem, inverses, toy RSA.
+    check("φ(3120) = 768, φ(561) = 320, φ(3233) = 3120",
+          (totient(3120), totient(561), totient(3233)) == (768, 320, 3120))
+    check("Euler: 7^320 mod 561 = 1 and 7^-1 = 7^319 mod 561 = 481",
+          pow(7, 320, 561) == 1 and pow(7, 319, 561) == 481 == pow(7, -1, 561))
+    check("17^-1 mod 3120 = 2753 by extended Euclid and by Euler",
+          pow(17, -1, 3120) == 2753 == pow(17, totient(3120) - 1, 3120))
+    check("toy RSA: 65^17 mod 3233 = 2790 and 2790^2753 mod 3233 = 65",
+          pow(65, 17, 3233) == 2790 and pow(2790, 2753, 3233) == 65)
+    check("λ(3233) = 780 and 17^-1 mod 780 = 413 also decrypts",
+          math.lcm(60, 52) == 780 and pow(17, -1, 780) == 413 and pow(2790, 413, 3233) == 65)
+    try:
+        pow(3, -1, 561)
+        has_inverse = True
+    except ValueError:
+        has_inverse = False
+    check("3 has no inverse modulo 561 (gcd = 3)", not has_inverse)
+
+    # The same facts on a real 3072-bit key (128-bit security) generated by OpenSSL through
+    # pyca/cryptography. RSA is quantum-vulnerable: NIST IR 8547 deprecates it after 2030 and
+    # disallows it after 2035, so new designs plan for ML-KEM and ML-DSA.
+    key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
+    private = key.private_numbers()
+    n, e = private.public_numbers.n, private.public_numbers.e
+    p, q, d = private.p, private.q, private.d
+    lam = math.lcm(p - 1, q - 1)
+    phi = (p - 1) * (q - 1)
+    print("real key: n has %d bits (%d decimal digits), e = %d" % (n.bit_length(), len(str(n)), e))
+    # OpenSSL already tested p and q; 8 extra rounds keep this demonstration fast.
+    check("n = p × q with p and q prime (Miller-Rabin)",
+          p * q == n and miller_rabin(p, rounds=8) and miller_rabin(q, rounds=8))
+    check("e × d ≡ 1 (mod λ(n)) with λ(n) = lcm(p − 1, q − 1)", e * d % lam == 1)
+    check("FIPS 186-5 spacing: |p − q| > 2^(nlen/2 − 100)", abs(p - q) > 2 ** (n.bit_length() // 2 - 100))
+    check("CRT parameters: dP = d mod (p − 1), dQ = d mod (q − 1), qInv = q^-1 mod p",
+          private.dmp1 == d % (p - 1) and private.dmq1 == d % (q - 1) and private.iqmp == pow(q, -1, p))
+    m = 2 + secrets.randbelow(n - 3)
+    c = pow(m, e, n)  # textbook RSA, only to check the arithmetic
+    m1, m2 = pow(c, private.dmp1, p), pow(c, private.dmq1, q)
+    check("Euler's theorem makes c^d ≡ m, and the CRT halves recombine to m",
+          pow(c, d, n) == m and m2 + (private.iqmp * (m1 - m2) % p) * q == m)
+    total = n - phi + 1  # p + q
+    root = math.isqrt(total * total - 4 * n)
+    check("φ(n) reveals the factors: p + q = n − φ(n) + 1 solves the quadratic",
+          {(total + root) // 2, (total - root) // 2} == {p, q})
+    check("d reveals the factors too (rsa_recover_prime_factors)", set(rsa.rsa_recover_prime_factors(n, e, d)) == {p, q})
+    print("PASS crypto-number-theory")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,146 @@
+{
+  "title": "Canonical JSON for signed envelopes",
+  "prompt": "Two services that sign or hash the same document header must produce exactly the same bytes, but JSON libraries write keys in different orders. Implement canonicalJson(value), which returns the canonical text of a parsed JSON value in the style of RFC 8785 (JCS): object keys sorted by UTF-16 code units at every level, array elements kept in their order, no whitespace, and strings and numbers written exactly as JSON.stringify writes them.",
+  "entry": "canonicalJson",
+  "async": false,
+  "hints": [
+    "Handle three cases: primitives (test null first, because typeof null is 'object'), arrays and objects. Call canonicalJson recursively for every array element and property value.",
+    "Object.keys(value).sort() sorts by UTF-16 code units, which is the order RFC 8785 requires. Do not use localeCompare, whose order depends on the locale.",
+    "Write each property as JSON.stringify(key) + ':' + canonicalJson(value[key]) and join with commas, so that quotes and control characters inside keys are escaped."
+  ],
+  "tests": [
+    {
+      "name": "sorts the keys of an object",
+      "args": [
+        {
+          "kid": "ben-v2",
+          "doc": "q3-report"
+        }
+      ],
+      "expect": "{\"doc\":\"q3-report\",\"kid\":\"ben-v2\"}"
+    },
+    {
+      "name": "sorts nested objects and keeps array order",
+      "args": [
+        {
+          "to": "ben@harbor.example",
+          "meta": {
+            "pages": 12,
+            "lang": "en"
+          },
+          "tags": [
+            "q3",
+            "finance",
+            "draft"
+          ]
+        }
+      ],
+      "expect": "{\"meta\":{\"lang\":\"en\",\"pages\":12},\"tags\":[\"q3\",\"finance\",\"draft\"],\"to\":\"ben@harbor.example\"}"
+    },
+    {
+      "name": "document envelope header",
+      "args": [
+        {
+          "v": 1,
+          "suite": "X25519-HKDF-SHA256-AES256GCM-Ed25519",
+          "kid": "ben-v2",
+          "from": "ana@harbor.example",
+          "to": "ben@harbor.example",
+          "doc": "q3-report",
+          "ts": 1798761600,
+          "epk": "8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a"
+        }
+      ],
+      "expect": "{\"doc\":\"q3-report\",\"epk\":\"8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a\",\"from\":\"ana@harbor.example\",\"kid\":\"ben-v2\",\"suite\":\"X25519-HKDF-SHA256-AES256GCM-Ed25519\",\"to\":\"ben@harbor.example\",\"ts\":1798761600,\"v\":1}"
+    },
+    {
+      "name": "RFC 8785 Section 3.2.3 example",
+      "args": [
+        {
+          "numbers": [
+            333333333.3333333,
+            1e+30,
+            4.5,
+            0.002,
+            1e-27
+          ],
+          "string": "€$\u000f\nA'B\"\\\\\"/",
+          "literals": [
+            null,
+            true,
+            false
+          ]
+        }
+      ],
+      "expect": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}"
+    },
+    {
+      "name": "objects inside arrays",
+      "args": [
+        [
+          {
+            "b": 2,
+            "a": 1
+          },
+          "x",
+          [
+            {
+              "d": null,
+              "c": false
+            }
+          ]
+        ]
+      ],
+      "expect": "[{\"a\":1,\"b\":2},\"x\",[{\"c\":false,\"d\":null}]]"
+    }
+  ],
+  "hiddenTests": [
+    {
+      "name": "RFC 8785 UTF-16 sorting test data",
+      "args": [
+        {
+          "€": "Euro Sign",
+          "\r": "Carriage Return",
+          "דּ": "Hebrew Letter Dalet With Dagesh",
+          "1": "One",
+          "😀": "Emoji: Grinning Face",
+          "": "Control",
+          "ö": "Latin Small Letter O With Diaeresis"
+        }
+      ],
+      "expect": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}"
+    },
+    {
+      "name": "number formatting",
+      "args": [
+        [
+          1.0,
+          1e+21,
+          -0.0,
+          0.1,
+          100,
+          1e-07
+        ]
+      ],
+      "expect": "[1,1e+21,0,0.1,100,1e-7]"
+    },
+    {
+      "name": "empty containers and escaped strings",
+      "args": [
+        {
+          "b": [],
+          "a": {},
+          "c": "tab\there \"quoted\" \\ slash /"
+        }
+      ],
+      "expect": "{\"a\":{},\"b\":[],\"c\":\"tab\\there \\\"quoted\\\" \\\\ slash /\"}"
+    },
+    {
+      "name": "null at the top level",
+      "args": [
+        null
+      ],
+      "expect": "null"
+    }
+  ]
+}

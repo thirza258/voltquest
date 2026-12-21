@@ -1,0 +1,80 @@
+{
+  "title": "Mosca triage for a crypto inventory",
+  "prompt": "Write assessMigration(assets). Each asset is { name, algorithm, shelfLife, migrationYears, threatYears } with the years as numbers x, y and z; return [{ name, action }] in input order. The action is \"invalid\" when x, y or z is not a finite number of at least 0, \"keep\" for the quantum-resistant families AES, SHA-2, SHA-3, HMAC, ML-KEM, ML-DSA and SLH-DSA, and \"review\" for any family not named here. For the quantum-vulnerable families RSA, DH, ECDH, ECDSA, EdDSA and X25519 it is \"migrate-now\" when x + y > z (Mosca's inequality) and \"plan\" otherwise. Compare family names case-insensitively.",
+  "entry": "assessMigration",
+  "async": false,
+  "hints": [
+    "Check the three years first: typeof value === 'number' && Number.isFinite(value) && value >= 0.",
+    "Upper-case the family once (String(asset.algorithm).toUpperCase()) and compare it with upper-case lists.",
+    "Mosca's inequality is strict: x + y equal to z is not greater than z, so the action is \"plan\".",
+    "Use assets.map so the result keeps the input order and an empty inventory returns []."
+  ],
+  "tests": [
+    {
+      "name": "Lab preset: RSA with x = 10, y = 5, z = 12",
+      "args": [[{ "name": "records", "algorithm": "RSA", "shelfLife": 10, "migrationYears": 5, "threatYears": 12 }]],
+      "expect": [{ "name": "records", "action": "migrate-now" }]
+    },
+    {
+      "name": "Short-lived ECDH sessions can be planned",
+      "args": [[{ "name": "chat", "algorithm": "ECDH", "shelfLife": 1, "migrationYears": 3, "threatYears": 12 }]],
+      "expect": [{ "name": "chat", "action": "plan" }]
+    },
+    {
+      "name": "AES is not broken by Shor's algorithm",
+      "args": [[{ "name": "backup", "algorithm": "AES", "shelfLife": 30, "migrationYears": 5, "threatYears": 12 }]],
+      "expect": [{ "name": "backup", "action": "keep" }]
+    },
+    {
+      "name": "Mixed inventory keeps the input order",
+      "args": [[
+        { "name": "firmware", "algorithm": "ML-DSA", "shelfLife": 15, "migrationYears": 2, "threatYears": 10 },
+        { "name": "sso", "algorithm": "EdDSA", "shelfLife": 8, "migrationYears": 4, "threatYears": 10 },
+        { "name": "legacy-vpn", "algorithm": "SHA-1", "shelfLife": 2, "migrationYears": 2, "threatYears": 10 }
+      ]],
+      "expect": [
+        { "name": "firmware", "action": "keep" },
+        { "name": "sso", "action": "migrate-now" },
+        { "name": "legacy-vpn", "action": "review" }
+      ]
+    }
+  ],
+  "hiddenTests": [
+    {
+      "name": "Equality is not at risk: x + y = z",
+      "args": [[{ "name": "edge", "algorithm": "DH", "shelfLife": 7, "migrationYears": 5, "threatYears": 12 }]],
+      "expect": [{ "name": "edge", "action": "plan" }]
+    },
+    {
+      "name": "Family names are case-insensitive",
+      "args": [[
+        { "name": "kem", "algorithm": "ml-kem", "shelfLife": 50, "migrationYears": 1, "threatYears": 5 },
+        { "name": "sig", "algorithm": "ecdsa", "shelfLife": 20, "migrationYears": 2, "threatYears": 10 },
+        { "name": "tls", "algorithm": "x25519", "shelfLife": 0, "migrationYears": 3, "threatYears": 3 }
+      ]],
+      "expect": [
+        { "name": "kem", "action": "keep" },
+        { "name": "sig", "action": "migrate-now" },
+        { "name": "tls", "action": "plan" }
+      ]
+    },
+    {
+      "name": "Invalid years: negative, missing or a string",
+      "args": [[
+        { "name": "negative", "algorithm": "RSA", "shelfLife": -1, "migrationYears": 2, "threatYears": 10 },
+        { "name": "missing", "algorithm": "AES", "migrationYears": 2, "threatYears": 10 },
+        { "name": "text", "algorithm": "ECDH", "shelfLife": "10", "migrationYears": 2, "threatYears": 10 }
+      ]],
+      "expect": [
+        { "name": "negative", "action": "invalid" },
+        { "name": "missing", "action": "invalid" },
+        { "name": "text", "action": "invalid" }
+      ]
+    },
+    {
+      "name": "Empty inventory",
+      "args": [[]],
+      "expect": []
+    }
+  ]
+}

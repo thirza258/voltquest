@@ -1,0 +1,25 @@
+{
+  "title": "Combine Shamir shares",
+  "prompt": "Implement shamirCombine(prime, shares), which rebuilds a Shamir secret by Lagrange interpolation at x = 0 over the prime field F_prime. prime is a decimal string; shares is an array of [x, y] pairs whose values are integer Numbers or decimal strings. Use BigInt throughout, because real fields are far larger than 2^53. Return the secret f(0) as a BigInt or a decimal string. Return null when shares is empty, when a pair is malformed, when any x or y lies outside 0 … prime − 1, when an x is 0 (that share would be the secret itself) or when two shares have the same x. The function cannot know the threshold: given fewer shares than the threshold it returns the constant term of the lower-degree polynomial through them, which is not the secret.",
+  "entry": "shamirCombine",
+  "async": false,
+  "hints": [
+    "Convert every value with BigInt(String(v)) and reduce with ((a % p) + p) % p after subtracting.",
+    "The weight of share j is ℓ_j(0) = Π over m ≠ j of x_m · (x_m − x_j)⁻¹ mod p; the secret is Σ y_j · ℓ_j(0) mod p.",
+    "p is prime, so d⁻¹ = d^(p − 2) mod p; write modPow with BigInt square-and-multiply.",
+    "Validate first: a Set of the x-values as strings finds duplicates, and x = 0 must be rejected."
+  ],
+  "tests": [
+    { "name": "shares 1, 3 and 5 rebuild 1234", "args": ["7919", [[1, 1494], [3, 2578], [5, 4414]]], "expect": "1234" },
+    { "name": "shares 2, 4 and 5 rebuild the same secret", "args": ["7919", [[2, 1942], [4, 3402], [5, 4414]]], "expect": "1234" },
+    { "name": "all five shares agree", "args": ["7919", [[1, 1494], [2, 1942], [3, 2578], [4, 3402], [5, 4414]]], "expect": "1234" },
+    { "name": "two shares give the line's intercept, not the secret", "args": ["7919", [[1, 1494], [3, 2578]]], "expect": "952" },
+    { "name": "a 127-bit prime field needs BigInt", "args": ["170141183460469231731687303715884105727", [["2", "123456789012345678901234543598"], ["5", "85070591853691404878189330759176561516"], ["7", "85070591853691404878189330759176539214"]]], "expect": "123456789012345678901234567890" }
+  ],
+  "hiddenTests": [
+    { "name": "a repeated x is rejected", "args": ["7919", [[1, 1494], [1, 1494], [3, 2578]]], "expect": null },
+    { "name": "a share at x = 0 is rejected", "args": ["7919", [[0, 1234], [1, 1494], [3, 2578]]], "expect": null },
+    { "name": "no shares", "args": ["7919", []], "expect": null },
+    { "name": "a y-value outside the field is rejected", "args": ["7919", [[1, 9413], [3, 2578], [5, 4414]]], "expect": null }
+  ]
+}

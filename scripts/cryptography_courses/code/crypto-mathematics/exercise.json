@@ -1,0 +1,23 @@
+{
+  "title": "Modular inverse with BigInt",
+  "prompt": "Implement modInverse(a, m) for integers given as decimal strings, which may be larger than 2^53. Return the inverse x with 0 ≤ x < m and a · x ≡ 1 (mod m) as a decimal string (returning a BigInt is accepted too). a may be negative or larger than m: reduce it modulo m first. Return null when m < 2 or when gcd(a, m) ≠ 1, because then no inverse exists.",
+  "entry": "modInverse",
+  "async": false,
+  "hints": [
+    "Convert with BigInt(a) and BigInt(m), and reduce a with ((a % m) + m) % m, because % keeps the sign of a.",
+    "Run the extended Euclidean algorithm on (a, m), tracking oldR, r, oldS and s; each step uses q = oldR / r (BigInt division rounds toward zero).",
+    "When r reaches 0, oldR is the gcd. If it is 1, oldS is an inverse: bring it into 0 … m − 1 and return it with toString()."
+  ],
+  "tests": [
+    { "name": "7⁻¹ mod 26, used by the affine cipher", "args": ["7", "26"], "expect": "15" },
+    { "name": "17⁻¹ mod 3120, the toy RSA private exponent", "args": ["17", "3120"], "expect": "2753" },
+    { "name": "3⁻¹ mod 11", "args": ["3", "11"], "expect": "4" },
+    { "name": "no inverse: gcd(6, 26) = 2", "args": ["6", "26"], "expect": null }
+  ],
+  "hiddenTests": [
+    { "name": "negative a is reduced first", "args": ["-3", "11"], "expect": "7" },
+    { "name": "a larger than m", "args": ["29", "26"], "expect": "9" },
+    { "name": "beyond 2^53: 65537⁻¹ modulo the prime 2^128 − 159", "args": ["65537", "340282366920938463463374607431768211297"], "expect": "195985446721664757951821687476074933299" },
+    { "name": "m < 2 returns null", "args": ["5", "1"], "expect": null }
+  ]
+}

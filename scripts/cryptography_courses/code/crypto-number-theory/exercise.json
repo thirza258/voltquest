@@ -1,0 +1,26 @@
+{
+  "title": "Square-and-multiply with BigInt",
+  "prompt": "Implement modPow(base, exponent, modulus), which returns base^exponent mod modulus computed by square-and-multiply. The three arguments are decimal strings that can be far larger than 2^53, so convert them with BigInt and never compute base ** exponent in full: that number could have millions of digits. Return the result as a decimal string between 0 and modulus − 1, reducing a negative base first. Return null when the modulus is not positive or the exponent is negative.",
+  "entry": "modPow",
+  "async": false,
+  "hints": [
+    "Convert with BigInt(base), BigInt(exponent) and BigInt(modulus), then use only BigInt values such as 0n, 1n and 2n.",
+    "Right to left: while e > 0n, multiply result by b when e & 1n is 1n, square b, then shift e >>= 1n. Reduce modulo m after every multiplication.",
+    "JavaScript's % keeps the sign of the left operand, so reduce a negative base with ((b % m) + m) % m.",
+    "Every number is 0 modulo 1, and any base to the power 0 is 1 for a modulus above 1."
+  ],
+  "tests": [
+    { "name": "Fermat test of 13 with base 2", "args": ["2", "12", "13"], "expect": "1" },
+    { "name": "Carmichael number 561 fools base 7", "args": ["7", "560", "561"], "expect": "1" },
+    { "name": "base 3 exposes 561", "args": ["3", "560", "561"], "expect": "375" },
+    { "name": "toy RSA encryption 65^17 mod 3233", "args": ["65", "17", "3233"], "expect": "2790" },
+    { "name": "toy RSA decryption 2790^2753 mod 3233", "args": ["2790", "2753", "3233"], "expect": "65" },
+    { "name": "exponent 0 gives 1", "args": ["12345", "0", "97"], "expect": "1" }
+  ],
+  "hiddenTests": [
+    { "name": "Fermat test on the Mersenne prime 2^127 − 1", "args": ["3", "170141183460469231731687303715884105726", "170141183460469231731687303715884105727"], "expect": "1" },
+    { "name": "a negative base is reduced first", "args": ["-2", "3", "7"], "expect": "6" },
+    { "name": "modulus 1 gives 0", "args": ["5", "3", "1"], "expect": "0" },
+    { "name": "modulus 0 is invalid", "args": ["5", "3", "0"], "expect": null }
+  ]
+}

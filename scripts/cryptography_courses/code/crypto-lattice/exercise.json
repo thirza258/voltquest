@@ -1,0 +1,24 @@
+{
+  "title": "Decrypt a toy LWE bit",
+  "prompt": "Write lweDecryptBit(q, s, u, v) for the toy Regev scheme of lesson 3. Compute d = (v − ⟨u, s⟩) mod q as a value from 0 to q − 1, then return 1 when d is strictly closer to ⌊q/2⌋ than to 0, where the distance to 0 is min(d, q − d), and 0 otherwise (a tie gives 0). The entries of u, s and v may be negative or not yet reduced modulo q. Return -1 when q is not an integer from 4 to 65536, when s or u is not a non-empty array of integers, when their lengths differ, or when v is not an integer.",
+  "entry": "lweDecryptBit",
+  "async": false,
+  "hints": [
+    "JavaScript's % keeps the sign of the left operand: -46 % 97 is -46. Use ((x % q) + q) % q.",
+    "Reduce while you accumulate ⟨u, s⟩ so the numbers stay small.",
+    "Measure the distance to 0 both ways around the circle: 94 is only 3 away from 0 when q = 97.",
+    "The lesson example: q = 97, s = (5, 12, 33, 71), u = (3, 14, 26, 94), v = 6 gives d = 51, so the bit is 1."
+  ],
+  "tests": [
+    { "name": "Lesson example, bit 1 (d = 51)", "args": [97, [5, 12, 33, 71], [3, 14, 26, 94], 6], "expect": 1 },
+    { "name": "Lesson example, bit 0 (d = 94, that is -3)", "args": [97, [5, 12, 33, 71], [22, 38, 57, 70], 42], "expect": 0 },
+    { "name": "ML-KEM's modulus q = 3329, error +5", "args": [3329, [1000, 2, 3101], [1234, 567, 2890], 1966], "expect": 1 },
+    { "name": "Lengths of s and u differ", "args": [97, [5, 12, 33], [3, 14, 26, 94], 6], "expect": -1 }
+  ],
+  "hiddenTests": [
+    { "name": "Unreduced inputs: u = a1 + a3 and v = 103 before reduction", "args": [97, [5, 12, 33, 71], [100, 111, 26, 94], 103], "expect": 1 },
+    { "name": "Tie: d = 24 is 24 from 0 and 24 from 48", "args": [97, [5, 12, 33, 71], [0, 0, 0, 0], 24], "expect": 0 },
+    { "name": "d = 72 is 24 from 48 but 25 from 0", "args": [97, [5, 12, 33, 71], [0, 0, 0, 0], 72], "expect": 1 },
+    { "name": "Modulus out of range", "args": [2, [1], [1], 1], "expect": -1 }
+  ]
+}

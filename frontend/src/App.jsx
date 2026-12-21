@@ -34,6 +34,7 @@ const DroneCoursesPage = lazy(() => import('./features/drone-lab/DroneCoursesPag
 const QtPage = lazy(() => import('./features/qt/QtPage.jsx'))
 const WinuiPage = lazy(() => import('./features/winui/WinuiPage.jsx'))
 const CybersecurityPage = lazy(() => import('./features/cybersecurity/CybersecurityPage.jsx'))
+const CryptographyPage = lazy(() => import('./features/cryptography/CryptographyPage.jsx'))
 const LegalPage = lazy(() => import('./features/legal/LegalPage.jsx'))
 const RoboticsPage = lazy(() => import('./features/robotics/RoboticsPage.jsx'))
 const CoursesPage = lazy(() => import('./features/courses/CoursesPage.jsx'))
@@ -62,6 +63,7 @@ function SandboxRoute() {
   if (search.get('bench') === 'network') return <NetworkingPage sandbox />
   if (search.get('bench') === 'label-studio') return <LabelStudioPage sandbox />
   if (search.get('bench') === 'cybersecurity') return <CybersecurityPage sandbox />
+  if (search.get('bench') === 'cryptography') return <CryptographyPage sandbox />
   if (search.get('bench') === 'hpc') return <HpcPage sandbox />
   if (search.get('bench') === 'vision') return <VisionPage sandbox />
   return search.get('bench') === 'robotics' ? <RoboticsPage sandbox /> : <SandboxPage />
@@ -145,6 +147,8 @@ export default function App() {
       <Route path="/ai-agents/:lessonId/tutorial" element={<AgentsPage tutorial />} />
       <Route path="/cybersecurity" element={<CybersecurityPage />} />
       <Route path="/cybersecurity/:lessonId" element={<CybersecurityPage />} />
+      <Route path="/cryptography" element={<CryptographyPage />} />
+      <Route path="/cryptography/:courseId" element={<CryptographyPage />} />
       <Route path="/play/:levelId" element={<WorkspacePage />} />
       <Route path="/sandbox" element={<SandboxRoute />} />
       <Route path="/vision" element={<VisionPage />} />

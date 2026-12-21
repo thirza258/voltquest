@@ -1,0 +1,25 @@
+{
+  "title": "Vigenère cipher",
+  "prompt": "Implement vigenere(text, key, mode) with the rules of the lab. Each key letter gives a shift (A or a = 0 … Z or z = 25), and characters in the key that are not letters are ignored. Shift only the letters A–Z and a–z, keep each letter's case, copy every other character unchanged, and move to the next key letter only after a letter; the key repeats. mode is \"encrypt\" or \"decrypt\" and defaults to \"encrypt\" when it is missing. Return null when the key contains no letters.",
+  "entry": "vigenere",
+  "async": false,
+  "hints": [
+    "Turn the key into an array of shifts first: uppercase it, keep A–Z, and subtract 65 from each character code.",
+    "For each character, find its base (65 for A–Z, 97 for a–z); anything else is copied as it is and does not use a key letter.",
+    "Encrypt with (x + k) mod 26 and decrypt with (x − k) mod 26; write ((n % 26) + 26) % 26 so that negative values wrap correctly."
+  ],
+  "tests": [
+    { "name": "ATTACK AT DAWN with LEMON", "args": ["ATTACK AT DAWN", "LEMON", "encrypt"], "expect": "LXFOPV EF RNHR" },
+    { "name": "decrypt with LEMON", "args": ["LXFOPV EF RNHR", "LEMON", "decrypt"], "expect": "ATTACK AT DAWN" },
+    { "name": "case and punctuation are kept", "args": ["Attack at dawn!", "lemon", "encrypt"], "expect": "Lxfopv ef rnhr!" },
+    { "name": "the key advances on letters only", "args": ["A-B C", "BC", "encrypt"], "expect": "B-D D" },
+    { "name": "mode defaults to encrypt", "args": ["THE SUN AND THE MOON", "KEY"], "expect": "DLC CYL KRB DLC WSMX" },
+    { "name": "non-letters in the key are ignored", "args": ["ATTACK AT DAWN", "LE-MON", "encrypt"], "expect": "LXFOPV EF RNHR" }
+  ],
+  "hiddenTests": [
+    { "name": "empty text", "args": ["", "KEY", "encrypt"], "expect": "" },
+    { "name": "wrap-around from Z to A", "args": ["xyz XYZ", "D", "encrypt"], "expect": "abc ABC" },
+    { "name": "accented letters are copied and use no key letter", "args": ["Café au lait", "KEY", "encrypt"], "expect": "Medé ky jkmr" },
+    { "name": "a key without letters returns null", "args": ["HELLO", "123", "encrypt"], "expect": null }
+  ]
+}

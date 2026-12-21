@@ -1,0 +1,24 @@
+{
+  "title": "Measure the avalanche effect",
+  "prompt": "Implement the async function avalanche(textA, textB). Hash the UTF-8 bytes of both strings with SHA-256 through crypto.subtle.digest and return { digestA, digestB, differingBits }: the two digests as 64 lowercase hex digits and the number of bit positions in which they differ (0 to 256). Use TextEncoder for the bytes, write each byte as two hex digits, and count the 1 bits of the XOR of the digests. Return null when either argument is not a string.",
+  "entry": "avalanche",
+  "async": true,
+  "hints": [
+    "new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))) gives the 32 digest bytes.",
+    "byte.toString(16).padStart(2, '0') writes a byte as two lowercase hex digits; join the 32 pieces.",
+    "For each byte pair, x = a[i] ^ b[i] has a 1 bit wherever the digests differ; count them with a loop over x & 1 and x >>= 1.",
+    "TextEncoder turns 'é' into two bytes (c3 a9), so its digest differs from a digest of the single byte e9."
+  ],
+  "tests": [
+    { "name": "FIPS 180-4 'abc' against itself", "args": ["abc", "abc"], "expect": { "digestA": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "digestB": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "differingBits": 0 } },
+    { "name": "one input bit: 'abc' versus 'abb'", "args": ["abc", "abb"], "expect": { "digestA": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "digestB": "715edf8ba8729420cd4d1ce85ed61954a9f531f8c548df728c407effe839296d", "differingBits": 124 } },
+    { "name": "empty string versus 'abc'", "args": ["", "abc"], "expect": { "digestA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "digestB": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "differingBits": 133 } },
+    { "name": "one capital letter: 'abc' versus 'Abc'", "args": ["abc", "Abc"], "expect": { "digestA": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "digestB": "06d90109c8cce34ec0c776950465421e176f08b831a938b3c6e76cb7bee8790b", "differingBits": 131 } },
+    { "name": "a full stop added to a pangram", "args": ["The quick brown fox jumps over the lazy dog", "The quick brown fox jumps over the lazy dog."], "expect": { "digestA": "d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592", "digestB": "ef537f25c895bfa782526529a9b63d97aa631564d5d789c2b765448c8635fb6c", "differingBits": 136 } }
+  ],
+  "hiddenTests": [
+    { "name": "UTF-8 bytes: 'é' versus 'e'", "args": ["é", "e"], "expect": { "digestA": "4a99557e4033c3539de2eb65472017cad5f9557f7a0625a09f1c3f6e2ba69c4c", "digestB": "3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea", "differingBits": 118 } },
+    { "name": "two-block FIPS 180-4 message with its last letter changed", "args": ["abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq", "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopr"], "expect": { "digestA": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1", "digestB": "df0700009a44da57c90012faed469fc341f7c41018917d7d04c626ac7e66a53d", "differingBits": 134 } },
+    { "name": "an argument that is not a string", "args": [42, "abc"], "expect": null }
+  ]
+}

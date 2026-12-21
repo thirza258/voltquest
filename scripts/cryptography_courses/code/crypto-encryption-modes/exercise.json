@@ -1,0 +1,25 @@
+{
+  "title": "Open an AES-GCM message",
+  "prompt": "Implement async openGcm(keyHex, ivHex, sealedHex, aadHex) with Web Crypto. sealedHex is the ciphertext followed by its 16-byte tag, as crypto.subtle produces it, and aadHex is the associated data (possibly empty). Return the plaintext as lowercase hex when the tag verifies. Return null when authentication fails or the input is malformed: odd-length or non-hex strings, a key that is not 16, 24 or 32 bytes, an IV that is not 12 bytes (96 bits), or fewer than 16 sealed bytes.",
+  "entry": "openGcm",
+  "async": true,
+  "hints": [
+    "Convert hex to a Uint8Array two digits at a time, and reject any string that does not match /^([0-9a-fA-F]{2})*$/.",
+    "Import the key with crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']).",
+    "Call crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: aad, tagLength: 128 }, key, sealed). It throws when the tag does not verify; catch the error and return null.",
+    "Web Crypto accepts IVs of other lengths, so check for exactly 12 bytes yourself before decrypting."
+  ],
+  "tests": [
+    { "name": "GCM Test Case 2: zero key, zero IV, one block", "args": ["00000000000000000000000000000000", "000000000000000000000000", "0388dace60b6a392f328c2b971b2fe78ab6e47d42cec13bdf53a67b21257bddf", ""], "expect": "00000000000000000000000000000000" },
+    { "name": "GCM Test Case 4: 60 bytes with associated data", "args": ["feffe9928665731c6d6a8f9467308308", "cafebabefacedbaddecaf888", "42831ec2217774244b7221b784d0d49ce3aa212f2c02a4e035c17e2329aca12e21d514b25466931c7d8f6a5aac84aa051ba30b396a0aac973d58e0915bc94fbc3221a5db94fae95ae7121a47", "feedfacedeadbeeffeedfacedeadbeefabaddad2"], "expect": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39" },
+    { "name": "A flipped ciphertext bit is rejected", "args": ["feffe9928665731c6d6a8f9467308308", "cafebabefacedbaddecaf888", "43831ec2217774244b7221b784d0d49ce3aa212f2c02a4e035c17e2329aca12e21d514b25466931c7d8f6a5aac84aa051ba30b396a0aac973d58e0915bc94fbc3221a5db94fae95ae7121a47", "feedfacedeadbeeffeedfacedeadbeefabaddad2"], "expect": null },
+    { "name": "Changed associated data is rejected", "args": ["feffe9928665731c6d6a8f9467308308", "cafebabefacedbaddecaf888", "42831ec2217774244b7221b784d0d49ce3aa212f2c02a4e035c17e2329aca12e21d514b25466931c7d8f6a5aac84aa051ba30b396a0aac973d58e0915bc94fbc3221a5db94fae95ae7121a47", "feedfacedeadbeeffeedfacedeadbeefabaddad3"], "expect": null },
+    { "name": "A changed tag is rejected", "args": ["feffe9928665731c6d6a8f9467308308", "cafebabefacedbaddecaf888", "42831ec2217774244b7221b784d0d49ce3aa212f2c02a4e035c17e2329aca12e21d514b25466931c7d8f6a5aac84aa051ba30b396a0aac973d58e0915bc94fbc3221a5db94fae95ae7121a46", "feedfacedeadbeeffeedfacedeadbeefabaddad2"], "expect": null }
+  ],
+  "hiddenTests": [
+    { "name": "GCM Test Case 1: empty plaintext, tag only", "args": ["00000000000000000000000000000000", "000000000000000000000000", "58e2fccefa7e3061367f1d57a4e7455a", ""], "expect": "" },
+    { "name": "An IV that is not 96 bits is refused", "args": ["feffe9928665731c6d6a8f9467308308", "cafebabefacedbad", "42831ec2217774244b7221b784d0d49ce3aa212f2c02a4e035c17e2329aca12e21d514b25466931c7d8f6a5aac84aa051ba30b396a0aac973d58e0915bc94fbc3221a5db94fae95ae7121a47", "feedfacedeadbeeffeedfacedeadbeefabaddad2"], "expect": null },
+    { "name": "Input shorter than a tag is refused", "args": ["feffe9928665731c6d6a8f9467308308", "cafebabefacedbaddecaf888", "5bc94fbc3221a5db94fae95ae7121a", "feedfacedeadbeeffeedfacedeadbeefabaddad2"], "expect": null },
+    { "name": "Non-hex input is refused", "args": ["feffe9928665731c6d6a8f9467308308", "cafebabefacedbaddecaf888", "zz831ec2217774244b7221b784d0d49c5bc94fbc3221a5db94fae95ae7121a47", ""], "expect": null }
+  ]
+}

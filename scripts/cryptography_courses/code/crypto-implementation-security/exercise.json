@@ -1,0 +1,98 @@
+{
+  "title": "A rule-based cryptographic code reviewer",
+  "prompt": "Implement reviewSource(source), a small rule-based reviewer like the lab's code-review tool: return the alphabetically sorted ids of the rules whose pattern occurs anywhere in source, matching without regard to case. The rules are ecb-mode (a quoted cipher name ending in -ecb), hardcoded-secret (a name containing key, secret, password or token, then = or :, then a quoted string of at least 12 characters), math-random (a call to Math.random), static-iv (a name ending in iv or nonce, then =, then Buffer.alloc( or a quote), tag-equality (==, ===, != or !== directly before or after a name ending in tag, mac or signature) and weak-hash (createHash with 'md5' or 'sha1'). Return [] when no rule matches and null when source is not a string.",
+  "entry": "reviewSource",
+  "async": false,
+  "hints": [
+    "Keep a list of [id, RegExp] pairs in alphabetical order of id, use the i flag on every pattern and keep the ids whose pattern.test(source) is true.",
+    "A quoted string of at least 12 characters can be written ['\"`][^'\"`]{12,}['\"`]; a name containing key can be written key\\w* after any prefix.",
+    "tag-equality needs two alternatives joined by |: the name followed by the operator, and the operator followed by the name. [!=]==? matches ==, ===, != and !==."
+  ],
+  "tests": [
+    {
+      "name": "token service: hard-coded key and Math.random",
+      "args": [
+        "const SIGNING_KEY = 'tok-signing-key-2026-01'\nfunction newToken() { return Math.random().toString(36).slice(2) }"
+      ],
+      "expect": [
+        "hardcoded-secret",
+        "math-random"
+      ]
+    },
+    {
+      "name": "file vault: zero IV and ECB",
+      "args": [
+        "const iv = Buffer.alloc(16)\nconst c1 = crypto.createCipheriv('aes-256-cbc', key, iv)\nconst c2 = crypto.createCipheriv('AES-128-ECB', key, null)"
+      ],
+      "expect": [
+        "ecb-mode",
+        "static-iv"
+      ]
+    },
+    {
+      "name": "password store: MD5",
+      "args": [
+        "const hash = crypto.createHash('md5').update(password).digest('hex')"
+      ],
+      "expect": [
+        "weak-hash"
+      ]
+    },
+    {
+      "name": "webhook verifier: === on the signature",
+      "args": [
+        "const expected = crypto.createHmac('sha256', secret).update(body).digest('hex')\nif (expected === signature) accept()"
+      ],
+      "expect": [
+        "tag-equality"
+      ]
+    },
+    {
+      "name": "repaired code: no findings",
+      "args": [
+        "const token = crypto.randomBytes(32).toString('base64url')\nconst nonce = crypto.randomBytes(12)\nconst cipher = crypto.createCipheriv('aes-256-gcm', key, nonce)\nconst ok = crypto.timingSafeEqual(expectedTag, receivedTag)"
+      ],
+      "expect": []
+    }
+  ],
+  "hiddenTests": [
+    {
+      "name": "all six rules",
+      "args": [
+        "const apiSecret = \"a1b2c3d4e5f6g7h8\"\nconst STATIC_NONCE = '000000000000'\nconst c = crypto.createCipheriv('des-ede3-ecb', k, null)\nconst salt = crypto.createHash('sha1').update(user).digest()\nconst id = Math.random()\nif (receivedMac !== mac) throw new Error('bad mac')"
+      ],
+      "expect": [
+        "ecb-mode",
+        "hardcoded-secret",
+        "math-random",
+        "static-iv",
+        "tag-equality",
+        "weak-hash"
+      ]
+    },
+    {
+      "name": "empty source",
+      "args": [
+        ""
+      ],
+      "expect": []
+    },
+    {
+      "name": "short placeholder and upper-case algorithm names",
+      "args": [
+        "const password = 'changeme'\nconst h = crypto.createHash(\"SHA1\")\nif (mac != computed) reject()"
+      ],
+      "expect": [
+        "tag-equality",
+        "weak-hash"
+      ]
+    },
+    {
+      "name": "not a string returns null",
+      "args": [
+        42
+      ],
+      "expect": null
+    }
+  ]
+}

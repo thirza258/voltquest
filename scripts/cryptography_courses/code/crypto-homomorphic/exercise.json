@@ -1,0 +1,25 @@
+{
+  "title": "Add under Paillier encryption",
+  "prompt": "Write paillierAdd(p, q, m1, r1, m2, r2) for toy Paillier with g = n + 1, n = p·q. Encrypt each message as c = (1 + m·n) · rⁿ mod n², multiply the two ciphertexts modulo n², and decrypt that product with λ = lcm(p − 1, q − 1), μ = λ⁻¹ mod n and m = L(c^λ mod n²) · μ mod n, where L(x) = (x − 1) / n. All inputs are decimal strings; return { c1, c2, cSum, decrypted } as decimal strings (BigInt values are accepted too). Return null when p = q, when gcd(n, (p − 1)(q − 1)) ≠ 1, when a message is not in 0 … n − 1, or when an r is not in 1 … n − 1 with gcd(r, n) = 1 (p and q are assumed prime). These are teaching parameters: the code shows the algebra and protects nothing.",
+  "entry": "paillierAdd",
+  "async": false,
+  "hints": [
+    "Work in BigInt from the start: n² already has 34 bits for the lesson primes and c1 · c2 has 66 bits, beyond Number.MAX_SAFE_INTEGER.",
+    "With g = n + 1, gᵐ mod n² is simply 1 + m·n, so only rⁿ mod n² needs a modular power.",
+    "λ = (p − 1)(q − 1) / gcd(p − 1, q − 1). For the lesson primes λ = 31536 and μ = λ⁻¹ mod n = 42173.",
+    "L(x) = (x − 1) / n is an exact BigInt division, because c^λ ≡ 1 (mod n) for every valid ciphertext."
+  ],
+  "tests": [
+    { "name": "Lesson values: 42 + 58 with r = 17 and r = 31", "args": ["293", "433", "42", "17", "58", "31"], "expect": { "c1": "6946069532", "c2": "10138860321", "cSum": "9052203707", "decrypted": "100" } },
+    { "name": "The sum wraps modulo n: 126860 + 42 decrypts to 33", "args": ["293", "433", "126860", "5", "42", "7"], "expect": { "c1": "1141522143", "c2": "12534906789", "cSum": "5549697623", "decrypted": "33" } },
+    { "name": "Toy RSA primes 61 and 53: 1000 + 2000", "args": ["61", "53", "1000", "5", "2000", "7"], "expect": { "c1": "3925308", "c2": "2168167", "cSum": "9665920", "decrypted": "3000" } },
+    { "name": "Values beyond 2^53 need BigInt", "args": ["1000003", "1000033", "123456789012", "987654321", "111111111111", "222222223"], "expect": { "c1": "179614727947363981497072", "c2": "545886571228939082225752", "cSum": "40294662906586932405117", "decrypted": "234567900123" } },
+    { "name": "r shares the factor 293 with n", "args": ["293", "433", "42", "293", "58", "31"], "expect": null }
+  ],
+  "hiddenTests": [
+    { "name": "A message equal to n is rejected", "args": ["293", "433", "126869", "17", "58", "31"], "expect": null },
+    { "name": "p equal to q is rejected", "args": ["293", "293", "1", "2", "3", "5"], "expect": null },
+    { "name": "gcd(n, (p − 1)(q − 1)) = 3 for p = 3, q = 7", "args": ["3", "7", "1", "2", "2", "4"], "expect": null },
+    { "name": "Encrypting 0 with r = 1 gives the ciphertext 1", "args": ["293", "433", "0", "1", "0", "1"], "expect": { "c1": "1", "c2": "1", "cSum": "1", "decrypted": "0" } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "One-time pad XOR",
+  "prompt": "A one-time pad encrypts by XOR-ing every message byte with the key byte at the same position: c = m ⊕ k. Applying the same key again decrypts, because (m ⊕ k) ⊕ k = m. Implement otpXor(messageHex, keyHex), which returns the XOR of two hex strings as lowercase hex; upper- and lowercase hex digits are both accepted. Return null when the two strings have different lengths, when a string has an odd number of digits, or when it contains a character that is not a hex digit. Two empty strings give \"\".",
+  "entry": "otpXor",
+  "async": false,
+  "hints": [
+    "Validate first: both strings must match /^[0-9a-fA-F]*$/, have an even length and have the same length.",
+    "Read one byte as two hex digits: parseInt(hex.slice(i, i + 2), 16) gives a number from 0 to 255.",
+    "XOR is the ^ operator; write each result byte as two digits with toString(16).padStart(2, '0')."
+  ],
+  "tests": [
+    { "name": "one byte: 00 XOR ff", "args": ["00", "ff"], "expect": "ff" },
+    { "name": "encrypt HELLO (48454c4c4f) with a 5-byte key", "args": ["48454c4c4f", "e3a1f05c7d"], "expect": "abe4bc1032" },
+    { "name": "the same key decrypts", "args": ["abe4bc1032", "e3a1f05c7d"], "expect": "48454c4c4f" },
+    { "name": "key reuse: XOR of two ciphertexts equals XOR of ATTACK and DEFEND", "args": ["de486f36e1af", "db597d32eca0"], "expect": "051112040d0f" },
+    { "name": "length mismatch returns null", "args": ["abcd", "ab"], "expect": null }
+  ],
+  "hiddenTests": [
+    { "name": "two empty strings", "args": ["", ""], "expect": "" },
+    { "name": "uppercase input, lowercase output", "args": ["ABCD", "FFFF"], "expect": "5432" },
+    { "name": "odd number of digits returns null", "args": ["abc", "abc"], "expect": null },
+    { "name": "non-hex character returns null", "args": ["zz", "00"], "expect": null }
+  ]
+}

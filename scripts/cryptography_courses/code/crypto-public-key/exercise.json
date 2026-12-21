@@ -1,0 +1,24 @@
+{
+  "title": "Toy RSA from two primes",
+  "prompt": "Implement rsaToy(p, q, e, m) with BigInt. The arguments are decimal strings: two distinct primes p and q, a public exponent e and a message m. Return { n, phi, d, c, decrypted } as decimal strings, where n = p·q, phi = (p − 1)(q − 1), d = e⁻¹ mod phi, c = mᵉ mod n and decrypted = cᵈ mod n. Return null when gcd(e, phi) ≠ 1 or when m is not in the range 0 ≤ m < n. Teaching sizes only: real RSA uses at least 2048-bit moduli and OAEP padding through a library.",
+  "entry": "rsaToy",
+  "async": false,
+  "hints": [
+    "Convert every argument with BigInt(value) and write BigInt literals with an n suffix: 1n, 2n.",
+    "Find d with the extended Euclidean algorithm: keep (oldR, r) = (e, phi) and (oldS, s) = (1n, 0n), replace them with (r, oldR − quotient·r) and (s, oldS − quotient·s) until r is 0, then reduce oldS into the range 0…phi − 1.",
+    "Compute powers with square-and-multiply: while the exponent is above 0n, multiply the result by the base when the lowest bit is 1, square the base and shift the exponent right, reducing modulo n each time.",
+    "BigInt division truncates toward zero, and % can return a negative value, so normalise with ((x % m) + m) % m."
+  ],
+  "tests": [
+    { "name": "Textbook key p = 61, q = 53, e = 17, m = 65", "args": ["61", "53", "17", "65"], "expect": { "n": "3233", "phi": "3120", "d": "2753", "c": "2790", "decrypted": "65" } },
+    { "name": "Tiny key p = 3, q = 11, e = 7, m = 2", "args": ["3", "11", "7", "2"], "expect": { "n": "33", "phi": "20", "d": "3", "c": "29", "decrypted": "2" } },
+    { "name": "Seven-digit primes with e = 65537 (needs BigInt)", "args": ["1000003", "1000033", "65537", "123456789"], "expect": { "n": "1000036000099", "phi": "1000034000064", "d": "983264276609", "c": "771129065953", "decrypted": "123456789" } },
+    { "name": "e = 3 shares the factor 3 with phi = 3120", "args": ["61", "53", "3", "65"], "expect": null }
+  ],
+  "hiddenTests": [
+    { "name": "m must be smaller than n", "args": ["61", "53", "17", "3233"], "expect": null },
+    { "name": "m = 0 encrypts to 0", "args": ["61", "53", "17", "0"], "expect": { "n": "3233", "phi": "3120", "d": "2753", "c": "0", "decrypted": "0" } },
+    { "name": "33-bit primes: n is above 2^64", "args": ["4294967311", "4294967459", "65537", "42424242424242"], "expect": { "n": "18446744838213732749", "phi": "18446744829623797980", "d": "4360825451963951693", "c": "18065246841689475130", "decrypted": "42424242424242" } },
+    { "name": "An even e is never coprime to phi", "args": ["61", "53", "2", "65"], "expect": null }
+  ]
+}

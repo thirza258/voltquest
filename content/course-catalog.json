@@ -63,6 +63,16 @@
       "key": "courses"
     },
     {
+      "id": "cryptography",
+      "title": "Cryptography Engineering Academy",
+      "label": "Cryptography",
+      "hubTitle": "Learn Cryptography from Beginner to Expert — VoltQuest",
+      "domain": "security-hpc",
+      "route": "/cryptography",
+      "file": "cryptography.json",
+      "key": "courses"
+    },
+    {
       "id": "matlab",
       "title": "MATLAB Numerical Computing & Simulation",
       "label": "MATLAB",

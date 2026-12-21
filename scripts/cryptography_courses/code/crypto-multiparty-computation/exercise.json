@@ -1,0 +1,56 @@
+{
+  "title": "Reconstruct a private average",
+  "prompt": "Write reconstructAverage(sharesByParty, modulus) for the private-average protocol. sharesByParty[i][j] is party i's additive share of input j, and every share and the modulus are decimal strings. Each party reduces the sum of its shares modulo the modulus (its local sum), the total is the sum of the local sums modulo the modulus, and the average is total divided by the number of inputs, written with exactly two decimals and rounded half up. Return { localSums, total, average } with decimal strings, using BigInt so that a 64-bit modulus works. Return null when the modulus is not a decimal string of at least 2, when there are fewer than two parties or no inputs, when the rows differ in length, or when a share is not a decimal string below the modulus.",
+  "entry": "reconstructAverage",
+  "async": false,
+  "hints": [
+    "Validate with /^\\d+$/ before calling BigInt, which would throw on bad text.",
+    "Reduce modulo m as you add: (sum + BigInt(share)) % m.",
+    "Round half up with integers only: hundredths = (total * 200n + n) / (2n * n), then split into hundredths / 100n and hundredths % 100n.",
+    "The lesson example: local sums 488049, 591888 and 169063 give 1249000 mod 1000000 = 249000, so the average is 83000.00."
+  ],
+  "tests": [
+    {
+      "name": "Lesson example: three clinics, modulus 1000000",
+      "args": [[["178378", "404551", "905120"], ["613207", "912637", "66044"], ["290415", "777812", "100836"]], "1000000"],
+      "expect": { "localSums": ["488049", "591888", "169063"], "total": "249000", "average": "83000.00" }
+    },
+    {
+      "name": "Lab modulus 2^32 = 4294967296",
+      "args": [[["2609594970", "4292730962", "3832906335"], ["408033295", "2390394066", "2589961734"], ["1277421031", "1906904564", "2167138523"]], "4294967296"],
+      "expect": { "localSums": ["2145297675", "1093421799", "1056496822"], "total": "249000", "average": "83000.00" }
+    },
+    {
+      "name": "Two parties, inputs 10 and 15, modulus 1000",
+      "args": [[["700", "999"], ["310", "16"]], "1000"],
+      "expect": { "localSums": ["699", "326"], "total": "25", "average": "12.50" }
+    },
+    {
+      "name": "Rows of different lengths",
+      "args": [[["1", "2"], ["3"]], "1000"],
+      "expect": null
+    }
+  ],
+  "hiddenTests": [
+    {
+      "name": "A 64-bit modulus needs BigInt",
+      "args": [[["18387640231210286109", "8958803009926329197", "4640147409667144121"], ["4697276787234182890", "2406102293942589943", "3646342456243922839"], ["13808571128974684233", "7081838769840692476", "10160254207798554657"]], "18446744073709551616"],
+      "expect": { "localSums": ["13539846577094207811", "10749721537420695672", "12603920032904379750"], "total": "180001", "average": "60000.33" }
+    },
+    {
+      "name": "Average that does not divide evenly: 2 / 3 = 0.67",
+      "args": [[["3", "7", "5"], ["8", "4", "5"]], "10"],
+      "expect": { "localSums": ["5", "7"], "total": "2", "average": "0.67" }
+    },
+    {
+      "name": "A share equal to the modulus is invalid",
+      "args": [[["1000", "1"], ["2", "3"]], "1000"],
+      "expect": null
+    },
+    {
+      "name": "Fewer than two parties",
+      "args": [[["5", "6"]], "1000"],
+      "expect": null
+    }
+  ]
+}

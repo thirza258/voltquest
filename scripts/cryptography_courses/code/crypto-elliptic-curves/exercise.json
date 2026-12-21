@@ -1,0 +1,25 @@
+{
+  "title": "Elliptic-curve point addition",
+  "prompt": "Write ecAdd(p, a, b, P, Q), which adds two points on the curve y² = x³ + ax + b over the prime field F_p. Points are arrays [x, y] of integer Numbers and null is the point at infinity; p is a prime below 2^24, so every product stays exact. Return the sum as [x, y] with 0 ≤ x, y < p, or null when the sum is the point at infinity. Handle doubling (P = Q), inverse points (P = −Q, which includes doubling a point with y = 0) and the point at infinity. Before any arithmetic, return the string \"invalid point\" if P or Q is not null and is not a curve point with integer coordinates in 0 … p − 1.",
+  "entry": "ecAdd",
+  "async": false,
+  "hints": [
+    "Reduce with ((n % p) + p) % p so that negative intermediate values wrap into 0 … p − 1.",
+    "Division is multiplication by a modular inverse: d⁻¹ = d^(p − 2) mod p (Fermat), computed with square-and-multiply, or the extended Euclidean algorithm.",
+    "Check the special cases before computing a slope: a null input returns the other point; x₁ = x₂ with y₁ + y₂ ≡ 0 (mod p) returns null; P = Q uses the tangent slope (3x₁² + a)/(2y₁).",
+    "Validate both inputs first. The addition formulas never use b, which is exactly why a missing on-curve check lets an attacker slip in a point from a weaker curve."
+  ],
+  "tests": [
+    { "name": "P + Q on y² = x³ + 2x + 3 over F₉₇", "args": [97, 2, 3, [3, 6], [80, 10]], "expect": [80, 87] },
+    { "name": "doubling P = (3, 6)", "args": [97, 2, 3, [3, 6], [3, 6]], "expect": [80, 10] },
+    { "name": "P + (−P) is the point at infinity", "args": [97, 2, 3, [3, 6], [3, 91]], "expect": null },
+    { "name": "the point at infinity is the identity", "args": [97, 2, 3, null, [80, 87]], "expect": [80, 87] },
+    { "name": "y² = x³ + 2x + 2 over F₁₇: G + 2G", "args": [17, 2, 2, [5, 1], [6, 3]], "expect": [10, 6] }
+  ],
+  "hiddenTests": [
+    { "name": "doubling a point of order 2 gives infinity", "args": [97, 2, 3, [30, 0], [30, 0]], "expect": null },
+    { "name": "a point of y² = x³ + 2x + 5 is rejected", "args": [97, 2, 3, [1, 28], [3, 6]], "expect": "invalid point" },
+    { "name": "infinity plus infinity", "args": [97, 2, 3, null, null], "expect": null },
+    { "name": "a coordinate outside 0 … p − 1 is rejected", "args": [97, 2, 3, [3, 103], [3, 6]], "expect": "invalid point" }
+  ]
+}

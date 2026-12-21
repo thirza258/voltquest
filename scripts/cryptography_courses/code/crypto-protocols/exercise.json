@@ -1,0 +1,121 @@
+{
+  "title": "Diffie–Hellman with BigInt",
+  "prompt": "Write dhShared(p, g, a, b) for finite-field Diffie–Hellman. The arguments are decimal strings that may be far larger than 2^53, so convert them to BigInt and implement square-and-multiply modular exponentiation. Return { A, B, aliceKey, bobKey } as decimal strings, where A = g^a mod p, B = g^b mod p, aliceKey = B^a mod p and bobKey = A^b mod p. Return null unless every argument is a string of decimal digits, 2 ≤ g ≤ p − 2 and 1 ≤ a, b ≤ p − 2.",
+  "entry": "dhShared",
+  "async": false,
+  "hints": [
+    "BigInt('2305843009213693951') keeps every digit; Number() would round values above 2^53.",
+    "Square-and-multiply: walk the exponent's bits from the lowest; multiply the result by the base when the bit is 1, and square the base every step.",
+    "Reduce modulo p after every multiplication so the numbers stay small.",
+    "Check the ranges before computing: g = 1 or a secret of p − 1 would make a public value equal to 1."
+  ],
+  "tests": [
+    {
+      "name": "toy group p = 23, g = 5",
+      "args": [
+        "23",
+        "5",
+        "6",
+        "15"
+      ],
+      "expect": {
+        "A": "8",
+        "B": "19",
+        "aliceKey": "2",
+        "bobKey": "2"
+      }
+    },
+    {
+      "name": "lab group p = 2039, g = 7",
+      "args": [
+        "2039",
+        "7",
+        "1234",
+        "567"
+      ],
+      "expect": {
+        "A": "24",
+        "B": "302",
+        "aliceKey": "938",
+        "bobKey": "938"
+      }
+    },
+    {
+      "name": "lab group p = 1000003, g = 2",
+      "args": [
+        "1000003",
+        "2",
+        "123456",
+        "654321"
+      ],
+      "expect": {
+        "A": "435147",
+        "B": "155159",
+        "aliceKey": "477126",
+        "bobKey": "477126"
+      }
+    },
+    {
+      "name": "generator 1 is rejected",
+      "args": [
+        "23",
+        "1",
+        "6",
+        "15"
+      ],
+      "expect": null
+    }
+  ],
+  "hiddenTests": [
+    {
+      "name": "61-bit prime 2^61 - 1 needs BigInt",
+      "args": [
+        "2305843009213693951",
+        "3",
+        "1234567890123456789",
+        "987654321098765432"
+      ],
+      "expect": {
+        "A": "1049267445988448792",
+        "B": "1822933034631101435",
+        "aliceKey": "752871092356754786",
+        "bobKey": "752871092356754786"
+      }
+    },
+    {
+      "name": "127-bit prime 2^127 - 1",
+      "args": [
+        "170141183460469231731687303715884105727",
+        "3",
+        "1267650600228229401496703217721",
+        "1237940039285380274899192114"
+      ],
+      "expect": {
+        "A": "34243782685938118225183972751151946055",
+        "B": "125171417889034114893806368982310280068",
+        "aliceKey": "160952466663164890484499633027981848448",
+        "bobKey": "160952466663164890484499633027981848448"
+      }
+    },
+    {
+      "name": "secret p - 1 is rejected (g^(p-1) = 1)",
+      "args": [
+        "23",
+        "5",
+        "22",
+        "15"
+      ],
+      "expect": null
+    },
+    {
+      "name": "non-decimal input is rejected",
+      "args": [
+        "23",
+        "5",
+        "six",
+        "15"
+      ],
+      "expect": null
+    }
+  ]
+}

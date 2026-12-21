@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { SITE_ORIGIN, collectRoutes } from './vite-sitemap.js'
 import { readCourseCatalog } from './courseCatalog.js'
 import { DEFAULT_LOCALE, LOCALES, LOCALE_PREFIX, OG_LOCALE, alternateLinks, localizePath, localizeTitle } from './localeRoutes.js'
+import { CRYPTO_HUB_PAGE, CRYPTO_LEVEL_PAGES } from './src/features/cryptography/seo.js'
 
 const readJsonSafe = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null)
 
@@ -71,6 +72,8 @@ const STATIC_ROUTES = {
   // Descriptions reuse each hub's own intro, so the locale files already translate them.
   '/pcb-engineering': { title: 'PCB Engineering — VoltQuest', description: "Progress from voltage and current through component selection, analog and digital design, schematic capture, simulation, placement and routing, design rules, signal and power integrity, and manufacturing. Every course ends in the studio: build a circuit, simulate it, lay it out, pass ERC/DRC and export a fabrication package." },
   '/drone-engineering': { title: 'Drone Engineering — VoltQuest', description: "Learn the complete quadcopter stack: frames, motors and propellers; ESC, battery and power distribution; ESP32 flight-controller architecture; IMU, barometer and receiver integration; 6-DOF flight dynamics; motor mixing; PID tuning; sensor fusion; mission planning; telemetry; fault diagnosis; failsafe and HIL contracts." },
+  '/cryptography': CRYPTO_HUB_PAGE,
+  ...CRYPTO_LEVEL_PAGES,
   '/privacy': { title: 'Privacy Policy — VoltQuest', description: 'The VoltQuest privacy policy.' },
   '/terms': { title: 'Terms of Service — VoltQuest', description: 'The VoltQuest terms of service.' },
 }

@@ -1,0 +1,96 @@
+{
+  "title": "HMAC-SHA-256 with Web Crypto",
+  "prompt": "Write an async function hmacSha256Hex(keyHex, messageHex) that returns the HMAC-SHA-256 tag of the message as 64 lowercase hex digits. Decode both hex strings to bytes, import the key with crypto.subtle.importKey for HMAC with SHA-256, and compute the tag with crypto.subtle.sign. The message may be empty. Return null when either argument is not valid hex (an odd number of digits or a non-hex character) or when the key is empty, which Web Crypto refuses.",
+  "entry": "hmacSha256Hex",
+  "async": true,
+  "hints": [
+    "Check each argument with /^(?:[0-9a-fA-F]{2})*$/ before decoding, and treat an empty key as invalid.",
+    "Decode hex two digits at a time: parseInt(hex.slice(2 * i, 2 * i + 2), 16).",
+    "Import the key with crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']).",
+    "crypto.subtle.sign('HMAC', key, messageBytes) resolves to an ArrayBuffer; turn each byte into two hex digits with toString(16).padStart(2, '0')."
+  ],
+  "tests": [
+    {
+      "name": "RFC 4231 test case 1",
+      "args": [
+        "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+        "4869205468657265"
+      ],
+      "expect": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7"
+    },
+    {
+      "name": "RFC 4231 test case 2 (key shorter than the tag)",
+      "args": [
+        "4a656665",
+        "7768617420646f2079612077616e7420666f72206e6f7468696e673f"
+      ],
+      "expect": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+    },
+    {
+      "name": "RFC 4231 test case 3",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expect": "773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe"
+    },
+    {
+      "name": "RFC 4231 test case 4",
+      "args": [
+        "0102030405060708090a0b0c0d0e0f10111213141516171819",
+        "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+      ],
+      "expect": "82558a389a443c0ea4cc819899f2083a85f0faa3e578f8077a2e3ff46729665b"
+    },
+    {
+      "name": "odd number of hex digits returns null",
+      "args": [
+        "0b0",
+        "00"
+      ],
+      "expect": null
+    },
+    {
+      "name": "non-hex character returns null",
+      "args": [
+        "0b0b",
+        "zz"
+      ],
+      "expect": null
+    }
+  ],
+  "hiddenTests": [
+    {
+      "name": "RFC 4231 test case 6 (131-byte key is hashed first)",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "54657374205573696e67204c6172676572205468616e20426c6f636b2d53697a65204b6579202d2048617368204b6579204669727374"
+      ],
+      "expect": "60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54"
+    },
+    {
+      "name": "RFC 4231 test case 7 (long key and long message)",
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "5468697320697320612074657374207573696e672061206c6172676572207468616e20626c6f636b2d73697a65206b657920616e642061206c6172676572207468616e20626c6f636b2d73697a6520646174612e20546865206b6579206e6565647320746f20626520686173686564206265666f7265206265696e6720757365642062792074686520484d414320616c676f726974686d2e"
+      ],
+      "expect": "9b09ffa71b942fcb27635fbcd5b0e944bfdc63644f0713938a7f51535c3a35e2"
+    },
+    {
+      "name": "empty message",
+      "args": [
+        "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+        ""
+      ],
+      "expect": "999a901219f032cd497cadb5e6051e97b6a29ab297bd6ae722bd6062a2f59542"
+    },
+    {
+      "name": "empty key returns null",
+      "args": [
+        "",
+        "4869205468657265"
+      ],
+      "expect": null
+    }
+  ]
+}

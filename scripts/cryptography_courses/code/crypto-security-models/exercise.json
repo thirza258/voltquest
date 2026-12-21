@@ -1,0 +1,25 @@
+{
+  "title": "Play the IND-CPA game",
+  "prompt": "Implement async cpaGame(scheme, m0, m1, bits), which plays one IND-CPA game per entry of bits (the challenger's secret bit b for that trial). In each trial the challenger generates a fresh AES-128 key with crypto.subtle; the adversary asks the encryption oracle for Enc(k, m0); the challenger returns the challenge Enc(k, m_b); the adversary outputs b′ = 0 if the challenge equals its oracle answer and 1 otherwise. scheme \"aes-cbc-fixed-iv\" is AES-CBC with an all-zero 16-byte IV (deterministic); \"aes-gcm-random-nonce\" is AES-GCM with a fresh random 12-byte nonce that is sent with the ciphertext. Return { guesses, wins, trials, advantage }, where advantage = 2·|wins/trials − 1/2| rounded to 3 decimal places. Return null for an unknown scheme, messages whose UTF-8 encodings differ in length, an empty bits array, or a bit that is not 0 or 1.",
+  "entry": "cpaGame",
+  "async": true,
+  "hints": [
+    "crypto.subtle.generateKey({ name: 'AES-CBC', length: 128 }, false, ['encrypt']) creates a key; use 'AES-GCM' for the other scheme.",
+    "crypto.subtle.encrypt({ name, iv }, key, bytes) returns an ArrayBuffer. Put the IV or nonce in front of it and compare the results as hex strings.",
+    "The adversary needs no key: the same message under a deterministic scheme always gives the same ciphertext, so equality reveals b = 0.",
+    "Round with Math.round(x * 1000) / 1000. Check that every bit is exactly 0 or 1 before playing."
+  ],
+  "tests": [
+    { "name": "deterministic AES-CBC: the adversary wins every trial", "args": ["aes-cbc-fixed-iv", "attack at dawn", "retreat at six", [0, 1, 1, 0, 1, 0, 0, 1]], "expect": { "guesses": [0, 1, 1, 0, 1, 0, 0, 1], "wins": 8, "trials": 8, "advantage": 1 } },
+    { "name": "AES-GCM with fresh nonces: comparison never matches", "args": ["aes-gcm-random-nonce", "attack at dawn", "retreat at six", [0, 1, 1, 0, 1, 0, 0, 1]], "expect": { "guesses": [1, 1, 1, 1, 1, 1, 1, 1], "wins": 4, "trials": 8, "advantage": 0 } },
+    { "name": "a short lucky run looks like an advantage", "args": ["aes-gcm-random-nonce", "attack at dawn", "retreat at six", [1, 1, 0, 1]], "expect": { "guesses": [1, 1, 1, 1], "wins": 3, "trials": 4, "advantage": 0.5 } },
+    { "name": "advantage is rounded to three decimals", "args": ["aes-gcm-random-nonce", "yes", "no!", [1, 0, 1]], "expect": { "guesses": [1, 1, 1], "wins": 2, "trials": 3, "advantage": 0.333 } },
+    { "name": "messages of different lengths are rejected", "args": ["aes-cbc-fixed-iv", "yes", "no", [0, 1]], "expect": null }
+  ],
+  "hiddenTests": [
+    { "name": "unknown scheme", "args": ["aes-ecb", "attack at dawn", "retreat at six", [0, 1]], "expect": null },
+    { "name": "no trials", "args": ["aes-cbc-fixed-iv", "attack at dawn", "retreat at six", []], "expect": null },
+    { "name": "a bit that is not 0 or 1", "args": ["aes-cbc-fixed-iv", "attack at dawn", "retreat at six", [0, 2]], "expect": null },
+    { "name": "lengths are compared in UTF-8 bytes", "args": ["aes-cbc-fixed-iv", "café", "cafe", [0, 1]], "expect": null }
+  ]
+}

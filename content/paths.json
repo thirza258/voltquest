@@ -1231,6 +1231,110 @@
       "nextSteps": [
         "ml-engineer"
       ]
+    },
+    {
+      "version": 1,
+      "id": "cryptography-engineer",
+      "title": "Cryptography Engineering",
+      "category": "Security",
+      "summary": "Go from modular arithmetic and classical ciphers to authenticated encryption, protocols, security proofs and post-quantum cryptography.",
+      "introduction": "The Cryptography Engineering Academy in order: each level builds on the one before it, and each module ends with that level's capstone. Every course pairs theory with an in-browser lab and a code exercise; production work always uses maintained libraries. Toy parameters are labelled and never presented as secure.",
+      "objectives": [
+        "Compute with modular arithmetic, primes and finite fields, and explain why classical ciphers fail.",
+        "Combine AES-GCM, signatures, HKDF and key management into an authenticated design with standard libraries.",
+        "Analyze protocols and implementations: security games, TLS 1.3, side channels and code review.",
+        "Read post-quantum and advanced-construction research critically and plan reproducible work."
+      ],
+      "modules": [
+        {
+          "id": "beginner",
+          "title": "Beginner: understand cryptography",
+          "summary": "Number representation, modular arithmetic, classical ciphers, frequency analysis, randomness and hashing.",
+          "courses": [
+            "crypto-introduction",
+            "crypto-mathematics",
+            "crypto-classical-ciphers",
+            "crypto-cryptanalysis-basics",
+            "crypto-number-theory",
+            "crypto-randomness",
+            "crypto-hashing-introduction",
+            "crypto-beginner-capstone"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "intermediate",
+          "title": "Intermediate: implement cryptography",
+          "summary": "AES, modes and AEAD, RSA, signatures, MACs and KDFs, key management and key exchange.",
+          "courses": [
+            "crypto-symmetric-encryption",
+            "crypto-encryption-modes",
+            "crypto-public-key",
+            "crypto-digital-signatures",
+            "crypto-mac-kdf",
+            "crypto-key-management",
+            "crypto-protocols",
+            "crypto-intermediate-capstone"
+          ],
+          "requires": [
+            "beginner"
+          ],
+          "optional": false
+        },
+        {
+          "id": "advanced",
+          "title": "Advanced: analyze cryptography",
+          "summary": "Elliptic curves, security games, zero knowledge, secret sharing, TLS 1.3, side channels and implementation review.",
+          "courses": [
+            "crypto-elliptic-curves",
+            "crypto-security-models",
+            "crypto-zero-knowledge",
+            "crypto-secret-sharing",
+            "crypto-tls",
+            "crypto-side-channels",
+            "crypto-implementation-security",
+            "crypto-advanced-capstone"
+          ],
+          "requires": [
+            "intermediate"
+          ],
+          "optional": false
+        },
+        {
+          "id": "expert",
+          "title": "Expert: research foundations",
+          "summary": "Post-quantum cryptography, lattices, ML-KEM and ML-DSA, MPC, homomorphic encryption, constructions and formal verification.",
+          "courses": [
+            "crypto-post-quantum",
+            "crypto-lattice",
+            "crypto-pqc-algorithms",
+            "crypto-multiparty-computation",
+            "crypto-homomorphic",
+            "crypto-advanced-constructions",
+            "crypto-formal-verification"
+          ],
+          "requires": [
+            "advanced"
+          ],
+          "optional": false
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "A research project: design, implement, test and document a cryptographic system.",
+          "courses": [
+            "crypto-expert-capstone"
+          ],
+          "requires": [
+            "expert"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "security-engineer"
+      ]
     }
   ]
 }

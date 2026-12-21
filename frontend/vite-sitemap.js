@@ -21,6 +21,7 @@ import { LOCALES, localizePath } from './localeRoutes.js'
 export const SITE_ORIGIN = 'https://pcb.nevatal.id'
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
+const readJsonIfExists = (file) => (fs.existsSync(file) ? readJson(file) : null)
 
 /** Campaign levels in campaign order, limited to the ids a quest file actually backs. */
 function levelRoutes(contentDir) {
@@ -74,6 +75,7 @@ export function collectRoutes(contentDir) {
     'programming-iot': courseTracks,
     'ai-agents': ['/ai-agents?view=tutorials'],
     'computer-architecture': ['/computer-architecture?stage=assembly'],
+    cryptography: (readJsonIfExists(path.join(contentDir, 'cryptography.json'))?.levels ?? []).map(level => `/cryptography/${level.id}`),
   }
   const extraCourseRoutes = { 'ai-agents': id => [`/ai-agents/${id}/tutorial`] }
   const trackRoutes = catalog.tracks.filter(track => track.courses.length).flatMap(track => [
@@ -92,8 +94,9 @@ export function collectRoutes(contentDir) {
   const excelCourses = idsOf('excel')
   const networkingCourses = idsOf('networking')
   const labelStudioCourses = idsOf('label-studio')
+  const cryptoCourses = idsOf('cryptography')
 
-  const sandboxBenches = ['matlab', 'cybersecurity', 'hpc', 'vision', 'robotics', 'ai-agents', 'computer', 'excel', ...(networkingCourses.length ? ['network'] : []), ...(labelStudioCourses.length ? ['label-studio'] : [])].map(bench => `/sandbox?bench=${bench}`)
+  const sandboxBenches = ['matlab', 'cybersecurity', 'hpc', 'vision', 'robotics', 'ai-agents', 'computer', 'excel', ...(networkingCourses.length ? ['network'] : []), ...(labelStudioCourses.length ? ['label-studio'] : []), ...(cryptoCourses.length ? ['cryptography'] : [])].map(bench => `/sandbox?bench=${bench}`)
   const sandboxPresets = [
     ...visionLessons.map(id => `/sandbox?bench=vision&lesson=${id}`),
     ...roboticsLessons.map(id => `/sandbox?bench=robotics&lesson=${id}`),
@@ -105,6 +108,7 @@ export function collectRoutes(contentDir) {
     ...excelCourses.map(id => `/sandbox?bench=excel&lesson=${id}`),
     ...networkingCourses.map(id => `/sandbox?bench=network&lesson=${id}`),
     ...labelStudioCourses.map(id => `/sandbox?bench=label-studio&lesson=${id}`),
+    ...cryptoCourses.map(id => `/sandbox?bench=cryptography&lesson=${id}`),
   ]
 
   return [

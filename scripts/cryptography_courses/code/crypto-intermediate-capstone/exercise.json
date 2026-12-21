@@ -1,0 +1,110 @@
+{
+  "title": "Seal and open an AES-GCM envelope",
+  "prompt": "Write an async function sealOpen(message, aad) that encrypts message with AES-256-GCM in Web Crypto, using a fresh non-extractable key, a random 12-byte nonce and aad as the associated data. Then prove three properties and return them as { roundTrip, tamperDetected, aadBound, sealedBytes }: decryption gives back the message, a ciphertext with one flipped bit is rejected, and the untouched ciphertext is rejected under different associated data. sealedBytes is the length of the encrypt output (the ciphertext plus the 16-byte tag), counted in UTF-8 bytes. Return null if message or aad is not a string.",
+  "entry": "sealOpen",
+  "async": true,
+  "hints": [
+    "crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']) creates the key, and crypto.getRandomValues(new Uint8Array(12)) the nonce.",
+    "Pass the same { name: 'AES-GCM', iv, additionalData } object to encrypt and decrypt; additionalData is new TextEncoder().encode(aad).",
+    "A failed authentication makes crypto.subtle.decrypt reject, so wrap it in try/catch (or the rejects helper) to turn the failure into true.",
+    "Web Crypto returns the ciphertext and the tag together, so the output is 16 bytes longer than the UTF-8 message."
+  ],
+  "tests": [
+    {
+      "name": "first envelope",
+      "args": [
+        "Hi Bob",
+        "vq-msg-v1|alice|bob|epoch=0|counter=0"
+      ],
+      "expect": {
+        "roundTrip": true,
+        "tamperDetected": true,
+        "aadBound": true,
+        "sealedBytes": 22
+      }
+    },
+    {
+      "name": "second envelope",
+      "args": [
+        "Meet at 10",
+        "vq-msg-v1|alice|bob|epoch=0|counter=1"
+      ],
+      "expect": {
+        "roundTrip": true,
+        "tamperDetected": true,
+        "aadBound": true,
+        "sealedBytes": 26
+      }
+    },
+    {
+      "name": "third envelope after rotation",
+      "args": [
+        "Bring the report",
+        "vq-msg-v1|alice|bob|epoch=1|counter=0"
+      ],
+      "expect": {
+        "roundTrip": true,
+        "tamperDetected": true,
+        "aadBound": true,
+        "sealedBytes": 32
+      }
+    },
+    {
+      "name": "a message that is not a string returns null",
+      "args": [
+        42,
+        "vq-msg-v1|alice|bob|epoch=0|counter=0"
+      ],
+      "expect": null
+    }
+  ],
+  "hiddenTests": [
+    {
+      "name": "empty message: the sealed output is the 16-byte tag alone",
+      "args": [
+        "",
+        "vq-msg-v1|alice|bob|epoch=0|counter=3"
+      ],
+      "expect": {
+        "roundTrip": true,
+        "tamperDetected": true,
+        "aadBound": true,
+        "sealedBytes": 16
+      }
+    },
+    {
+      "name": "multi-byte UTF-8 text counts bytes, not characters",
+      "args": [
+        "héllo wörld ✓",
+        "vq-msg-v1|alice|bob|epoch=0|counter=4"
+      ],
+      "expect": {
+        "roundTrip": true,
+        "tamperDetected": true,
+        "aadBound": true,
+        "sealedBytes": 33
+      }
+    },
+    {
+      "name": "empty associated data still binds",
+      "args": [
+        "Hi Bob",
+        ""
+      ],
+      "expect": {
+        "roundTrip": true,
+        "tamperDetected": true,
+        "aadBound": true,
+        "sealedBytes": 22
+      }
+    },
+    {
+      "name": "associated data that is not a string returns null",
+      "args": [
+        "Hi Bob",
+        null
+      ],
+      "expect": null
+    }
+  ]
+}

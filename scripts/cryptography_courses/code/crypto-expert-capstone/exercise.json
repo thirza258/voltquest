@@ -1,0 +1,26 @@
+{
+  "title": "Reproducibility check for an experiment record",
+  "prompt": "Write reproducibilityReport(run) that checks an experiment record before its results are published. Report 'command' unless run.command is a non-empty string, 'seed' unless run.seed is an integer ≥ 0 (the seed of the generator that produces test data; real keys still come from the operating system's CSPRNG), 'versions' unless run.versions is a non-empty object, and otherwise 'version:<name>' for each version that is not pinned to digits separated by dots with at least two parts (\"3.14.4\" and \"50.0\" are pinned; \"latest\", \">=50\", \"3.x\" and \"50\" are not). Report 'parameters' unless run.parameters is a non-empty object, 'results' unless run.results is a non-empty array, and otherwise 'result:<index>' for each result that lacks a non-empty metric or unit, or does not have at least five values that are all finite numbers. Return the codes sorted with the default string sort ([] for a complete record), or null when run is not a plain object.",
+  "entry": "reproducibilityReport",
+  "async": false,
+  "hints": [
+    "typeof null is 'object' and arrays are objects too: rule out null and Array.isArray before treating a value as a record.",
+    "The pattern /^\\d+(\\.\\d+)+$/ accepts '3.14.4' and '50.0' but rejects '50', '>=50' and 'latest'.",
+    "Number.isSafeInteger(0) is true and Number.isSafeInteger(1.5) is false; a missing seed is undefined.",
+    "Collect every code first, then sort the list once at the end."
+  ],
+  "tests": [
+    { "name": "A complete record", "args": [{ "command": "python3 bench_hybrid.py --runs 1000", "seed": 20261220, "versions": { "python": "3.14.4", "cryptography": "50.0.1" }, "parameters": { "kem": "ML-KEM-768", "ecdh": "X25519", "kdf": "HKDF-SHA256" }, "results": [{ "metric": "encap", "unit": "ms", "values": [0.061, 0.059, 0.06, 0.062, 0.06] }] }], "expect": [] },
+    { "name": "No seed and an unpinned library", "args": [{ "command": "python3 bench_hybrid.py", "versions": { "python": "3.14.4", "cryptography": "latest" }, "parameters": { "kem": "ML-KEM-768" }, "results": [{ "metric": "encap", "unit": "ms", "values": [0.061, 0.059, 0.06, 0.062, 0.06] }] }], "expect": ["seed", "version:cryptography"] },
+    { "name": "An empty record", "args": [{}], "expect": ["command", "parameters", "results", "seed", "versions"] },
+    { "name": "One timing without a unit", "args": [{ "command": "python3 bench_hybrid.py", "seed": 1, "versions": { "python": "3.14.4" }, "parameters": { "kem": "ML-KEM-768" }, "results": [{ "metric": "encap", "values": [0.061] }] }], "expect": ["result:0"] },
+    { "name": "Range and wildcard versions", "args": [{ "command": "python3 bench_hybrid.py", "seed": 1, "versions": { "python": "3.x", "cryptography": ">=50", "openssl": "4.0.2" }, "parameters": { "kem": "ML-KEM-768" }, "results": [{ "metric": "encap", "unit": "ms", "values": [1, 2, 3, 4, 5] }] }], "expect": ["version:cryptography", "version:python"] },
+    { "name": "null is not a record", "args": [null], "expect": null }
+  ],
+  "hiddenTests": [
+    { "name": "An array is not a record", "args": [[]], "expect": null },
+    { "name": "A fractional seed and a string among the values", "args": [{ "command": "make bench", "seed": 1.5, "versions": { "python": "3.14.4" }, "parameters": { "kem": "ML-KEM-768" }, "results": [{ "metric": "encap", "unit": "ms", "values": [1, 2, 3, 4, 5] }, { "metric": "decap", "unit": "ms", "values": [1, 2, 3, 4, "5"] }] }], "expect": ["result:1", "seed"] },
+    { "name": "Empty versions, parameters and results", "args": [{ "command": "make bench", "seed": 7, "versions": {}, "parameters": {}, "results": [] }], "expect": ["parameters", "results", "versions"] },
+    { "name": "Seed 0 is valid but a bare major version is not pinned", "args": [{ "command": "make bench", "seed": 0, "versions": { "cryptography": "50" }, "parameters": { "kem": "ML-KEM-768" }, "results": [{ "metric": "encap", "unit": "ms", "values": [1, 2, 3, 4, 5] }] }], "expect": ["version:cryptography"] }
+  ]
+}

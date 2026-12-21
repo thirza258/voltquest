@@ -1,0 +1,26 @@
+{
+  "title": "Dolev–Yao derivability",
+  "prompt": "Write canDerive(knowledge, goal) that decides whether a Dolev–Yao attacker who knows every term in the array knowledge can build the term goal. A term is an atom (a non-empty string such as \"na\") or an array: [\"pair\", x, y], [\"senc\", m, k] (m encrypted under the symmetric key term k), [\"aenc\", m, key] (public-key encryption), or [\"pk\", a] / [\"sk\", a] with a an atom naming an agent. The attacker splits pairs, decrypts [\"senc\", m, k] when it can derive k and [\"aenc\", m, [\"pk\", a]] when it can derive [\"sk\", a], builds pairs and encryptions from terms it can derive, and computes [\"pk\", a] from [\"sk\", a]; it never guesses an atom or a private key. Return true or false, or null when knowledge is not an array or any term is malformed.",
+  "entry": "canDerive",
+  "async": false,
+  "hints": [
+    "Keep two directions apart: analysis (split pairs, decrypt) grows the set of known terms, synthesis (pair, encrypt, pk from sk) only checks whether a term can be built.",
+    "Repeat the analysis until a full pass adds nothing: a key learned late may open a ciphertext seen early.",
+    "Use JSON.stringify(term) as the key of a Map or Set so that equal arrays compare equal.",
+    "In Lowe's attack the intruder holds sk(i), so it can open {Na, A}pk(I) and rebuild the same content for pk(B)."
+  ],
+  "tests": [
+    { "name": "A known atom", "args": [["na", "nb"], "nb"], "expect": true },
+    { "name": "Split a pair", "args": [[["pair", "na", "nb"]], "nb"], "expect": true },
+    { "name": "No decryption without the key", "args": [[["senc", "secret", "k"]], "secret"], "expect": false },
+    { "name": "Learn a key from one message, then decrypt another", "args": [[["senc", "secret", "k"], ["senc", "k", "k2"], "k2"], "secret"], "expect": true },
+    { "name": "Lowe's attack, message 1′: re-encrypt {Na, A} for B", "args": [[["aenc", ["pair", "na", "a"], ["pk", "i"]], ["sk", "i"], ["pk", "b"]], ["aenc", ["pair", "na", "a"], ["pk", "b"]]], "expect": true },
+    { "name": "Nb stays hidden in message 2, encrypted for A", "args": [[["aenc", ["pair", "na", "nb"], ["pk", "a"]], ["pk", "a"], ["pk", "b"], ["sk", "i"]], "nb"], "expect": false }
+  ],
+  "hiddenTests": [
+    { "name": "A compound symmetric key built from two known atoms", "args": [[["senc", "s", ["pair", "k1", "k2"]], "k1", "k2"], "s"], "expect": true },
+    { "name": "A key found inside a decrypted message opens another ciphertext", "args": [[["senc", ["pair", "k", ["senc", "s", "k"]], "k0"], "k0"], "s"], "expect": true },
+    { "name": "A public key does not give the private key", "args": [[["pk", "a"]], ["sk", "a"]], "expect": false },
+    { "name": "An unknown constructor is malformed", "args": [["na"], ["hash", "na"]], "expect": null }
+  ]
+}

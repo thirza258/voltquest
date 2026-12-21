@@ -1,0 +1,25 @@
+{
+  "title": "Receiver for the beginner toolkit",
+  "prompt": "Implement the async function openPacket(packet, key), the receiving end of the toolkit lab. packet is { ciphertext, tag }, where tag should be the SHA-256 digest (hex) of the ciphertext's UTF-8 bytes. Recompute the digest with crypto.subtle.digest and compare it with tag in lowercase; if they differ, return { ok: false, plaintext: null }. Otherwise return { ok: true, plaintext }, decrypting the Vigenère ciphertext with key by the course 3 rules: shift only the letters A–Z and a–z, keep their case, leave other characters unchanged, and advance the key (letters only, case-insensitive) on letters only. Return null for a malformed packet or a key without letters. One test shows the design's limitation: an attacker who recomputes the tag is accepted.",
+  "entry": "openPacket",
+  "async": true,
+  "hints": [
+    "Write the digest as lowercase hex: Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').",
+    "Decrypt a letter with ((code − base − shift + 26) % 26) + base, where base is 65 for uppercase and 97 for lowercase.",
+    "Advance the key index only when you shift a letter, so spaces and digits do not consume key letters.",
+    "Timing-safe comparison would not help here: the tag has no key, so the attacker can compute the right value anyway. That is the limitation the last visible test exposes."
+  ],
+  "tests": [
+    { "name": "an intact packet decrypts", "args": [{ "ciphertext": "DVYXWDOV 100 RY EJSGC", "tag": "3a6ac6ca1fcd5e6efe33aad95c41b9c15f8b62dce238a023a6dd07df9be0fd4f" }, "KEY"], "expect": { "ok": true, "plaintext": "TRANSFER 100 TO ALICE" } },
+    { "name": "a changed ciphertext with the old tag is rejected", "args": [{ "ciphertext": "DVYXWDOV 900 RY EJSGC", "tag": "3a6ac6ca1fcd5e6efe33aad95c41b9c15f8b62dce238a023a6dd07df9be0fd4f" }, "KEY"], "expect": { "ok": false, "plaintext": null } },
+    { "name": "mixed case and punctuation are kept", "args": [{ "ciphertext": "Xiqh zp ef bbzr!", "tag": "93c88e2e42ed8fb5cbe2e801e449e0c7accaf55a393174879d03fe070cfccaa1" }, "lemon"], "expect": { "ok": true, "plaintext": "Meet me at noon!" } },
+    { "name": "an uppercase hex tag is accepted", "args": [{ "ciphertext": "DVYXWDOV 100 RY EJSGC", "tag": "3A6AC6CA1FCD5E6EFE33AAD95C41B9C15F8B62DCE238A023A6DD07DF9BE0FD4F" }, "KEY"], "expect": { "ok": true, "plaintext": "TRANSFER 100 TO ALICE" } },
+    { "name": "limitation: the attacker changed 100 to 900 and recomputed the tag", "args": [{ "ciphertext": "DVYXWDOV 900 RY EJSGC", "tag": "7fd4dfa46494a646da04043d6b63a9744d8c6e651e6fefbee3327cea2458b635" }, "KEY"], "expect": { "ok": true, "plaintext": "TRANSFER 900 TO ALICE" } }
+  ],
+  "hiddenTests": [
+    { "name": "a key without letters is invalid", "args": [{ "ciphertext": "DVYXWDOV 100 RY EJSGC", "tag": "3a6ac6ca1fcd5e6efe33aad95c41b9c15f8b62dce238a023a6dd07df9be0fd4f" }, "123"], "expect": null },
+    { "name": "an empty message", "args": [{ "ciphertext": "", "tag": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }, "KEY"], "expect": { "ok": true, "plaintext": "" } },
+    { "name": "key letters only: 'k e y' equals KEY", "args": [{ "ciphertext": "DVYXWDOV 100 RY EJSGC", "tag": "3a6ac6ca1fcd5e6efe33aad95c41b9c15f8b62dce238a023a6dd07df9be0fd4f" }, "k e y"], "expect": { "ok": true, "plaintext": "TRANSFER 100 TO ALICE" } },
+    { "name": "a truncated tag is rejected", "args": [{ "ciphertext": "DVYXWDOV 100 RY EJSGC", "tag": "3a6ac6ca1fcd5e6efe33aad95c41b9c15f8b62dce238a023a6dd07df9be0fd4" }, "KEY"], "expect": { "ok": false, "plaintext": null } }
+  ]
+}

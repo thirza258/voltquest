@@ -68,7 +68,7 @@ def test_shipped_paths_and_competencies_are_valid():
     courses = catalog_courses(str(CONTENT))
     assert paths.validate(DOCUMENT, courses) == []
     loaded = paths.load_paths(str(CONTENT))
-    assert len(loaded["paths"]) == len(DOCUMENT["paths"]) == 8
+    assert len(loaded["paths"]) == len(DOCUMENT["paths"]) == 9
     assert len(loaded["competencies"]) == len(DOCUMENT["competencies"])
     # The PRD's example competencies (3.1-CF1..CF13) exist and are backed by courses.
     for competency in ("network-fundamentals", "ip-addressing", "subnetting", "routing", "switching", "network-security",

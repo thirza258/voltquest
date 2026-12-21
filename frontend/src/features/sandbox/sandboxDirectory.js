@@ -11,6 +11,7 @@ export const CIRCUIT_PART_TYPES = 37
 export const MATLAB_BROWSER_FUNCTIONS = 73
 export const CYBER_DEFENSES = 9
 export const HPC_LABS = 10
+export const CRYPTO_TOOLS = 32
 
 export const ALL_SANDBOXES = [
   {
@@ -84,6 +85,17 @@ export const ALL_SANDBOXES = [
     path: '/sandbox?bench=cybersecurity',
     bench: 'cybersecurity',
     icon: 'Shield',
+    saving: 'manual',
+  },
+  {
+    id: 'cryptography',
+    name: 'Cryptography',
+    title: 'Cryptography laboratory',
+    description: 'Eight studios with {count} labs: classical ciphers, number theory, AES, RSA and elliptic curves, hashing, protocols, post-quantum algorithms and research constructions, plus a JavaScript code playground. Everything runs in this tab.',
+    values: { count: CRYPTO_TOOLS },
+    path: '/sandbox?bench=cryptography',
+    bench: 'cryptography',
+    icon: 'KeyRound',
     saving: 'manual',
   },
   {

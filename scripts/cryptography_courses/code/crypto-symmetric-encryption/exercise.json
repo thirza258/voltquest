@@ -1,0 +1,25 @@
+{
+  "title": "Multiply bytes in GF(2⁸)",
+  "prompt": "Implement gfMul(a, b), the byte multiplication that AES uses in MixColumns and in the S-box. Read each byte as a polynomial over GF(2), multiply the two polynomials and reduce the product modulo the AES polynomial x⁸ + x⁴ + x³ + x + 1 (0x11b). Return the product as a number from 0 to 255. Return null when either argument is not an integer from 0 to 255.",
+  "entry": "gfMul",
+  "async": false,
+  "hints": [
+    "Addition in GF(2⁸) is XOR, so combine partial products with ^, never with +.",
+    "Walk through b bit by bit: when the lowest bit of b is 1, XOR the current a into the result; then multiply a by x and shift b right by one.",
+    "Multiplying a by x is a left shift; if the shifted value has bit 8 set (a & 0x100), XOR it with 0x11b to bring it back below 256.",
+    "Validate first: Number.isInteger(a) and 0 <= a <= 255, and the same for b."
+  ],
+  "tests": [
+    { "name": "FIPS 197: 0x57 · 0x83 = 0xc1", "args": [87, 131], "expect": 193 },
+    { "name": "FIPS 197: 0x57 · 0x13 = 0xfe", "args": [87, 19], "expect": 254 },
+    { "name": "xtime: 0x57 · 0x02 = 0xae", "args": [87, 2], "expect": 174 },
+    { "name": "Reduction: 0x80 · 0x02 = 0x1b", "args": [128, 2], "expect": 27 },
+    { "name": "Inverse pair from the S-box: 0x53 · 0xca = 0x01", "args": [83, 202], "expect": 1 }
+  ],
+  "hiddenTests": [
+    { "name": "Zero times anything: 0x00 · 0xff = 0x00", "args": [0, 255], "expect": 0 },
+    { "name": "Largest bytes: 0xff · 0xff = 0x13", "args": [255, 255], "expect": 19 },
+    { "name": "Out of range: 256 is not a byte", "args": [256, 2], "expect": null },
+    { "name": "Not an integer: 1.5 is not a byte", "args": [1.5, 3], "expect": null }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Crack a linear congruential generator",
+  "prompt": "An LCG computes X(n+1) = (a × X(n) + c) mod m, and keeping a and c secret does not protect it. Implement crackLcg(modulus, outputs, count): it receives the prime modulus m and three or more consecutive outputs as decimal strings, recovers a = (X2 − X1) × (X1 − X0)⁻¹ mod m and c = (X1 − a × X0) mod m, and returns { a, c, next }, where next holds the following count outputs. Use BigInt, because the products exceed 2^53, and return decimal strings. Return null when there are fewer than three outputs, an output lies outside 0 … m − 1, X1 − X0 has no inverse modulo m, or the recovered constants do not reproduce every given output.",
+  "entry": "crackLcg",
+  "async": false,
+  "hints": [
+    "Subtract two consecutive steps: X2 − X1 ≡ a × (X1 − X0) (mod m). The unknown c cancels out.",
+    "Invert X1 − X0 with the extended Euclidean algorithm (course 2), or compute it as (X1 − X0)^(m − 2) mod m, because m is prime (course 5).",
+    "JavaScript's % can return a negative BigInt; normalize with ((v % m) + m) % m.",
+    "Before predicting, check every given output against (a × previous + c) mod m; a mismatch means the values did not come from one LCG with this modulus."
+  ],
+  "tests": [
+    { "name": "MINSTD: a = 48271, c = 0, m = 2^31 − 1", "args": ["2147483647", ["48271", "182605794", "1291394886"], 2], "expect": { "a": "48271", "c": "0", "next": ["1914720637", "2078669041"] } },
+    { "name": "hidden constants modulo 1000003", "args": ["1000003", ["56191", "987542", "333983"], 3], "expect": { "a": "7919", "c": "12345", "next": ["815790", "233975", "854814"] } },
+    { "name": "four consistent outputs modulo 97", "args": ["97", ["38", "96", "95", "90"], 2], "expect": { "a": "5", "c": "3", "next": ["65", "37"] } },
+    { "name": "no LCG modulo 97 produces these outputs", "args": ["97", ["38", "96", "95", "91"], 1], "expect": null },
+    { "name": "count 0 still recovers the constants", "args": ["97", ["38", "96", "95"], 0], "expect": { "a": "5", "c": "3", "next": [] } }
+  ],
+  "hiddenTests": [
+    { "name": "prime 2^61 − 1 needs BigInt", "args": ["2305843009213693951", ["51852839039487", "1144565284045695223", "1321531001832870500", "1767416172960844509"], 3], "expect": { "a": "1234567890123", "c": "987654321", "next": ["400339863563164279", "1284898865516614638", "622718312515200939"] } },
+    { "name": "equal first outputs have no unique answer", "args": ["97", ["5", "5", "5"], 1], "expect": null },
+    { "name": "fewer than three outputs", "args": ["97", ["38", "96"], 1], "expect": null },
+    { "name": "an output outside 0 … m − 1", "args": ["97", ["38", "96", "120"], 1], "expect": null }
+  ]
+}

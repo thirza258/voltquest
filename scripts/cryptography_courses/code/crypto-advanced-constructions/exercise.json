@@ -1,0 +1,26 @@
+{
+  "title": "RFC 9162 Merkle root",
+  "prompt": "Write the async function merkleRoot(leaves) that returns the Merkle Tree Hash of RFC 9162 as lowercase hex, where each entry of leaves is a hex string holding that entry's bytes. A single entry d hashes as SHA-256(0x00 ‖ d); for n > 1 entries let k be the largest power of two smaller than n and return SHA-256(0x01 ‖ MTH(first k entries) ‖ MTH(remaining entries)); an empty list hashes to SHA-256 of zero bytes. Use crypto.subtle.digest for SHA-256. Return null when leaves is not an array or an entry is not an even-length hex string.",
+  "entry": "merkleRoot",
+  "async": true,
+  "hints": [
+    "Convert each hex string to a Uint8Array before hashing; the empty string is a valid entry with zero bytes.",
+    "For n > 1, k is the largest power of two strictly smaller than n: 2 → 1, 3 → 2, 5 → 4, 8 → 4.",
+    "crypto.subtle.digest('SHA-256', bytes) returns a Promise of an ArrayBuffer, so await it inside the recursion.",
+    "The tests use the RFC 6962 reference leaves: the single entry '' must give 6e340b9c…, the SHA-256 of the one byte 0x00."
+  ],
+  "tests": [
+    { "name": "One entry, the empty string (RFC 6962 reference root)", "args": [[""]], "expect": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d" },
+    { "name": "Two entries", "args": [["", "00"]], "expect": "fac54203e7cc696cf0dfcb42c92a1d9dbaf70ad9e621f4bd8d98662f00e3c125" },
+    { "name": "Three entries split 2 + 1", "args": [["", "00", "10"]], "expect": "aeb6bcfe274b70a14fb067a5e5578264db0fa9b51af5e0ba159158f329e06e77" },
+    { "name": "Five entries split 4 + 1", "args": [["", "00", "10", "2021", "3031"]], "expect": "4e3bbb1f7b478dcfe71fb631631519a3bca12c9aefca1612bfce4c13a86264d4" },
+    { "name": "The lab's four document names (doc-001 … doc-004 as UTF-8 hex)", "args": [["646f632d303031", "646f632d303032", "646f632d303033", "646f632d303034"]], "expect": "8204b931b5006799a62d03bbccfdbd9c7052b955337535c39857ebef601ae9e0" },
+    { "name": "Non-hex characters are rejected", "args": [["zz"]], "expect": null }
+  ],
+  "hiddenTests": [
+    { "name": "Empty list: SHA-256 of zero bytes", "args": [[]], "expect": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
+    { "name": "Seven entries split 4 + 3", "args": [["", "00", "10", "2021", "3031", "40414243", "5051525354555657"]], "expect": "ddb89be403809e325750d3d263cd78929c2942b7942a34b77e122c9594a74c8c" },
+    { "name": "Eight entries, a full tree", "args": [["", "00", "10", "2021", "3031", "40414243", "5051525354555657", "606162636465666768696a6b6c6d6e6f"]], "expect": "5dc9da79a70659a9ad559cb701ded9a2ab9d823aad2f4960cfe370eff4604328" },
+    { "name": "Odd-length hex is rejected", "args": [["abc"]], "expect": null }
+  ]
+}

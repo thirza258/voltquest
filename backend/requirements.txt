@@ -17,3 +17,5 @@ reportlab==4.4.10
 # Tests
 pytest>=8.2,<10.0
 pypdf>=6.0,<7.0
+# Runs the cryptography course companions (tests/test_cryptography_content.py): ML-KEM, ML-DSA, Argon2id.
+cryptography>=50.0,<51.0

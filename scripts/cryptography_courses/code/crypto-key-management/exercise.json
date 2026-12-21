@@ -1,0 +1,156 @@
+{
+  "title": "Key lifecycle policy",
+  "prompt": "Write keyAction(key, today), the policy check a key-management service runs before it lets an application use a key. key is { activated, cryptoperiodDays, retentionDays, compromised, successor } with dates as 'YYYY-MM-DD' strings, and the key's age is the number of whole calendar days from activated to today. Return 'revoked', 'use', 'rotate', 'decrypt-only' or 'destroy' following the rule table in the comment at the top of the code, and 'invalid' for an impossible date, a period that is not a whole number of at least 1, retentionDays smaller than cryptoperiodDays, or a today before activation.",
+  "entry": "keyAction",
+  "async": false,
+  "hints": [
+    "Validate first, then check compromised, then compare the age with the two periods: the order of the checks is the policy.",
+    "Date.UTC(year, month - 1, day) / 86400000 gives a day number; subtracting two of them gives the age in whole days without time-zone surprises.",
+    "Date.UTC rolls 2026-02-30 over to 2 March, so convert the result back and compare year, month and day to reject impossible dates.",
+    "The boundaries are half-open: an age equal to cryptoperiodDays is no longer 'use', and an age equal to retentionDays is already 'destroy'."
+  ],
+  "tests": [
+    {
+      "name": "first day of use",
+      "args": [
+        {
+          "activated": "2026-01-01",
+          "cryptoperiodDays": 90,
+          "retentionDays": 365,
+          "compromised": false,
+          "successor": null
+        },
+        "2026-01-01"
+      ],
+      "expect": "use"
+    },
+    {
+      "name": "day 89 is still inside the cryptoperiod",
+      "args": [
+        {
+          "activated": "2026-01-01",
+          "cryptoperiodDays": 90,
+          "retentionDays": 365,
+          "compromised": false,
+          "successor": null
+        },
+        "2026-03-31"
+      ],
+      "expect": "use"
+    },
+    {
+      "name": "day 90 without a successor: rotate now",
+      "args": [
+        {
+          "activated": "2026-01-01",
+          "cryptoperiodDays": 90,
+          "retentionDays": 365,
+          "compromised": false,
+          "successor": null
+        },
+        "2026-04-01"
+      ],
+      "expect": "rotate"
+    },
+    {
+      "name": "after rotation the old version only decrypts",
+      "args": [
+        {
+          "activated": "2026-01-01",
+          "cryptoperiodDays": 90,
+          "retentionDays": 365,
+          "compromised": false,
+          "successor": "orders-v2"
+        },
+        "2026-06-15"
+      ],
+      "expect": "decrypt-only"
+    },
+    {
+      "name": "retention over: destroy",
+      "args": [
+        {
+          "activated": "2026-01-01",
+          "cryptoperiodDays": 90,
+          "retentionDays": 365,
+          "compromised": false,
+          "successor": "orders-v2"
+        },
+        "2027-01-01"
+      ],
+      "expect": "destroy"
+    },
+    {
+      "name": "a compromised key is revoked",
+      "args": [
+        {
+          "activated": "2026-01-01",
+          "cryptoperiodDays": 90,
+          "retentionDays": 365,
+          "compromised": true,
+          "successor": null
+        },
+        "2026-02-01"
+      ],
+      "expect": "revoked"
+    }
+  ],
+  "hiddenTests": [
+    {
+      "name": "an impossible calendar date is invalid",
+      "args": [
+        {
+          "activated": "2026-01-01",
+          "cryptoperiodDays": 90,
+          "retentionDays": 365,
+          "compromised": false,
+          "successor": null
+        },
+        "2026-02-30"
+      ],
+      "expect": "invalid"
+    },
+    {
+      "name": "today before activation is invalid",
+      "args": [
+        {
+          "activated": "2026-01-01",
+          "cryptoperiodDays": 90,
+          "retentionDays": 365,
+          "compromised": false,
+          "successor": null
+        },
+        "2025-12-31"
+      ],
+      "expect": "invalid"
+    },
+    {
+      "name": "retention shorter than the cryptoperiod is invalid",
+      "args": [
+        {
+          "activated": "2026-01-01",
+          "cryptoperiodDays": 90,
+          "retentionDays": 30,
+          "compromised": false,
+          "successor": null
+        },
+        "2026-01-10"
+      ],
+      "expect": "invalid"
+    },
+    {
+      "name": "the leap day counts as a day",
+      "args": [
+        {
+          "activated": "2028-02-01",
+          "cryptoperiodDays": 29,
+          "retentionDays": 60,
+          "compromised": false,
+          "successor": null
+        },
+        "2028-03-01"
+      ],
+      "expect": "rotate"
+    }
+  ]
+}
