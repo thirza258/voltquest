@@ -38,7 +38,7 @@ step "frontend: initial JS payload budget (${BUDGET_KB} kB gzipped)"
   while IFS= read -r asset; do
     [ -n "$asset" ] || continue
     case "$asset" in
-      assets/monaco-*|assets/blockly-*|assets/VirtualPhone-*|assets/three-*|assets/Circuit3DView-*|assets/hpc-model-*|assets/HpcPage-*|assets/cybersecurity-model-*|assets/CybersecurityPage-*|assets/agents-model-*|assets/AgentsPage-*|assets/computer-model-*|assets/ComputerPage-*|assets/WinuiPage-*|assets/QtPage-*|assets/labeling-model-*|assets/LabelStudioPage-*|assets/cryptography-model-*|assets/noble-crypto-*|assets/CryptographyPage-*)
+      assets/monaco-*|assets/blockly-*|assets/VirtualPhone-*|assets/three-*|assets/Circuit3DView-*|assets/hpc-model-*|assets/HpcPage-*|assets/cybersecurity-model-*|assets/CybersecurityPage-*|assets/agents-model-*|assets/AgentsPage-*|assets/computer-model-*|assets/ComputerPage-*|assets/WinuiPage-*|assets/QtPage-*|assets/labeling-model-*|assets/LabelStudioPage-*|assets/cryptography-model-*|assets/noble-crypto-*|assets/CryptographyPage-*|assets/locale-*)
         echo "FAIL: $asset must load lazily, but index.html requests it eagerly."
         exit 1
         ;;
@@ -57,6 +57,24 @@ EOF_ASSETS
   if [ "$total" -gt $((BUDGET_KB * 1024)) ]; then
     echo "FAIL: initial payload ${total_kb} kB exceeds the ${BUDGET_KB} kB budget."
     echo "      Keep Monaco, Blockly and the Virtual Phone behind React.lazy."
+    exit 1
+  fi
+
+  # A first visit at /id, /es, /ja, /ru or /zh-cn also waits for that language's interface strings
+  # (src/main.jsx, vite-locales.js) before the first paint; the full dictionary loads afterwards.
+  largest=0
+  largest_name=""
+  for chunk in dist/assets/locale-core-*.js; do
+    [ -f "$chunk" ] || { echo "FAIL: no locale-core chunks in dist/assets (see vite-locales.js)"; exit 1; }
+    size=$(gzip -9 -c "$chunk" | wc -c | tr -d ' ')
+    printf '  %-48s %8.1f kB\n' "${chunk#dist/}" "$(echo "$size" | awk '{print $1/1024}')"
+    if [ "$size" -gt "$largest" ]; then largest=$size; largest_name=${chunk#dist/assets/}; fi
+  done
+  worst=$((total + largest))
+  worst_kb=$(echo "$worst" | awk '{printf "%.1f", $1/1024}')
+  printf '  %-48s %8s kB\n' "first visit in another language, worst case" "$worst_kb"
+  if [ "$worst" -gt $((BUDGET_KB * 1024)) ]; then
+    echo "FAIL: initial payload plus ${largest_name} is ${worst_kb} kB, over the ${BUDGET_KB} kB budget."
     exit 1
   fi
 )

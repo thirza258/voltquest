@@ -216,6 +216,43 @@ numeric output, command dispatch and LED state transitions on all four C++ board
 
 ## 3. Completed in this continuation
 
+### Language loading split, translation review and missing strings (2026-12-23)
+
+Follow-up to the six-language entry below. Contract: `docs/CONTRACTS.md` §38.
+
+- **First visit in another language**: was ~1.6–2.0 MB before the first paint (the whole dictionary).
+  `vite-locales.js` now builds `<locale>.json?core` from the same file: keys that are string literals
+  in non-test source plus every page title/description segment (`routeMetadataStrings` in
+  `vite-prerender.js`). `main.jsx` waits for `loadLocaleCore`; `LocaleProvider` loads the full file
+  right after and re-renders (`revision`). Chunks `locale-core-<l>` (209–270 kB gz) and `locale-<l>`.
+  `scripts/check.sh` now fails if a locale chunk loads eagerly or if initial payload + largest core
+  chunk exceeds the budget: 411.5 + 270.0 = 681.5 kB (English alone 411.5 kB).
+- **Translation review**: the 1,673 interface strings of four or more words found in source were
+  reviewed in context per locale (changed: id 156 of 242 non-curated, es 1,335, ja 1,492, ru 1,403,
+  zh-CN 1,481). Examples: "No smoke or shorts" was "no smoking or short pants" (es/ja/zh); a relay's
+  NO/NC contacts were swapped (ru); MCP method names and compiler flags had been translated.
+- **Missing strings**: the cryptography academy added 365 `t('…')` messages to no locale file, and
+  155 more interface strings passed to `t()` through variables were missing (PCB studio tabs, drone
+  lab, toasts); 77 cryptography page titles/descriptions were untranslated, so `/ja/cryptography`
+  served English metadata. All added in five languages (25,831 keys per file).
+- **New tests**: `src/i18n/sourceStrings.test.js` (every literal `t('…')` message is a key in every
+  locale file), `vite-locales.test.js` (core split, chunk names, every page title/description
+  translated in every locale), and a two-step loading test in `i18n.test.jsx`.
+- **Verification**: `scripts/check.sh` passes (2,896 frontend, 259 backend tests). Chromium on a
+  preview build: `/ru` interface text is Russian at first paint with the full dictionary blocked, and
+  content turns Russian when it arrives (main text 214 → 28 Latin words); 18 URL/switching/head checks
+  pass; 240-page overflow sweep in six languages: only the known sandbox header at 768 px. Measured in
+  Chromium, 689–750 kB of JS (gzipped) finished before first paint on `/id`, `/ja`, `/ru` (the route's own
+  chunks included), against about 2 MB before.
+
+**Still open:** about 1,900 cryptography lab labels (`features/cryptography/lab/studios/*.jsx`, passed
+to `t()` through data objects in `LabParts.jsx`) have no entry in any locale file (translation work
+only, no code change needed), so the lab shows English in every
+language; the literal-call test cannot see them. Course narratives and ~20k content strings are
+unreviewed machine translation. The sandbox header overflows at 768 px (English +20 px, Russian +122 px).
+`NetworkLab.jsx`/`DeviceModal.jsx` show "Packet Tracer" and Cisco model names, against the networking
+track's no-branding rule.
+
 ### Six languages with indexable language URLs (2026-12-14)
 
 Merged `origin/main` (a1e24f1: machine-translated `src/i18n/locales/{id,es,ja,ru,zh-CN}.json`, PCB/drone

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 // @vitest-environment-options { "url": "http://localhost:5173" }
 import { afterEach, beforeEach, expect, it } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { LocaleProvider, LanguageSelect, useI18n, translate, hasLocale, loadLocale } from './index.jsx'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { LocaleProvider, LanguageSelect, useI18n, translate, hasLocale, isLocaleComplete, loadLocale, loadLocaleCore } from './index.jsx'
 import { installMemoryStorage } from '../test-utils/localStorage.js'
 import dictionary from './locales/id.json'
 import { codeDamage } from './codeGuard.js'
@@ -75,8 +75,28 @@ it('loads a language on first use and switches once it has arrived', async () =>
   render(<LocaleProvider><Probe /></LocaleProvider>)
   fireEvent.change(screen.getByLabelText('Language / Bahasa'), { target: { value: 'ru' } })
   expect(screen.getByRole('heading').textContent).toBe('Your circuit') // still English while loading
-  await screen.findByText(localeFiles['./locales/ru.json']['Your circuit'])
+  // Importing a full dictionary (25k entries) can take over a second on a busy machine.
+  await screen.findByText(localeFiles['./locales/ru.json']['Your circuit'], {}, { timeout: 20000 })
   expect(hasLocale('ru')).toBe(true)
   expect(document.documentElement.lang).toBe('ru')
   await loadLocale('ru') // cached: resolves without another request
+})
+it('paints with the interface strings first and fills in the rest without a reload', async () => {
+  const full = localeFiles['./locales/es.json']
+  expect(hasLocale('es')).toBe(false)
+  const core = await loadLocaleCore('es')
+  expect(hasLocale('es')).toBe(true)
+  expect(isLocaleComplete('es')).toBe(false)
+  expect(Object.keys(core).length).toBeLessThan(Object.keys(full).length / 3)
+  expect(core['Run example']).toBe(full['Run example']) // a string literal in the app's source
+  const contentKey = Object.keys(full).find(key => !Object.hasOwn(core, key) && full[key] !== key)
+  function Content() {
+    const { t } = useI18n()
+    return <><LanguageSelect /><p data-testid="ui">{t('Run example')}</p><p data-testid="content">{t(contentKey)}</p></>
+  }
+  render(<LocaleProvider><Content /></LocaleProvider>)
+  fireEvent.change(screen.getByLabelText('Language / Bahasa'), { target: { value: 'es' } })
+  expect(screen.getByTestId('ui').textContent).toBe(full['Run example']) // core is cached: at once
+  await waitFor(() => expect(screen.getByTestId('content').textContent).toBe(full[contentKey]), { timeout: 20000 })
+  expect(isLocaleComplete('es')).toBe(true)
 })

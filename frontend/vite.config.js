@@ -4,12 +4,20 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { sitemapPlugin } from './vite-sitemap.js'
 import { courseCatalogPlugin } from './courseCatalog.js'
+import { localeChunkName, localeCorePlugin } from './vite-locales.js'
+import { routeMetadataStrings } from './vite-prerender.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const contentDir = path.resolve(here, '../content')
 
 export default defineConfig({
-  plugins: [react(), courseCatalogPlugin({ contentDir }), sitemapPlugin({ contentDir })],
+  plugins: [
+    react(),
+    courseCatalogPlugin({ contentDir }),
+    sitemapPlugin({ contentDir }),
+    // `locales/<locale>.json?core`: the part of each dictionary the first paint needs (vite-locales.js).
+    localeCorePlugin({ srcDir: path.resolve(here, 'src'), extraKeys: () => routeMetadataStrings(contentDir) }),
+  ],
   resolve: {
     alias: {
       '@': path.resolve(here, 'src'),
@@ -37,6 +45,8 @@ export default defineConfig({
         manualChunks(id) {
           // Keep Vite's shared import helper out of Monaco, or the entry chunk eagerly imports it.
           if (id.includes('vite/preload-helper') || id.includes('commonjsHelpers')) return 'vendor'
+          const locale = localeChunkName(id)
+          if (locale) return locale
           if (id.includes('node_modules/monaco-editor') || id.includes('node_modules/@monaco-editor')) return 'monaco'
           if (id.includes('node_modules/blockly')) return 'blockly'
           if (id.includes('node_modules/three/')) return 'three'

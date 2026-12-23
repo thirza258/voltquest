@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { unstable_HistoryRouter as HistoryRouter } from 'react-router-dom'
 import App from './App.jsx'
 import './index.css'
-import { LocaleProvider, bindLocaleUrl, loadLocale, savedLocale } from './i18n/index.jsx'
+import { LocaleProvider, bindLocaleUrl, loadLocaleCore, savedLocale } from './i18n/index.jsx'
 import { createLocaleHistory, startLocale } from './i18n/localeHistory.js'
 import { DEFAULT_LOCALE } from '../localeRoutes.js'
 
@@ -28,6 +28,7 @@ function render(locale) {
   )
 }
 
-// Render once the dictionary is here, so the page never flashes English first. If it cannot load,
-// the page opens in English at the English address.
-loadLocale(start.locale).then(() => render(start.locale), () => render(DEFAULT_LOCALE))
+// Render once the interface strings are here, so the page never flashes English first; the provider
+// loads the rest of the dictionary right after. If they cannot load, the page opens in English at the
+// English address.
+loadLocaleCore(start.locale).then(() => render(start.locale), () => render(DEFAULT_LOCALE))

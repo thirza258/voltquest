@@ -1122,12 +1122,20 @@ single list, shared by the app and the build: `LOCALES`, `LOCALE_NAMES`, `LOCALE
 **Dictionaries.** `src/i18n/locales/<locale>.json` maps English display text to a translation, one flat
 object per locale, all with the same keys (the old `src/i18n/id.json` is gone; its curated Indonesian
 won where both had a key). `es`, `ja`, `ru` and `zh-CN` are machine translations; `id` is curated for the
-6,940 strings the old file had and machine-translated for the rest. They are loaded on demand with
-`loadLocale(locale)`; English needs no file. A dictionary key never has edge whitespace (`translate`
+6,940 strings the old file had and machine-translated for the rest. English needs no file. Each locale
+loads in two steps: `loadLocaleCore(locale)` imports `<locale>.json?core`, which `vite-locales.js` builds
+from the same file with only the keys that are string literals in non-test source plus every page title
+and description segment (`routeMetadataStrings`), and `src/main.jsx` waits for that before the first
+paint; `loadLocale(locale)` imports the whole file, which `LocaleProvider` starts as soon as a locale is
+active and re-renders on arrival (a `revision` in `t`'s dependencies). Chunks are named
+`locale-core-<locale>` and `locale-<locale>`; `scripts/check.sh` fails if one loads eagerly or if the
+initial payload plus the largest core chunk exceeds the budget. A dictionary key never has edge whitespace (`translate`
 trims before lookup), placeholders (`{name}`) appear in the translation unchanged, and
 `i18n/codeGuard.js` `codeDamage(source, translated)` must report nothing: code-like entries stay English,
 and identifiers, calls, member access, file names and code keywords inside statements appear verbatim.
-`i18n.test.jsx` holds every file to these rules. A new English string goes into all five files; the
+`i18n.test.jsx` holds every file to these rules; `sourceStrings.test.js` requires every literal
+`t('…')` message in the source to be a key in every file, and `vite-locales.test.js` requires every page
+title segment and description to be translated in every file. A new English string goes into all five files; the
 English text itself is an allowed value until someone translates it.
 
 **URLs.** English pages have no prefix and are `x-default`. Other languages use `/id`, `/es`, `/ja`, `/ru`,
