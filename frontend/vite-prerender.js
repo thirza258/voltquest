@@ -122,6 +122,22 @@ export function getRouteMetadata(route, catalog, origin = SITE_ORIGIN) {
   }
 }
 
+/**
+ * Every English string a prerendered page head can contain: each title segment around ` — ` (the brand
+ * and `Level <id>` excepted), each description, and the `Level {id}` template. These are the strings the
+ * locale files must translate for language-specific page metadata.
+ */
+export function routeMetadataStrings(contentDir, catalog = loadContentCatalog(contentDir)) {
+  const strings = new Set(['Level {id}'])
+  const cleanPaths = new Set(collectRoutes(contentDir).map((r) => r.split('?')[0].replace(/\/+$/, '') || '/'))
+  for (const pathname of cleanPaths) {
+    const { title, description } = getRouteMetadata(pathname, catalog)
+    for (const segment of title.split(' — ')) if (segment !== 'VoltQuest' && !/^Level \S+$/.test(segment)) strings.add(segment)
+    strings.add(description)
+  }
+  return strings
+}
+
 /** Reads the locale files (`src/i18n/locales/<locale>.json`); English needs none. */
 export function loadDictionaries(localesDir) {
   const dictionaries = { [DEFAULT_LOCALE]: {} }

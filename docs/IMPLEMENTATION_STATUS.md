@@ -6,6 +6,15 @@ requirement by requirement in [PLATFORM_PRD_AUDIT.md](PLATFORM_PRD_AUDIT.md). Af
 implemented, 95 blocked, 5 not applicable (snapshot before them: 211 verified). The entries below
 record what each request delivered.
 
+### Language loading split and translation review (2026-12-23)
+
+| Area | Implementation | Evidence |
+| --- | --- | --- |
+| First-visit payload in other languages | `<locale>.json?core` (interface strings + page metadata) before first paint, full dictionary after; budget check covers the worst locale (681.5 kB) | `frontend/vite-locales.test.js`, `frontend/src/i18n/i18n.test.jsx`, `scripts/check.sh`; Chromium first-visit check |
+| Translation coverage | 1,673 interface sentences reviewed per locale; 520 missing interface strings and 77 cryptography page titles added | `frontend/src/i18n/sourceStrings.test.js`, `frontend/vite-locales.test.js` |
+
+Open: ~1,900 cryptography lab labels have no translations (English in every language).
+
 ### Six languages with indexable language URLs (2026-12-14)
 
 | Area | Implementation | Evidence |
