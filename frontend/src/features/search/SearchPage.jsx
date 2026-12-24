@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n/index.jsx'
 import { AppHeader } from '../workspace/AppHeader.jsx'
 import { Badge, Button } from '../../ui/index.js'
 import { useRemote } from '../paths/useRemote.js'
-import { PAGE_SIZE, TYPES, TYPE_LABELS, TYPE_PLURALS, pageCount, readSearchParams, searchRequest } from './searchModel.js'
+import { DIFFICULTIES, PAGE_SIZE, TYPES, TYPE_LABELS, TYPE_PLURALS, pageCount, readSearchParams, searchRequest } from './searchModel.js'
 
 const fieldClass = 'h-10 rounded-md border border-line-strong bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500'
 
@@ -87,7 +87,7 @@ export default function SearchPage() {
     <div className="grid gap-3 sm:grid-cols-3">
       <label className="space-y-1 text-sm text-ink-secondary"><span>{t('Difficulty')}</span><select className={`${fieldClass} w-full`} value={state.difficulty} onChange={event => update({ difficulty: event.target.value })}>
         <option value="">{t('All levels')}</option>
-        {['Fundamental', 'Intermediate', 'Advanced'].map(level => { const facet = data?.facets.difficulties.find(item => item.id === level); return <option key={level} value={level}>{t(level)}{facet ? ` (${facet.count})` : ''}</option> })}
+        {DIFFICULTIES.map(level => { const facet = data?.facets.difficulties.find(item => item.id === level); return <option key={level} value={level}>{t(level)}{facet ? ` (${facet.count})` : ''}</option> })}
       </select></label>
       <label className="space-y-1 text-sm text-ink-secondary"><span>{t('Category')}</span><select className={`${fieldClass} w-full`} value={state.category} onChange={event => update({ category: event.target.value })}>
         <option value="">{t('All categories')}</option>

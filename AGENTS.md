@@ -1,6 +1,6 @@
 # VoltQuest — agent handoff log
 
-**Last verified: 2026-12-10.** This is the state document: what exists, what remains unfinished,
+**Last verified: 2026-12-24.** This is the state document: what exists, what remains unfinished,
 and what to do next. The specifications in `docs/` remain binding.
 
 | Read | When |
@@ -164,7 +164,7 @@ Implemented the PRD's recommended first-release core rather than the entire adva
   twelve fault scenarios and rule-based diagnostic reports with evidence/corrections; telemetry
   analysis, anomalies, CSV export and flight comparison; HIL contracts that are disabled and never
   claim real-hardware compatibility. The existing Rotor Rising full simulator is unchanged.
-- **Curriculum**: 20 PCB and 20 drone courses (160 lessons, 200 exam questions, 160 checkpoint
+- **Curriculum** (PCB now has 36 courses, see §3): 20 PCB and 20 drone courses (160 lessons, 200 exam questions, 160 checkpoint
   questions) in `content/pcb-engineering.json` and `content/drone-engineering.json`, registered in
   the catalogue, certificates/progress/search, course directory and sitemap. The catalogue is now
   329 courses. The two course tracks link to the studios.
@@ -215,6 +215,33 @@ their explanation or timing is correct. `features/tutorials/programming.test.js`
 numeric output, command dispatch and LED state transitions on all four C++ boards.
 
 ## 3. Completed in this continuation
+
+### Mechanical engineering courses in the PCB track (2026-12-24)
+
+The user asked for more advanced and expert PCB courses "like mechanical engineering courses". `/pcb-engineering`
+grew from 20 to 36 courses; the catalogue is now **377**.
+
+- **Courses 21–28 (`Advanced`)**: materials, stiffness, tolerances/GD&T, enclosures, fasteners, heat transfer,
+  cooling, connectors. **29–36 (`Expert`)**: vibration, shock, solder fatigue, warpage, flex, finite elements,
+  reliability, capstone. Same shape as courses 1–20 plus a standard-library Python calculator each.
+- **Source**: `scripts/pcb_courses/` and `scripts/generate_pcb_mechanical_json.py` (`--check` in the backend suite).
+  Never edit courses 21–36 in the JSON. Every number a calculator prints must appear in its course.
+- **Labs**: the studio has no thermal or structural solver, so 12 labs solve an equivalent circuit and say so, one
+  uses the board tools and three run only in the calculator (`studioLab`). `mechanicalLabs.test.js` rebuilds each
+  studio lab in the engine and compares it with the quoted results. See `docs/PCB.md` §11.
+- **`Expert` difficulty**: added to both catalogues, search (API, facets, page), path competencies and the hub
+  filter. Before, an unknown level silently ranked as Intermediate.
+- **Bug fixed**: PCB footprint heights were stored in millimetres but read as metres, so parts were 1000 times too
+  tall in the 3D preview and the exported 3D model. `footprint()` now takes `heightMm`.
+- **Translations**: 48 new strings in all five locale files (page titles, descriptions, hub and lab text). Lesson
+  bodies are English, like the other tracks.
+- **Verification**: ESLint clean; 2,914 frontend and 262 backend tests; build 411.6 kB initial gzip. Headless Chrome
+  against the production build: hub, Expert filter, course pages in six languages, no overflow at 390 px, no page
+  errors; the course 26 lab run through the real property and simulation panels gave 24.454 V and 12.504 V;
+  the 3D preview shows the corrected part heights. All 39
+  source links answered. Not verified: the engineering models against hardware, or translations by native speakers.
+- **Known, not changed**: in the browser, course page titles come from the URL slug ("Pcb Mech Flex"), in every
+  track (`ui/SeoManager.jsx`); the prerendered HTML has the real title.
 
 ### Language loading split, translation review and missing strings (2026-12-23)
 

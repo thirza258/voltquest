@@ -17,7 +17,7 @@ from app.domain.errors import InvalidInput
 log = logging.getLogger(__name__)
 
 #: Authored difficulty labels mapped to one ordered scale (robotics and vision say "Easy").
-DIFFICULTY_LEVELS = {"Easy": 1, "Fundamental": 1, "Intermediate": 2, "Advanced": 3}
+DIFFICULTY_LEVELS = {"Easy": 1, "Fundamental": 1, "Intermediate": 2, "Advanced": 3, "Expert": 4}
 
 
 def _read(path: Path):

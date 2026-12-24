@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-Difficulty = Literal["Fundamental", "Intermediate", "Advanced"]
+Difficulty = Literal["Fundamental", "Intermediate", "Advanced", "Expert"]
 PassSource = Literal["server", "self_reported"]
 
 

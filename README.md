@@ -2,7 +2,7 @@
 
 ## Current build
 
-**PCB Engineering Studio:** open `/pcb` for schematic capture, netlist generation, deterministic DC/transient/AC/FFT/Monte Carlo simulation, two-/four-layer layout, ERC/DRC, Gerber/Excellon/BOM/pick-and-place/PDF exports, a 3D preview and a reviewable engineering assistant. The 20-course track is `/pcb-engineering`. See [docs/PCB.md](docs/PCB.md).
+**PCB Engineering Studio:** open `/pcb` for schematic capture, netlist generation, deterministic DC/transient/AC/FFT/Monte Carlo simulation, two-/four-layer layout, ERC/DRC, Gerber/Excellon/BOM/pick-and-place/PDF exports, a 3D preview and a reviewable engineering assistant. The 36-course track is `/pcb-engineering`; courses 21–36 cover the mechanical engineering of electronics (stiffness, tolerances, enclosures, heat, vibration, shock, fatigue, flex and finite elements). See [docs/PCB.md](docs/PCB.md).
 
 **Drone Engineering Lab:** open `/drone-lab` for cascaded PID tuning, sensor fusion (complementary, Madgwick, EKF), a mission state machine with geofencing/failsafe/RTH, 12 fault-injection diagnostics, telemetry/CSV comparison and disabled-by-default HIL contracts. The 20-course track is `/drone-engineering`; the full Rotor Rising builder remains at `/sandbox?bench=drone`. See [docs/DRONE_LAB.md](docs/DRONE_LAB.md).
 
@@ -22,7 +22,7 @@ learning paths, competencies, courses, tutorials, campaign levels, published pro
 discussions in one place, with type, difficulty and category filters. Course text is English, so
 English words work best. See [CONTRACTS §36](docs/CONTRACTS.md).
 
-**Verifiable PDF certificates:** pass any course exam (all 329 courses in the catalogue) with at least 80%, then issue
+**Verifiable PDF certificates:** pass any course exam (all 377 courses in the catalogue) with at least 80%, then issue
 a certificate with your name, course, score, date, QR code and verification link. `/certificates`
 recovers your certificates and checks public records or PDF fingerprints. These are unproctored
 self-study certificates. Set `PUBLIC_APP_URL` to your public frontend origin before issuing them;

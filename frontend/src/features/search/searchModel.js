@@ -6,7 +6,7 @@
 export const TYPES = ['path', 'course', 'topic', 'tutorial', 'level', 'project', 'thread']
 export const TYPE_LABELS = { path: 'Learning path', course: 'Course', topic: 'Competency', tutorial: 'Tutorial', level: 'Campaign level', project: 'Community project', thread: 'Discussion' }
 export const TYPE_PLURALS = { path: 'Learning paths', course: 'Courses', topic: 'Competencies', tutorial: 'Tutorials', level: 'Campaign levels', project: 'Community projects', thread: 'Discussions' }
-export const DIFFICULTIES = ['Fundamental', 'Intermediate', 'Advanced']
+export const DIFFICULTIES = ['Fundamental', 'Intermediate', 'Advanced', 'Expert']
 export const PAGE_SIZE = 20
 /** The API accepts offsets up to 480: with 20 per page, the first 500 results can be paged. */
 export const MAX_RESULTS = 500

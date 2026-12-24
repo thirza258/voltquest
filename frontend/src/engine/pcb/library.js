@@ -197,82 +197,82 @@ function pad(number, x, y, w, h, { shape = 'rect', layer = 'top', drill = null }
   return { number: String(number), x: x / 1000, y: y / 1000, w: w / 1000, h: h / 1000, shape, layer, drill: drill == null ? null : drill / 1000 }
 }
 
-function footprint(id, name, { pads, bodyW, bodyH, heightM, drawing = [] }) {
-  return { id, name, pads, body: { w: bodyW / 1000, h: bodyH / 1000 }, heightM, drawing }
+function footprint(id, name, { pads, bodyW, bodyH, heightMm, drawing = [] }) {
+  return { id, name, pads, body: { w: bodyW / 1000, h: bodyH / 1000 }, heightM: heightMm / 1000, drawing }
 }
 
 const FOOTPRINTS = {
   R_0805: footprint('R_0805', '0805 resistor', {
     pads: [pad(1, -1.0, 0, 1.2, 1.4), pad(2, 1.0, 0, 1.2, 1.4)],
-    bodyW: 2.0, bodyH: 1.25, heightM: 0.6,
+    bodyW: 2.0, bodyH: 1.25, heightMm: 0.6,
   }),
   C_0805: footprint('C_0805', '0805 capacitor', {
     pads: [pad(1, -1.0, 0, 1.2, 1.4), pad(2, 1.0, 0, 1.2, 1.4)],
-    bodyW: 2.0, bodyH: 1.25, heightM: 1.1,
+    bodyW: 2.0, bodyH: 1.25, heightMm: 1.1,
   }),
   L_0805: footprint('L_0805', '0805 inductor', {
     pads: [pad(1, -1.0, 0, 1.2, 1.4), pad(2, 1.0, 0, 1.2, 1.4)],
-    bodyW: 2.0, bodyH: 1.25, heightM: 0.9,
+    bodyW: 2.0, bodyH: 1.25, heightMm: 0.9,
   }),
   D_SOD123: footprint('D_SOD123', 'SOD-123 diode', {
     pads: [pad(1, -1.5, 0, 1.2, 1.4), pad(2, 1.5, 0, 1.2, 1.4)],
-    bodyW: 2.7, bodyH: 1.5, heightM: 1.1,
+    bodyW: 2.7, bodyH: 1.5, heightMm: 1.1,
   }),
   SOT23: footprint('SOT23', 'SOT-23 transistor', {
     pads: [pad(1, -1.0, 1.0, 1.0, 1.0), pad(2, 1.0, 1.0, 1.0, 1.0), pad(3, 0, -1.0, 1.0, 1.0)],
-    bodyW: 3.0, bodyH: 3.0, heightM: 1.1,
+    bodyW: 3.0, bodyH: 3.0, heightMm: 1.1,
   }),
   TO220: footprint('TO220', 'TO-220 vertical regulator', {
     pads: [pad(1, -2.54, 0, 1.8, 1.8, { shape: 'circle', layer: 'through', drill: 0.9 }), pad(2, 0, 0, 1.8, 1.8, { shape: 'circle', layer: 'through', drill: 0.9 }), pad(3, 2.54, 0, 1.8, 1.8, { shape: 'circle', layer: 'through', drill: 0.9 })],
-    bodyW: 10.2, bodyH: 4.6, heightM: 10.0,
+    bodyW: 10.2, bodyH: 4.6, heightMm: 10.0,
   }),
   DIP8: footprint('DIP8', 'DIP-8 through-hole', {
     pads: Array.from({ length: 8 }, (_, i) => pad(i + 1, (i < 4 ? -1 : 1) * 3.81, (i % 4) * 2.54 - 3.81, 1.7, 1.7, { shape: 'circle', layer: 'through', drill: 0.8 })),
-    bodyW: 9.8, bodyH: 7.4, heightM: 4.0,
+    bodyW: 9.8, bodyH: 7.4, heightMm: 4.0,
   }),
   DIP14: footprint('DIP14', 'DIP-14 through-hole', {
     pads: Array.from({ length: 14 }, (_, i) => pad(i + 1, (i < 7 ? -1 : 1) * 3.81, (i % 7) * 2.54 - 7.62, 1.7, 1.7, { shape: 'circle', layer: 'through', drill: 0.8 })),
-    bodyW: 9.8, bodyH: 17.8, heightM: 4.0,
+    bodyW: 9.8, bodyH: 17.8, heightMm: 4.0,
   }),
   Battery_2: footprint('Battery_2', '2-pin battery holder', {
     pads: [pad(1, -5.0, 0, 2.0, 2.0, { shape: 'circle', layer: 'through', drill: 1.0 }), pad(2, 5.0, 0, 2.0, 2.0, { shape: 'circle', layer: 'through', drill: 1.0 })],
-    bodyW: 20.0, bodyH: 10.0, heightM: 8.0,
+    bodyW: 20.0, bodyH: 10.0, heightMm: 8.0,
   }),
   PinHeader_1x02: footprint('PinHeader_1x02', '1×02 pin header', {
     pads: [pad(1, 0, -1.27, 1.7, 1.7, { shape: 'circle', layer: 'through', drill: 0.8 }), pad(2, 0, 1.27, 1.7, 1.7, { shape: 'circle', layer: 'through', drill: 0.8 })],
-    bodyW: 2.54, bodyH: 5.08, heightM: 8.5,
+    bodyW: 2.54, bodyH: 5.08, heightMm: 8.5,
   }),
   PinHeader_1x04: footprint('PinHeader_1x04', '1×04 pin header', {
     pads: Array.from({ length: 4 }, (_, i) => pad(i + 1, 0, (i - 1.5) * 2.54, 1.7, 1.7, { shape: 'circle', layer: 'through', drill: 0.8 })),
-    bodyW: 2.54, bodyH: 10.16, heightM: 8.5,
+    bodyW: 2.54, bodyH: 10.16, heightMm: 8.5,
   }),
   Terminal_2: footprint('Terminal_2', '2-way terminal block', {
     pads: [pad(1, -1.905, 0, 2.4, 2.4, { shape: 'circle', layer: 'through', drill: 1.3 }), pad(2, 1.905, 0, 2.4, 2.4, { shape: 'circle', layer: 'through', drill: 1.3 })],
-    bodyW: 9.0, bodyH: 7.0, heightM: 9.0,
+    bodyW: 9.0, bodyH: 7.0, heightMm: 9.0,
   }),
   ESP32_DevKit: footprint('ESP32_DevKit', 'ESP32 DevKit 2×15 header', {
     pads: Array.from({ length: 30 }, (_, i) => pad(i + 1, (i < 15 ? -1 : 1) * 11.43, (i % 15) * 2.54 - 17.78, 1.8, 1.8, { shape: 'circle', layer: 'through', drill: 1.0 })),
-    bodyW: 25.4, bodyH: 48.0, heightM: 8.0,
+    bodyW: 25.4, bodyH: 48.0, heightMm: 8.0,
   }),
   Arduino_Nano: footprint('Arduino_Nano', 'Arduino Nano 2×15 header', {
     pads: Array.from({ length: 30 }, (_, i) => pad(i + 1, (i < 15 ? -1 : 1) * 7.62, (i % 15) * 2.54 - 17.78, 1.7, 1.7, { shape: 'circle', layer: 'through', drill: 0.9 })),
-    bodyW: 17.8, bodyH: 45.0, heightM: 8.0,
+    bodyW: 17.8, bodyH: 45.0, heightMm: 8.0,
   }),
   DHT_TO92: footprint('DHT_TO92', 'DHT TO-92 3-pin', {
     pads: [pad(1, -1.27, 0, 1.4, 1.4, { shape: 'circle', layer: 'through', drill: 0.7 }), pad(2, 0, 0, 1.4, 1.4, { shape: 'circle', layer: 'through', drill: 0.7 }), pad(3, 1.27, 0, 1.4, 1.4, { shape: 'circle', layer: 'through', drill: 0.7 })],
-    bodyW: 4.6, bodyH: 4.0, heightM: 5.0,
+    bodyW: 4.6, bodyH: 4.0, heightMm: 5.0,
   }),
   Pot_3P: footprint('Pot_3P', '3-pin trimmer', {
     pads: [pad(1, -2.5, 0, 1.4, 1.4), pad(2, 0, -2.5, 1.4, 1.4), pad(3, 2.5, 0, 1.4, 1.4)],
-    bodyW: 4.5, bodyH: 4.5, heightM: 2.0,
+    bodyW: 4.5, bodyH: 4.5, heightMm: 2.0,
   }),
   Buck_Module: footprint('Buck_Module', '5-pin buck module', {
     pads: [pad(1, -5.0, -2.5, 1.8, 1.8), pad(2, -5.0, 2.5, 1.8, 1.8), pad(3, 5.0, -2.5, 1.8, 1.8), pad(4, 5.0, 2.5, 1.8, 1.8), pad(5, 0, 5.0, 1.8, 1.8)],
-    bodyW: 14.0, bodyH: 9.0, heightM: 5.0,
+    bodyW: 14.0, bodyH: 9.0, heightMm: 5.0,
   }),
   SMD_2P: footprint('SMD_2P', '2-pad SMD', {
     pads: [pad(1, -1.5, 0, 1.4, 1.4), pad(2, 1.5, 0, 1.4, 1.4)],
-    bodyW: 3.0, bodyH: 1.6, heightM: 1.0,
+    bodyW: 3.0, bodyH: 1.6, heightMm: 1.0,
   }),
 }
 

@@ -114,6 +114,11 @@ def test_type_difficulty_and_category_filters_with_facets(client, content):
     levels = {f["id"]: f["count"] for f in courses["facets"]["difficulties"]}
     assert levels["Advanced"] == advanced["total"]
 
+    # Expert is a level of its own, not a synonym for Advanced; tags are searchable.
+    expert = find(client, q="mechanical engineering", type="course", difficulty="Expert", category="pcb-engineering")
+    assert expert["total"] == 8 and all(r["difficulty"] == "Expert" for r in expert["results"])
+    assert {f["id"] for f in expert["facets"]["difficulties"]} >= {"Advanced", "Expert"}
+
     networking = find(client, q="network", type="course", category="networking")
     assert networking["total"] and all(r["category"]["id"] == "networking" for r in networking["results"])
     assert {f["id"]: f["count"] for f in courses["facets"]["categories"]}["networking"] == networking["total"]

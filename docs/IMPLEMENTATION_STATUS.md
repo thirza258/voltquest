@@ -47,6 +47,7 @@ reviewed in context. The sandbox header overflows at 768 px in every language (p
 | §6 assessment | Evidence-based weights, configurable pass mark, safety-critical blocking, attempts/trends | `engine/engineering/assessment.js`, tests, Assessment tabs |
 | §9 projects | Versioned PCB schema, experiments, checkpoints, exported/imported JSON, submission snapshot | `engine/pcb/project.js`, tests |
 | §10 safety/security | Bounded import, schema validation, worker isolation/cancellation, local-only persistence, hardware disabled, props-off checklist, explicit disclaimers | code/tests/docs |
+| Mechanical extension (2026-12-24, not in the PRD) | PCB courses 21–36: 8 Advanced and 8 Expert, each with a Python calculator; 12 labs run in the studio as equivalent circuits, 1 uses its board tools, 3 run only in the calculator | `scripts/generate_pcb_mechanical_json.py --check`; `mechanicalLabs.test.js`; `test_engineering_content.py` |
 
 **Limits:** no server-backed engineering projects or submission upload; no ngspice; no arbitrary
 board outline drawing or copper-pour fill; no thermal/EMC analysis; no real hardware/HIL transport,

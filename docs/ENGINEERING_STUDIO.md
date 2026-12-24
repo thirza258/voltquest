@@ -10,14 +10,15 @@ Engineering Studio and Drone Engineering Lab. The source requirements are in
 | Area | Route | Source |
 | --- | --- | --- |
 | PCB studio (schematic, simulation, layout, validation, manufacture, 3D, assistant) | `/pcb` | `features/pcb/`, `engine/pcb/` |
-| PCB curriculum (20 courses, labs, exams, certificates) | `/pcb-engineering` | `content/pcb-engineering.json` |
+| PCB curriculum (36 courses, labs, exams, certificates) | `/pcb-engineering` | `content/pcb-engineering.json` |
 | Drone engineering lab (PID, fusion, missions, diagnostics, telemetry, HIL) | `/drone-lab` | `features/drone-lab/`, `engine/drone-lab/` |
 | Drone curriculum (20 courses, labs, exams, certificates) | `/drone-engineering` | `content/drone-engineering.json` |
 | Reusable engineering assessment | shared engine | `engine/engineering/assessment.js` |
 
 Both course tracks are registered in `content/course-catalog.json`, the backend certificate /
 progress / search catalogue, the course directory, the sitemap and the shared `ReadingTrack` shell.
-The 40 new courses bring the catalogue to **329 courses**. Each course carries three learning
+The first 40 courses brought the catalogue to 329; sixteen mechanical-engineering PCB courses were added
+on 2026-12-24 (catalogue: **377 courses**). Each course carries three learning
 objectives, prerequisite knowledge, four checkpointed lessons, four guided lab steps, a challenge,
 sources and a five-question exam. Their exams are graded by the existing server-side course progress
 and certificate paths.

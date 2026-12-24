@@ -16,7 +16,7 @@ router = APIRouter(prefix="/search", tags=["search"])
 def search(
     q: str = Query(default="", max_length=200),
     type: list[SearchType] = Query(default=[]),  # noqa: A002 - the public query parameter is "type"
-    difficulty: Literal["", "Fundamental", "Intermediate", "Advanced"] = "",
+    difficulty: Literal["", "Fundamental", "Intermediate", "Advanced", "Expert"] = "",
     category: str = Query(default="", max_length=80),
     sort: Literal["relevance", "recent"] = "relevance",
     limit: int = Query(default=20, ge=1, le=service.MAX_LIMIT),

@@ -171,3 +171,35 @@ and `1`–`4` switch views. The project file import is bounded and schema-checke
 reference circuits and the main UI flow. The studio was not tested against a production fabricator,
 real hardware or a full browser interaction matrix; drag/route tests beyond the jsdom flow and the
 Three.js view remain manual/release checks.
+
+## 11. Mechanical engineering courses (2026-12-24)
+
+Courses 21–28 (`Advanced`) and 29–36 (`Expert`) of `/pcb-engineering` treat the board as a mechanical part:
+materials, stiffness, tolerances, enclosures, fasteners, heat transfer, cooling, connectors, vibration, shock,
+solder fatigue, warpage, flex, finite elements, reliability and a capstone.
+
+| Source | Purpose |
+| --- | --- |
+| `scripts/pcb_courses/cNN_to_cNN.py` | Course text. The author writes the correct option first; `common.py` places it from a hash of the question id. |
+| `scripts/pcb_courses/code/<course-id>.py` | The course's calculator: standard library only, prints the results the lessons quote, ends with `Checks passed: True`. |
+| `scripts/generate_pcb_mechanical_json.py` | Validates, runs the calculators and replaces courses 21–36 in `content/pcb-engineering.json`. `--check` fails when the JSON is stale. |
+| `frontend/src/features/pcb/mechanicalLabs.test.js` | Rebuilds each studio lab in the real engine and compares it with the numbers in the course. |
+
+**How the labs use the studio.** The solver has no thermal, structural or vibration model. Twelve labs use it as
+an analog computer and say so on the course page:
+
+| Subject | 1 V | 1 A | Resistance | Capacitance | Inductance |
+| --- | --- | --- | --- | --- | --- |
+| Heat | 1 K | 1 W | K/W | J/K | – |
+| Springs and bars | 1 µm or 1 mm (stated per lab) | 1 N | compliance | – | – |
+| Tolerance stack | 1 mm | fixed at 1 A | 1 Ω = 1 mm | – | – |
+| Vibration and shock | base or response motion, g | – | damping | 1/stiffness | mass |
+
+A current source drives current out of its − pin in the external circuit (SPICE convention), so these labs put +
+on GND and − on the loaded net. Source fields reject zero, so a step or sine source uses a DC offset of `1n`.
+Course 24 reads component heights from the 3D model. Courses 32, 33 and 35 run only in their calculators.
+
+**Limits.** The formulas are first estimates for learning. Steinberg's limit, the Engelmaier and Norris-Landzberg
+models and Peck's equation are empirical, and their constants depend on the alloy, package or mechanism; each course
+says when a test or the governing standard decides. Lesson text, exams and the titles shown on the hub are in English, as in the rest of the
+track; page titles, descriptions and the hub's own text are translated.

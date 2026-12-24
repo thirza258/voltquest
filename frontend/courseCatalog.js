@@ -13,7 +13,7 @@ export const VIRTUAL_ID = 'virtual:vq-course-catalog'
 const RESOLVED_ID = '\0' + VIRTUAL_ID
 
 /** Authored difficulty labels on one ordered scale; robotics and vision say "Easy". */
-export const DIFFICULTY_LEVELS = { Easy: 1, Fundamental: 1, Intermediate: 2, Advanced: 3 }
+export const DIFFICULTY_LEVELS = { Easy: 1, Fundamental: 1, Intermediate: 2, Advanced: 3, Expert: 4 }
 
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 

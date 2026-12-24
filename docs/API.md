@@ -181,14 +181,14 @@ Facet        { id, label, count }
 ```
 `url` is the app route of the result (`/paths/{id}`, a course page, `/paths/{path}#competency-{id}`,
 `/tutorials/{id}`, `/play/{id}`, `/showcase/{slug}`, `/community/{threadId}`). `difficulty` is
-`Fundamental`, `Intermediate`, `Advanced` or a range such as `Fundamental → Advanced`; community results
+`Fundamental`, `Intermediate`, `Advanced`, `Expert` or a range such as `Fundamental → Advanced`; community results
 have none. `date` (ISO 8601) is set for projects (published) and discussions (last activity) only.
 - `GET /api/search?q=&type=&difficulty=&category=&sort=&limit=&offset=` →
   `{ query, terms: [word], total, offset, limit, results: [SearchResult],
      facets: { types: [Facet], difficulties: [Facet], categories: [Facet] }, recommendations: [SearchResult] }`.
   `q` ≤ 200 characters (at most 8 words are used; an empty query lists everything the filters allow);
   `type` may repeat (`type=course&type=tutorial`, none = all); `difficulty` is `Fundamental`,
-  `Intermediate` or `Advanced` and leaves out community results; `category` ≤ 80 characters (a track,
+  `Intermediate`, `Advanced` or `Expert` and leaves out community results; `category` ≤ 80 characters (a track,
   path, `tutorials`, campaign world, board or discussion category id); `sort` is `relevance` (default) or
   `recent` (dated results first, newest first); `limit` 1–50 (default 20); `offset` 0–480. Each facet
   counts with every filter applied except its own; at most 30 categories are listed.

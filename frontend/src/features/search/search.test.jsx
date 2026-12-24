@@ -70,6 +70,8 @@ describe('/search', () => {
     await waitFor(() => expect(lastRequest().type).toEqual(['course']))
     fireEvent.change(screen.getByLabelText('Difficulty'), { target: { value: 'Advanced' } })
     await waitFor(() => expect(lastRequest()).toMatchObject({ difficulty: 'Advanced', type: ['course'] }))
+    fireEvent.change(screen.getByLabelText('Difficulty'), { target: { value: 'Expert' } })
+    await waitFor(() => expect(lastRequest()).toMatchObject({ difficulty: 'Expert', type: ['course'] }))
     fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'recent' } })
     await waitFor(() => expect(lastRequest().sort).toBe('recent'))
     expect(new URLSearchParams(location.search).getAll('type')).toEqual(['course'])

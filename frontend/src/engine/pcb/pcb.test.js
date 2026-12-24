@@ -276,6 +276,16 @@ describe('ERC and DRC', () => {
   })
 })
 
+describe('footprint heights', () => {
+  it('are stored in metres: every part is between 0.5 mm and 30 mm tall', () => {
+    for (const component of COMPONENT_LIST) for (const id of component.footprints) {
+      const { heightM } = getFootprint(id)
+      expect(heightM, id).toBeGreaterThanOrEqual(0.0005)
+      expect(heightM, id).toBeLessThanOrEqual(0.03)
+    }
+  })
+})
+
 describe('manufacturing', () => {
   it('generates format-checkable Gerber, Excellon, BOM, pick-and-place, netlist, PDF and 3D outputs', () => {
     const project = createPcbProject({ name: 'Export' })

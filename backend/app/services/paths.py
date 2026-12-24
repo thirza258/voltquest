@@ -66,8 +66,8 @@ log = logging.getLogger(__name__)
 
 PATHS_FILE = "paths.json"
 SLUG = re.compile(r"^[a-z0-9-]{1,80}$")
-LEVEL_LABELS = {1: "Fundamental", 2: "Intermediate", 3: "Advanced"}
-COMPETENCY_DIFFICULTIES = ("Fundamental", "Intermediate", "Advanced")
+LEVEL_LABELS = {1: "Fundamental", 2: "Intermediate", 3: "Advanced", 4: "Expert"}
+COMPETENCY_DIFFICULTIES = ("Fundamental", "Intermediate", "Advanced", "Expert")
 EMPTY = {"paths": {}, "competencies": {}}
 
 enrollment_budget = SharedBudget("path-enrollment", per_subject=30, overall=3000, window_seconds=600,

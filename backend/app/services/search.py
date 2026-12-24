@@ -55,7 +55,7 @@ TYPES = ("path", "course", "topic", "tutorial", "level", "project", "thread")
 TYPE_LABELS = {"path": "Learning paths", "course": "Courses", "topic": "Competencies", "tutorial": "Tutorials",
                "level": "Campaign levels", "project": "Community projects", "thread": "Discussions"}
 TYPE_ORDER = {kind: index for index, kind in enumerate(TYPES)}
-LEVEL_LABELS = {1: "Fundamental", 2: "Intermediate", 3: "Advanced"}
+LEVEL_LABELS = {1: "Fundamental", 2: "Intermediate", 3: "Advanced", 4: "Expert"}
 LEVEL_IDS = {label: level for level, label in LEVEL_LABELS.items()}
 TUTORIAL_LEVELS = {"Easy": 1, "Intermediate": 2, "Hard": 3}
 MAX_LIMIT = 50
@@ -169,7 +169,8 @@ def _course_docs(catalog: dict) -> list[Doc]:
                 type="course", id=course_id, title=course["title"], summary=_clip(course.get("summary", "")),
                 url=course["path"], category=(track["id"], track["title"]),
                 levels=frozenset({difficulty_level(course)}), rank=rank, title_n=normalize(course["title"]),
-                keywords_n=_joined(track["title"], [lesson.get("title") for lesson in lessons], course.get("outcomes")),
+                keywords_n=_joined(track["title"], [lesson.get("title") for lesson in lessons], course.get("outcomes"),
+                                   course.get("tags")),
                 # Lesson text only: practice questions, exams and their answers are not indexed.
                 body_n=_joined(course.get("summary"), [p for lesson in lessons for p in _strings(lesson.get("paragraphs"))],
                                [lesson.get("text") for lesson in lessons]),

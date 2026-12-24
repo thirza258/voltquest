@@ -17,7 +17,7 @@ const codeClass = 'max-w-full overflow-x-auto rounded-md border border-line bg-s
 function filterCourses(track, query, difficulty) {
   const needle = query.trim().toLowerCase()
   return track.courses.filter(course => (!difficulty || course.difficulty === difficulty)
-    && `${track.haystack} ${course.title} ${course.summary} ${course.lessons.map(lesson => lesson.title).join(' ')}`.toLowerCase().includes(needle))
+    && `${track.haystack} ${course.title} ${course.summary} ${course.lessons.map(lesson => lesson.title).join(' ')} ${(course.tags ?? []).join(' ')}`.toLowerCase().includes(needle))
 }
 
 function TrackHub({ track }) {
