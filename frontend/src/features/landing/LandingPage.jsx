@@ -1022,6 +1022,7 @@ export function LandingPage() {
               <Link to="/pcb" className="py-1 hover:text-brand-600">{t('PCB engineering studio')}</Link>
               <Link to="/drone-lab" className="py-1 hover:text-brand-600">{t('Drone engineering lab')}</Link>
               <Link to="/cryptography" className="py-1 hover:text-brand-600">{t('Cryptography engineering academy')}</Link>
+              <Link to="/digital-forensics" className="py-1 hover:text-brand-600">{t('Digital forensics academy')}</Link>
               <Link to="/sandbox" className="py-1 hover:text-brand-600">{t("Sandbox")}</Link>
               <Link to="/showcase" className="py-1 hover:text-brand-600">{t("Showcase")}</Link>
               <Link to="/community" className="py-1 hover:text-brand-600">{t("Community")}</Link>

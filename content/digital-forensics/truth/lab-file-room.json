@@ -1,0 +1,762 @@
+{
+ "id": "lab-file-room",
+ "version": 1,
+ "answers": {
+  "101-count": {
+   "kind": "number",
+   "accept": [
+    "12"
+   ],
+   "why": "An inventory is the first result of every examination. Later you can show that nothing was missed."
+  },
+  "101-odd": {
+   "kind": "text",
+   "accept": [
+    "/FileRoom/Artwork/holiday.jpg",
+    "FileRoom/Artwork/holiday.jpg",
+    "Artwork/holiday.jpg",
+    "holiday.jpg",
+    "EV-001:/FileRoom/Artwork/holiday.jpg"
+   ],
+   "why": "Its first bytes are 50 4B 03 04, the ZIP signature. A JPEG starts with FF D8 FF."
+  },
+  "101-format": {
+   "kind": "choice",
+   "accept": [
+    "zip"
+   ],
+   "why": "The structure is a complete ZIP archive with two files in it."
+  },
+  "101-inside": {
+   "kind": "text",
+   "accept": [
+    "price-list-2026.csv",
+    "/price-list-2026.csv",
+    "EV-001:/FileRoom/Artwork/holiday.jpg:/price-list-2026.csv"
+   ],
+   "why": "It is the cooperative's price list. That tells you what the file is, not why somebody stored it under this name."
+  },
+  "101-system": {
+   "kind": "choice",
+   "accept": [
+    "ev3"
+   ],
+   "why": "The server wrote each line when the action happened. The copies were made later, and the note is an opinion about the evidence."
+  },
+  "101-fact": {
+   "kind": "choice",
+   "accept": [
+    "bytes"
+   ],
+   "why": "The other sentences add a person, an intention or a judgement that no byte in the evidence shows."
+  },
+  "101-preserve": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "verified",
+     "ref": "EV-001"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-001"
+    }
+   ],
+   "why": "From here on you can show that the material you examined is the material that was collected."
+  },
+  "101-mark": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "bookmark",
+     "ref": "EV-001:/FileRoom/Artwork/holiday.jpg"
+    }
+   ],
+   "why": "A bookmark keeps the exact reference, so you can cite the file later without searching again."
+  },
+  "105-hash": {
+   "kind": "hash",
+   "accept": [
+    "37e20a6ea6d851c2b74d47188bddc33b8960308222ed119f6a9b9e11966810fe"
+   ],
+   "why": "This value names the content that was printed on Monday."
+  },
+  "105-changed": {
+   "kind": "text",
+   "accept": [
+    "/FileRoom/Artwork/poster-final.png",
+    "FileRoom/Artwork/poster-final.png",
+    "Artwork/poster-final.png",
+    "poster-final.png",
+    "EV-001:/FileRoom/Artwork/poster-final.png"
+   ],
+   "why": "Same path, different SHA-256: the content was replaced between Friday evening and Monday morning."
+  },
+  "105-mime": {
+   "kind": "choice",
+   "accept": [
+    "pdf"
+   ],
+   "why": "The file starts with %PDF-. The extension .txt was chosen by whoever named the scan."
+  },
+  "105-taken": {
+   "kind": "time",
+   "accept": [
+    "2026-05-14T09:05:33Z"
+   ],
+   "why": "Local time minus the offset: 16:05:33 minus seven hours is 09:05:33 UTC. The value is only as good as the camera's clock.",
+   "toleranceSeconds": 1
+  },
+  "105-saved": {
+   "kind": "text",
+   "accept": [
+    "Wulan Anggraini"
+   ],
+   "why": "Office copies the user name from the program settings. It can be edited, so it supports a finding but does not prove identity."
+  },
+  "105-created": {
+   "kind": "time",
+   "accept": [
+    "2026-05-06T03:12:40Z"
+   ],
+   "why": "The picture in the folder is a week older than the approved poster (13 May), although its modified time in the ZIP is newer. The modified time describes the write to the disk, not the age of the design.",
+   "toleranceSeconds": 1
+  },
+  "105-both": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "verified",
+     "ref": "EV-001"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-001"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-002"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-002"
+    },
+    {
+     "type": "used",
+     "ops": [
+      "fs.hashAll",
+      "fs.hash"
+     ],
+     "ref": "EV-001"
+    },
+    {
+     "type": "used",
+     "ops": [
+      "fs.hashAll",
+      "fs.hash"
+     ],
+     "ref": "EV-002"
+    }
+   ],
+   "why": "The hash of the container protects the evidence item. The hashes of the files inside it let you compare content."
+  },
+  "107-denied": {
+   "kind": "number",
+   "accept": [
+    "9"
+   ],
+   "why": "Counting with a filter is repeatable. Write the filter into your notes, not just the number."
+  },
+  "107-host": {
+   "kind": "text",
+   "accept": [
+    "GUEST-07"
+   ],
+   "why": "Seven of the nine denied requests came from GUEST-07. The host is a device name on the network, not a person."
+  },
+  "107-note": {
+   "kind": "text",
+   "accept": [
+    "price list for the fair"
+   ],
+   "why": "Base64 is an encoding, not encryption. The note offers an innocent explanation that you have to report too."
+  },
+  "107-same": {
+   "kind": "text",
+   "accept": [
+    "/FileRoom/Artwork/poster-proof.png",
+    "FileRoom/Artwork/poster-proof.png",
+    "Artwork/poster-proof.png",
+    "poster-proof.png",
+    "EV-001:/FileRoom/Artwork/poster-proof.png"
+   ],
+   "why": "The approved design was still in the folder under another name, so nothing was lost."
+  },
+  "107-large": {
+   "kind": "text",
+   "accept": [
+    "/FileRoom/Photos/loading-dock.jpg",
+    "FileRoom/Photos/loading-dock.jpg",
+    "Photos/loading-dock.jpg",
+    "loading-dock.jpg",
+    "EV-001:/FileRoom/Photos/loading-dock.jpg"
+   ],
+   "why": "Sorting by size is a cheap first step to find containers and unusual files."
+  },
+  "107-log": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "used",
+     "ops": [
+      "records.open",
+      "records.count"
+     ],
+     "ref": "EV-003"
+    },
+    {
+     "type": "notes",
+     "count": 1
+    }
+   ],
+   "why": "Another examiner can now repeat the count and get the same number."
+  },
+  "108-write": {
+   "kind": "time",
+   "accept": [
+    "2026-05-16T19:00:09Z"
+   ],
+   "why": "02:00:09 on Sunday in WIB is 19:00:09 on Saturday in UTC. The date changes as well.",
+   "toleranceSeconds": 1
+  },
+  "108-account": {
+   "kind": "text",
+   "accept": [
+    "sync"
+   ],
+   "why": "A service account on SYNC-01, with the reason conflict-keep-laptop."
+  },
+  "108-left": {
+   "kind": "time",
+   "accept": [
+    "2026-05-16T16:24:05Z"
+   ],
+   "why": "The badge left more than two and a half hours before the write. A badge is not a person, but both sources point the same way.",
+   "toleranceSeconds": 1
+  },
+  "108-against": {
+   "kind": "choice",
+   "accept": [
+    "write"
+   ],
+   "why": "If the operator had replaced the file, the write would carry the operator's account or workstation. It names another account, another host and a time after the operator had left."
+  },
+  "108-inference": {
+   "kind": "choice",
+   "accept": [
+    "laptop"
+   ],
+   "why": "It is a good inference, because the reason field and the older design support it. It still needs the sync client's own records."
+  },
+  "108-next": {
+   "kind": "choice",
+   "accept": [
+    "sync"
+   ],
+   "why": "If H2 is right, the client's log shows a conflict at 02:00 WIB and the laptop holds the old design with the same SHA-256."
+  },
+  "108-clock": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "clock",
+     "ref": "EV-003"
+    }
+   ],
+   "why": "Without this setting the two sources would be seven hours apart on the timeline."
+  },
+  "108-timeline": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "event",
+     "ref": "EV-003#L11",
+     "utc": "2026-05-16T19:00:09Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-004#L7",
+     "utc": "2026-05-16T16:24:05Z"
+    }
+   ],
+   "why": "Side by side, the two records show the order without any further words."
+  },
+  "110-zone": {
+   "kind": "choice",
+   "accept": [
+    "s2"
+   ],
+   "why": "The date and the zone are missing. Write 2026-05-16T19:00:09Z, or 2026-05-17 02:00:09 WIB (UTC+07:00)."
+  },
+  "110-wrong": {
+   "kind": "choice",
+   "accept": [
+    "s4"
+   ],
+   "why": "The write came from the account sync on SYNC-01, after the operator's session and badge had ended."
+  },
+  "110-motive": {
+   "kind": "choice",
+   "accept": [
+    "s6"
+   ],
+   "why": "No record shows an intention. The note in the log even gives an innocent reason. At most the report can say what was stored, when and from which device."
+  },
+  "110-hash": {
+   "kind": "hash",
+   "accept": [
+    "37e20a6ea6d851c2b74d47188bddc33b8960308222ed119f6a9b9e11966810fe"
+   ],
+   "why": "Two digits were swapped. Hash values belong in a report by export or copy and paste, never retyped."
+  },
+  "110-ref": {
+   "kind": "ref",
+   "accept": [
+    "EV-003#L11"
+   ],
+   "why": "A reference lets the next examiner find the same line in seconds."
+  },
+  "110-section": {
+   "kind": "choice",
+   "accept": [
+    "limits"
+   ],
+   "why": "Without limitations a reader cannot tell what was not examined and which explanations remain open."
+  },
+  "110-finding": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "finding",
+     "ref": "EV-003#L11",
+     "classification": [
+      "confirmed",
+      "supported"
+     ]
+    }
+   ],
+   "why": "The record supports a statement about the account sync and the device SYNC-01. It does not name a person."
+  },
+  "110-report": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "report",
+     "sections": [
+      "summary",
+      "conclusion",
+      "limitations"
+     ]
+    }
+   ],
+   "why": "Your report now has the part that the draft lacked."
+  }
+ },
+ "claims": {},
+ "keyEvidence": [],
+ "acceptable": [],
+ "timeline": [],
+ "procedures": [],
+ "clocks": [
+  {
+   "evidence": "EV-001",
+   "offsetMinutes": 420,
+   "skewSeconds": 0
+  },
+  {
+   "evidence": "EV-002",
+   "offsetMinutes": 420,
+   "skewSeconds": 0
+  },
+  {
+   "evidence": "EV-003",
+   "offsetMinutes": 420,
+   "skewSeconds": 0
+  }
+ ],
+ "proofs": [
+  {
+   "label": "task 101-count",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "container",
+    "entries"
+   ],
+   "equals": 12
+  },
+  {
+   "label": "task 101-odd",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/FileRoom/Artwork/holiday.jpg"
+   },
+   "select": [
+    "kind",
+    "type"
+   ],
+   "equals": "zip"
+  },
+  {
+   "label": "task 101-format",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/FileRoom/Artwork/holiday.jpg"
+   },
+   "select": [
+    "kind",
+    "type"
+   ],
+   "equals": "zip"
+  },
+  {
+   "label": "task 101-inside",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/FileRoom/Artwork/holiday.jpg:/price-list-2026.csv"
+   },
+   "select": [
+    "name"
+   ],
+   "equals": "price-list-2026.csv"
+  },
+  {
+   "label": "task 101-system",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "total"
+   ],
+   "equals": 28
+  },
+  {
+   "label": "task 101-fact",
+   "op": "fs.find",
+   "args": {
+    "ref": "EV-001:/FileRoom/Artwork/holiday.jpg",
+    "query": "50 4B 03 04",
+    "mode": "hex"
+   },
+   "select": [
+    "offsets",
+    0
+   ],
+   "equals": 0
+  },
+  {
+   "label": "task 105-hash",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-001:/FileRoom/Artwork/poster-final.png"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "37e20a6ea6d851c2b74d47188bddc33b8960308222ed119f6a9b9e11966810fe"
+  },
+  {
+   "label": "task 105-changed",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-002:/FileRoom/Artwork/poster-final.png"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "df0c9bee173a31cf05a03e5bd6b24fe9f98d2ec9bd50403f653793ce34d6d12f"
+  },
+  {
+   "label": "task 105-mime",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/FileRoom/Scans/scan_0091.txt"
+   },
+   "select": [
+    "kind",
+    "type"
+   ],
+   "equals": "pdf"
+  },
+  {
+   "label": "task 105-taken",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/FileRoom/Photos/loading-dock.jpg"
+   },
+   "select": [
+    "metadata",
+    "label=Taken (camera local time)",
+    "value"
+   ],
+   "equals": "2026:05:14 16:05:33"
+  },
+  {
+   "label": "task 105-saved",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/FileRoom/Templates/letterhead.docx"
+   },
+   "select": [
+    "metadata",
+    "label=Last saved by",
+    "value"
+   ],
+   "equals": "Wulan Anggraini"
+  },
+  {
+   "label": "task 105-created",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/FileRoom/Artwork/poster-final.png"
+   },
+   "select": [
+    "metadata",
+    "label=Creation Time",
+    "value"
+   ],
+   "equals": "2026-05-06T03:12:40Z"
+  },
+  {
+   "label": "task 107-denied",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "status=denied"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 9
+  },
+  {
+   "label": "task 107-host",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-003",
+    "field": "host",
+    "query": "status=denied"
+   },
+   "select": [
+    0,
+    "value"
+   ],
+   "equals": "GUEST-07"
+  },
+  {
+   "label": "task 107-note",
+   "op": "decode.run",
+   "args": {
+    "ref": "EV-003",
+    "record": "EV-003#L21",
+    "field": "note",
+    "steps": [
+     "base64"
+    ]
+   },
+   "select": [],
+   "equals": "price list for the fair"
+  },
+  {
+   "label": "task 107-same",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-001:/FileRoom/Artwork/poster-proof.png"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "df0c9bee173a31cf05a03e5bd6b24fe9f98d2ec9bd50403f653793ce34d6d12f"
+  },
+  {
+   "label": "task 107-large",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/FileRoom/Photos/loading-dock.jpg"
+   },
+   "select": [
+    "size"
+   ],
+   "equals": 3871
+  },
+  {
+   "label": "task 108-write",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "action=write path:poster-final"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-05-16T19:00:09Z"
+  },
+  {
+   "label": "task 108-account",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "action=write path:poster-final"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "user"
+   ],
+   "equals": "sync"
+  },
+  {
+   "label": "task 108-left",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    "id=L7",
+    "utc"
+   ],
+   "equals": "2026-05-16T16:24:05Z"
+  },
+  {
+   "label": "task 108-against",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "action=write path:poster-final"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "host"
+   ],
+   "equals": "SYNC-01"
+  },
+  {
+   "label": "task 108-inference",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "reason:laptop"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "task 108-next",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "user=sync"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 3
+  },
+  {
+   "label": "task 110-zone",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "S2."
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "S2. The poster was replaced at 02:00:09."
+  },
+  {
+   "label": "task 110-wrong",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "S4."
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "S4. Tegar replaced the poster during the night shift."
+  },
+  {
+   "label": "task 110-motive",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "S6."
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "S6. The visitor wanted to steal the price list."
+  },
+  {
+   "label": "task 110-hash",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-001:/FileRoom/Artwork/poster-final.png"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "37e20a6ea6d851c2b74d47188bddc33b8960308222ed119f6a9b9e11966810fe"
+  },
+  {
+   "label": "task 110-ref",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "action=write path:poster-final"
+   },
+   "select": [
+    "rows",
+    0,
+    "ref"
+   ],
+   "equals": "EV-003#L11"
+  },
+  {
+   "label": "task 110-section",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "limitation"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 0
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": ""
+}

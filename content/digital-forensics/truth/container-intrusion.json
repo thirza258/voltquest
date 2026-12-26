@@ -1,0 +1,737 @@
+{
+ "id": "container-intrusion",
+ "version": 1,
+ "answers": {
+  "t-digest": {
+   "kind": "hash",
+   "accept": [
+    "6138b44ebb278ae93e2c524a4d1cbfc5e6c008b25ec5cdbd30c6cc631b04e046",
+    "sha256:6138b44ebb278ae93e2c524a4d1cbfc5e6c008b25ec5cdbd30c6cc631b04e046"
+   ],
+   "why": "The tag loket-web:5.4 named three images in ten days. Only the digest says which one ran. The layers view shows that every layer matches its digest and its DiffID, so the image is unchanged."
+  },
+  "t-pull": {
+   "kind": "time",
+   "accept": [
+    "2026-11-09T02:00:12Z"
+   ],
+   "why": "The image was on the node five days before the sale. Nothing on 14 November could change the content of this digest.",
+   "toleranceSeconds": 1
+  },
+  "t-pusher": {
+   "kind": "text",
+   "accept": [
+    "ci-push"
+   ],
+   "why": "The build runner pushed at 02:10:33 UTC, one week after the push of 7 November and almost at the same minute. This was two hours before the first strange request. A new base image explains a new digest."
+  },
+  "t-note": {
+   "kind": "text",
+   "accept": [
+    "/app/TODO-preview.md",
+    "app/TODO-preview.md",
+    "TODO-preview.md"
+   ],
+   "why": "Layer 2 contains the note, and layer 3 hides it. The digest shows that this note was part of the image of 7 November, so the weakness was known before the sale."
+  },
+  "t-file": {
+   "kind": "time",
+   "accept": [
+    "2026-11-14T04:19:50Z"
+   ],
+   "why": "The node wrote 04:19:50 in UTC. The program wrote 11:19:50, because the image sets the time zone Asia/Jakarta. Both use the clock of the node, so nothing was seven hours wrong.",
+   "toleranceSeconds": 1
+  },
+  "t-creator": {
+   "kind": "text",
+   "accept": [
+    "system:serviceaccount:tickets:web"
+   ],
+   "why": "This is the service account of the web shop, a technical identity. The record does not say who held its token."
+  },
+  "t-normal": {
+   "kind": "text",
+   "accept": [
+    "10.42.2.17"
+   ],
+   "why": "Every 30 minutes the shop read a setting from its pod address. The pod node-report was created from 198.51.100.140, which is in none of the networks in EV-008, with another program and with the same token."
+  },
+  "t-uid": {
+   "kind": "text",
+   "accept": [
+    "008c8db2-a4e6-5d0f-bd0a-2e8b7ef0d44e"
+   ],
+   "why": "The name web-0 was used by two pods. The token belongs to the first one, which was deleted at 05:40:05 UTC. The log in EV-003 comes from the second one."
+  },
+  "t-count": {
+   "kind": "number",
+   "accept": [
+    "8"
+   ],
+   "why": "Nine events are eight requests, because the open shell has two stages. One request was refused with 403, and the last one with 401: after web-0 had been deleted, its token was no longer valid."
+  },
+  "t-shell": {
+   "kind": "time",
+   "accept": [
+    "2026-11-14T04:52:47Z"
+   ],
+   "why": "The shell in orders-db-0 was open from 04:44:10 to 04:52:47 UTC. The audit log records the command sh and nothing that was typed in it.",
+   "toleranceSeconds": 1
+  },
+  "t-hidden": {
+   "kind": "choice",
+   "accept": [
+    "body"
+   ],
+   "why": "The level Metadata leaves out the body of the request. The events name the image and the start. Command and volumes stood only in the pod itself, and it was deleted before anybody saved its YAML."
+  },
+  "t-debug": {
+   "kind": "text",
+   "accept": [
+    "debugger-7k2xq"
+   ],
+   "why": "kubectl debug adds such a container for a look into a running pod. The ticket announced it one minute earlier, the request came from the VPN, and it changed only web-0. The shared toolbox image is no link to node-report."
+  }
+ },
+ "claims": {
+  "c-engineer": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-004#L13",
+    "EV-004#L20"
+   ],
+   "why": "The audit log names system:serviceaccount:tickets:web, the address 198.51.100.140 and another version of kubectl. The requests of rangga.wibowo come from 10.20.0.17, and none of them creates a pod.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-token": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-004#L13",
+    "EV-008#L7",
+    "EV-008#L5"
+   ],
+   "why": "The request names the service account, the pod to which the token was issued and the source address. EV-008 lists the networks of the company, and the address is in none of them.",
+   "confidence": [
+    "high"
+   ]
+  },
+  "c-leak": {
+   "classification": "supported",
+   "refs": [
+    "EV-002#L119",
+    "EV-004#L10",
+    "EV-004#L13"
+   ],
+   "why": "The shop sent the token file to a client at 04:19:50 UTC. Eleven minutes later the token of the same pod was used from outside for the first time. The two outside addresses differ, and the log was saved by the engineer who is under suspicion. Another way remains possible.",
+   "confidence": [
+    "medium",
+    "low"
+   ]
+  },
+  "c-image": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-006#L6",
+    "EV-006#L2"
+   ],
+   "why": "The registry shows no push between 02:12:05 UTC and the end of the log. The tag moved at 02:10:33 UTC with the weekly build, before the first strange request. The shop ran the image that node-b had fetched on 9 November.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-name": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-003#L1",
+    "EV-005#L30",
+    "EV-002#L119"
+   ],
+   "why": "This log belongs to a new pod with the same name. It starts at 05:40:17 UTC, when the attack was over, so its silence says nothing about the time before. The log that was saved from the first web-0 contains four requests for files outside the poster folder.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-clock": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-002#L119",
+    "EV-004#L10"
+   ],
+   "why": "11:19:50 is local time and 04:31:08 is UTC. In UTC the file was sent at 04:19:50, eleven minutes before the first use. The container has no clock of its own. It has only its own time zone.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-data": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-004#L16",
+    "EV-008#L4"
+   ],
+   "why": "A shell was open in the database pod for more than eight minutes. The audit log does not record what was typed, and the database logs neither connections nor statements. The customers may have to be informed all the same. That is a decision about risk and not a finding.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "c-node": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-004#L13",
+    "EV-008#L1"
+   ],
+   "why": "Volumes stand in the body of the request, and the audit policy does not record it. The name of the pod proves nothing about its rights. The pod was deleted before its YAML was saved.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ },
+ "keyEvidence": [
+  {
+   "ref": "EV-004#L13",
+   "label": "Creation of node-report in the audit log",
+   "why": "Names the service account, the outside address and the pod to which the token belongs."
+  },
+  {
+   "ref": "EV-002#L119",
+   "label": "Web shop sends the token file to a client",
+   "why": "The most likely moment at which the credential left the cluster."
+  },
+  {
+   "ref": "EV-004#L10",
+   "label": "First use of the token from outside",
+   "why": "Start of the misuse, eleven minutes after the file was sent."
+  },
+  {
+   "ref": "EV-004#L16",
+   "label": "Shell in the database pod",
+   "why": "The most serious action, and the limit of what the logs can say.",
+   "also": [
+    "EV-004#L17"
+   ]
+  },
+  {
+   "ref": "EV-004#L20",
+   "label": "Debug container of the engineer on call",
+   "why": "Looks similar and is explained by user, address and ticket.",
+   "also": [
+    "EV-005#L22",
+    "EV-007"
+   ]
+  },
+  {
+   "ref": "EV-006#L6",
+   "label": "Weekly build moves the tag",
+   "why": "Explains why the registry and the node show different digests."
+  },
+  {
+   "ref": "EV-001:/layer-2.tar.gz:/app/TODO-preview.md",
+   "label": "Note about the preview function in layer 2",
+   "why": "Shows that the weakness was known, and it is invisible in the running container."
+  },
+  {
+   "ref": "EV-005#L30",
+   "label": "New pod with the name web-0",
+   "why": "Separates the two pods, and so the two logs.",
+   "also": [
+    "EV-004#L32"
+   ]
+  }
+ ],
+ "acceptable": [
+  "EV-004#L1",
+  "EV-004#L2",
+  "EV-004#L3",
+  "EV-004#L7",
+  "EV-004#L8",
+  "EV-004#L9",
+  "EV-004#L10",
+  "EV-004#L11",
+  "EV-004#L12",
+  "EV-004#L13",
+  "EV-004#L14",
+  "EV-004#L15",
+  "EV-004#L16",
+  "EV-004#L17",
+  "EV-004#L18",
+  "EV-004#L19",
+  "EV-004#L20",
+  "EV-004#L21",
+  "EV-004#L22",
+  "EV-004#L23",
+  "EV-004#L24",
+  "EV-004#L25",
+  "EV-004#L26",
+  "EV-004#L27",
+  "EV-004#L28",
+  "EV-004#L29",
+  "EV-004#L30",
+  "EV-004#L31",
+  "EV-004#L32",
+  "EV-004#L33",
+  "EV-004#L34",
+  "EV-004#L35",
+  "EV-004#L36",
+  "EV-004#L37",
+  "EV-004#L39",
+  "EV-005#L12",
+  "EV-005#L13",
+  "EV-005#L14",
+  "EV-005#L15",
+  "EV-005#L16",
+  "EV-005#L17",
+  "EV-005#L18",
+  "EV-005#L19",
+  "EV-005#L20",
+  "EV-005#L21",
+  "EV-005#L22",
+  "EV-005#L23",
+  "EV-005#L24",
+  "EV-005#L25",
+  "EV-005#L26",
+  "EV-005#L27",
+  "EV-005#L28",
+  "EV-005#L29",
+  "EV-005#L30",
+  "EV-002#L104",
+  "EV-002#L105",
+  "EV-002#L109",
+  "EV-002#L110",
+  "EV-002#L114",
+  "EV-002#L119",
+  "EV-006#L1",
+  "EV-006#L2",
+  "EV-006#L3",
+  "EV-006#L4",
+  "EV-006#L5",
+  "EV-006#L6",
+  "EV-006#L7",
+  "EV-006#L8",
+  "EV-006#L9",
+  "EV-006#L10",
+  "EV-006#L11",
+  "EV-008#L1",
+  "EV-008#L2",
+  "EV-008#L3",
+  "EV-008#L4",
+  "EV-008#L5",
+  "EV-008#L6",
+  "EV-008#L7",
+  "EV-008#L8",
+  "EV-001",
+  "EV-002",
+  "EV-003",
+  "EV-004",
+  "EV-005",
+  "EV-006",
+  "EV-007",
+  "EV-008",
+  "EV-003#L1",
+  "EV-001:/image-manifest.json",
+  "EV-001:/index.json",
+  "EV-001:/config.json"
+ ],
+ "timeline": [
+  {
+   "ref": "EV-002#L119",
+   "utc": "2026-11-14T04:19:50Z",
+   "label": "Web shop sends the token file to 198.51.100.23",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-004#L10",
+   "utc": "2026-11-14T04:31:08Z",
+   "label": "First request with the token from 198.51.100.140",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-004#L13",
+   "utc": "2026-11-14T04:36:20Z",
+   "label": "node-report created with the service account web",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-004#L16",
+   "utc": "2026-11-14T04:44:10Z",
+   "label": "Shell opened in orders-db-0 with the same token",
+   "why": "",
+   "toleranceSeconds": 1,
+   "also": [
+    "EV-004#L17"
+   ]
+  },
+  {
+   "ref": "EV-004#L20",
+   "utc": "2026-11-14T05:05:12Z",
+   "label": "Engineer on call adds a debug container to web-0",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-004#L31",
+   "utc": "2026-11-14T05:38:02Z",
+   "label": "Engineer on call deletes node-report",
+   "why": "",
+   "toleranceSeconds": 1,
+   "also": [
+    "EV-005#L23"
+   ]
+  },
+  {
+   "ref": "EV-004#L32",
+   "utc": "2026-11-14T05:40:05Z",
+   "label": "Engineer on call deletes web-0, and the token loses its validity",
+   "why": "",
+   "toleranceSeconds": 1,
+   "also": [
+    "EV-005#L24"
+   ]
+  },
+  {
+   "ref": "EV-004#L36",
+   "utc": "2026-11-14T05:47:31Z",
+   "label": "Request from 198.51.100.140 refused with 401",
+   "why": "",
+   "toleranceSeconds": 1
+  }
+ ],
+ "procedures": [
+  {
+   "label": "Image identified by digest, layers checked",
+   "ops": [
+    "cloud.layers"
+   ],
+   "ref": "EV-001"
+  },
+  {
+   "label": "Container log of the first pod examined",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-002"
+  },
+  {
+   "label": "Audit log examined",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-004"
+  },
+  {
+   "label": "Audit events counted by a field, so that stages do not count twice",
+   "ops": [
+    "records.count"
+   ],
+   "ref": "EV-004"
+  },
+  {
+   "label": "Cluster events compared",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-005"
+  },
+  {
+   "label": "Registry events compared with the digest",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-006"
+  },
+  {
+   "label": "Sources merged on one timeline",
+   "ops": [
+    "timeline.collect"
+   ]
+  }
+ ],
+ "clocks": [],
+ "proofs": [
+  {
+   "label": "task t-digest",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-001:/image-manifest.json"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "6138b44ebb278ae93e2c524a4d1cbfc5e6c008b25ec5cdbd30c6cc631b04e046"
+  },
+  {
+   "label": "task t-pull",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "action=pull digest=sha256:6138b44ebb278ae93e2c524a4d1cbfc5e6c008b25ec5cdbd30c6cc631b04e046"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-11-09T02:00:12Z"
+  },
+  {
+   "label": "task t-pusher",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "action=push digest=sha256:5bb018b7eb1599bc6e60bcd3f80f1400a4961bbfa84d7c0e98f9e58c403d456e"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "actor.name"
+   ],
+   "equals": "ci-push"
+  },
+  {
+   "label": "task t-note",
+   "op": "cloud.layers",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "hidden",
+    1,
+    "path"
+   ],
+   "equals": "/app/TODO-preview.md"
+  },
+  {
+   "label": "task t-file",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "file=/var/run/secrets/kubernetes.io/serviceaccount/token"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-11-14T04:19:50Z"
+  },
+  {
+   "label": "task t-creator",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "verb=create resource=pods name=node-report"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "user.username"
+   ],
+   "equals": "system:serviceaccount:tickets:web"
+  },
+  {
+   "label": "task t-normal",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "userAgent:loket-web 008c8db2-a4e6-5d0f-bd0a-2e8b7ef0d44e"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "sourceIPs"
+   ],
+   "equals": "10.42.2.17"
+  },
+  {
+   "label": "task t-uid",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "verb=create resource=pods name=node-report"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "user.extra.authentication.kubernetes.io/pod-uid"
+   ],
+   "equals": "008c8db2-a4e6-5d0f-bd0a-2e8b7ef0d44e"
+  },
+  {
+   "label": "task t-count",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-004",
+    "field": "auditID",
+    "query": "sourceIPs=198.51.100.140"
+   },
+   "select": [
+    "length"
+   ],
+   "equals": "8"
+  },
+  {
+   "label": "task t-shell",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "subresource=exec stage=ResponseComplete"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "stageTimestamp"
+   ],
+   "equals": "2026-11-14T04:52:47Z"
+  },
+  {
+   "label": "task t-hidden",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "verb=create resource=pods name=node-report"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "level"
+   ],
+   "equals": "Metadata"
+  },
+  {
+   "label": "task t-debug",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "reason=Started message:debugger"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "Started container debugger-7k2xq"
+  },
+  {
+   "label": "one request created node-report",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "verb=create resource=pods name=node-report"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "one line about the token file",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "file=/var/run/secrets/kubernetes.io/serviceaccount/token"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "no such line in the log of the new pod",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "note:\"outside the poster folder\""
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 0
+  },
+  {
+   "label": "no push during the attack",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "action=push tag=5.4 digest!=sha256:46115e00295460b2844f77e3ad127e8669d5cbec70ec3727b81e9ff28be1742b digest!=sha256:6138b44ebb278ae93e2c524a4d1cbfc5e6c008b25ec5cdbd30c6cc631b04e046 digest!=sha256:5bb018b7eb1599bc6e60bcd3f80f1400a4961bbfa84d7c0e98f9e58c403d456e"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 0
+  },
+  {
+   "label": "one shell with exec",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "subresource=exec stage=ResponseComplete"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "the new pod has another UID",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "reason=Scheduled name=web-0"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "involvedObject.uid"
+   ],
+   "equals": "fe1cb297-e817-59c9-b3c8-81a08cea786c"
+  },
+  {
+   "label": "the layers match their digests",
+   "op": "cloud.layers",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "warnings",
+    "length"
+   ],
+   "equals": 0
+  },
+  {
+   "label": "the last request was refused",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "sourceIPs=198.51.100.140 code=401"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-11-14T05:47:31Z"
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": "The preview function of the web shop returned files that were not posters. This weakness stood in a note that the image still contains in layer 2. At 04:19:50 UTC the shop sent its service account token to 198.51.100.23. From 04:31:08 UTC this token was used from 198.51.100.140. It created the pod node-report at 04:36:20 and opened a shell in orders-db-0 from 04:44:10 to 04:52:47. The role of the web shop allowed both, because of an old test. The account of Rangga Wibowo added a debug container to web-0 at 05:05:12, as the ticket says, and deleted node-report at 05:38:02 and web-0 at 05:40:05. This made the token invalid, and a request from the outside address was refused at 05:47:31. The new web-0 fetched the image that the weekly build had pushed at 02:10:33, so the digests differ. The deletions removed the only description of node-report. Whether customer data was copied remains open."
+}

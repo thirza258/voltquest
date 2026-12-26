@@ -1,6 +1,6 @@
 import { useI18n } from './i18n/index.jsx'
 import { Component, lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, Link, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
 import { LandingPage } from './features/landing/LandingPage.jsx'
 import { CampaignPage } from './features/campaign/CampaignPage.jsx'
 import { AppHeader } from './features/workspace/AppHeader.jsx'
@@ -35,6 +35,8 @@ const QtPage = lazy(() => import('./features/qt/QtPage.jsx'))
 const WinuiPage = lazy(() => import('./features/winui/WinuiPage.jsx'))
 const CybersecurityPage = lazy(() => import('./features/cybersecurity/CybersecurityPage.jsx'))
 const CryptographyPage = lazy(() => import('./features/cryptography/CryptographyPage.jsx'))
+const ForensicsPage = lazy(() => import('./features/forensics/ForensicsPage.jsx'))
+const ForensicsLabPage = lazy(() => import('./features/forensics/lab/ForensicsLabPage.jsx'))
 const LegalPage = lazy(() => import('./features/legal/LegalPage.jsx'))
 const RoboticsPage = lazy(() => import('./features/robotics/RoboticsPage.jsx'))
 const CoursesPage = lazy(() => import('./features/courses/CoursesPage.jsx'))
@@ -64,6 +66,7 @@ function SandboxRoute() {
   if (search.get('bench') === 'label-studio') return <LabelStudioPage sandbox />
   if (search.get('bench') === 'cybersecurity') return <CybersecurityPage sandbox />
   if (search.get('bench') === 'cryptography') return <CryptographyPage sandbox />
+  if (search.get('bench') === 'forensics') return <Navigate to="/forensics-lab" replace />
   if (search.get('bench') === 'hpc') return <HpcPage sandbox />
   if (search.get('bench') === 'vision') return <VisionPage sandbox />
   return search.get('bench') === 'robotics' ? <RoboticsPage sandbox /> : <SandboxPage />
@@ -149,6 +152,10 @@ export default function App() {
       <Route path="/cybersecurity/:lessonId" element={<CybersecurityPage />} />
       <Route path="/cryptography" element={<CryptographyPage />} />
       <Route path="/cryptography/:courseId" element={<CryptographyPage />} />
+      <Route path="/digital-forensics" element={<ForensicsPage />} />
+      <Route path="/digital-forensics/:courseId" element={<ForensicsPage />} />
+      <Route path="/digital-forensics/:courseId/:itemId" element={<ForensicsPage />} />
+      <Route path="/forensics-lab" element={<ForensicsLabPage />} />
       <Route path="/play/:levelId" element={<WorkspacePage />} />
       <Route path="/sandbox" element={<SandboxRoute />} />
       <Route path="/vision" element={<VisionPage />} />

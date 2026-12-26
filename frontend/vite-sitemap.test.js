@@ -49,7 +49,8 @@ describe('collectRoutes', () => {
     expect(routes.filter(route => route.startsWith('/courses/'))).toEqual(expected)
     const expectedTracks = courseData.tracks.map(track => `/courses?track=${track.id}`)
     expect(expectedTracks).toHaveLength(6)
-    expect(routes.filter(route => route.startsWith('/courses?track='))).toEqual(expectedTracks)
+    // The forensics academy has its own filter page in the directory (PRD route /courses?track=digital-forensics).
+    expect(routes.filter(route => route.startsWith('/courses?track='))).toEqual([...expectedTracks, '/courses?track=digital-forensics'])
   })
 
   it('omits per-player and user-generated routes', () => {

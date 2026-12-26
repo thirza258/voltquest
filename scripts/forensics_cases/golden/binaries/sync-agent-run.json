@@ -1,0 +1,935 @@
+{
+  "info": {
+    "version": "2.4-CAPE",
+    "started": "2026-03-11 15:00:00",
+    "ended": "2026-03-11 15:02:00",
+    "duration": 120,
+    "id": 17,
+    "category": "file",
+    "custom": "Fictional run, written by the VoltQuest generator for a lesson. No program was started.",
+    "machine": {
+      "id": 17,
+      "status": "stopped",
+      "name": "win10-x64-1",
+      "label": "win10-x64-1",
+      "platform": "windows",
+      "manager": "KVM",
+      "started_on": "2026-03-11 15:00:00",
+      "shutdown_on": "2026-03-11 15:02:00"
+    },
+    "package": "exe",
+    "timeout": true,
+    "tlp": null,
+    "parent_sample": false,
+    "options": {},
+    "source_url": null,
+    "route": "inetsim",
+    "user_id": 0
+  },
+  "target": {
+    "category": "file",
+    "file": {
+      "name": "sync-agent-found.exe",
+      "path": "/opt/CAPEv2/storage/analyses/17/files/8bb195a3046c46c8565ad71f3722e78bf45a79a8a4c0a49e505a5a3e1f77cbee",
+      "guest_paths": "",
+      "size": 9992,
+      "crc32": "9A6E6B51",
+      "md5": "29b0f466a3ecd5a9c16ae99a76b1cc51",
+      "sha1": "31f02118d92c4c216cbaeb3140da781602d9b038",
+      "sha256": "8bb195a3046c46c8565ad71f3722e78bf45a79a8a4c0a49e505a5a3e1f77cbee",
+      "sha512": "a22666ff8fe729fac535725eedc9e67f01e41308dc4049b973a1dbcb4d362fd477cd83bdaa67f3187f2b81b66d103e00ed90dd27682639f4b12b9261bdba68a6",
+      "type": "PE32+ executable (GUI) x86-64, for MS Windows, 6 sections",
+      "pe": {
+        "imagebase": "0x140000000",
+        "entrypoint": "0x00001000",
+        "reported_checksum": "0x0000ba1e",
+        "actual_checksum": "0x0000ba1e",
+        "osversion": "6.0",
+        "pdbpath": "C:\\w\\helper\\x64\\helper.pdb",
+        "timestamp": "2031-06-02 03:04:05",
+        "imports": {
+          "KERNEL32": {
+            "dll": "KERNEL32.dll",
+            "imports": [
+              {
+                "address": "0x140002000",
+                "name": "GetProcAddress"
+              },
+              {
+                "address": "0x140002008",
+                "name": "LoadLibraryW"
+              },
+              {
+                "address": "0x140002010",
+                "name": "ExitProcess"
+              }
+            ]
+          }
+        },
+        "imported_dll_count": 1,
+        "exported_dll_name": null,
+        "exports": [],
+        "sections": [
+          {
+            "name": ".text",
+            "raw_address": "0x00000400",
+            "virtual_address": "0x00001000",
+            "virtual_size": "0x000000df",
+            "size_of_data": "0x00000200",
+            "characteristics_raw": "0x60000020"
+          },
+          {
+            "name": ".rdata",
+            "raw_address": "0x00000600",
+            "virtual_address": "0x00002000",
+            "virtual_size": "0x0000015d",
+            "size_of_data": "0x00000200",
+            "characteristics_raw": "0x40000040"
+          },
+          {
+            "name": ".pdata",
+            "raw_address": "0x00000800",
+            "virtual_address": "0x00003000",
+            "virtual_size": "0x00000048",
+            "size_of_data": "0x00000200",
+            "characteristics_raw": "0x40000040"
+          },
+          {
+            "name": ".data0",
+            "raw_address": "0x00000a00",
+            "virtual_address": "0x00004000",
+            "virtual_size": "0x00001770",
+            "size_of_data": "0x00001800",
+            "characteristics_raw": "0xe0000040"
+          },
+          {
+            "name": ".bss0",
+            "raw_address": "0x00000000",
+            "virtual_address": "0x00006000",
+            "virtual_size": "0x00003000",
+            "size_of_data": "0x00000000",
+            "characteristics_raw": "0xc0000080"
+          },
+          {
+            "name": ".rsrc",
+            "raw_address": "0x00002200",
+            "virtual_address": "0x00009000",
+            "virtual_size": "0x000002dc",
+            "size_of_data": "0x00000400",
+            "characteristics_raw": "0x40000040"
+          }
+        ]
+      }
+    }
+  },
+  "behavior": {
+    "processes": [
+      {
+        "process_id": 2104,
+        "process_name": "sync-agent-found.exe",
+        "parent_id": 1532,
+        "module_path": "C:\\Users\\analyst\\AppData\\Local\\Temp\\sync-agent-found.exe",
+        "first_seen": "2026-02-23 09:15:00,400",
+        "calls": [
+          {
+            "timestamp": "2026-02-23 09:15:00,500",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "system",
+            "api": "LdrGetProcedureAddress",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "ModuleName",
+                "value": "KERNEL32.DLL"
+              },
+              {
+                "name": "FunctionName",
+                "value": "CreateFileW"
+              },
+              {
+                "name": "Ordinal",
+                "value": "0"
+              },
+              {
+                "name": "FunctionAddress",
+                "value": "0x7ff800001000"
+              }
+            ],
+            "repeated": 0,
+            "id": 0
+          },
+          {
+            "timestamp": "2026-02-23 09:15:00,600",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "synchronization",
+            "api": "NtCreateMutant",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "Handle",
+                "value": "0x00000120"
+              },
+              {
+                "name": "MutexName",
+                "value": "kanigara-sync"
+              },
+              {
+                "name": "InitialOwner",
+                "value": "1"
+              }
+            ],
+            "repeated": 0,
+            "id": 1
+          },
+          {
+            "timestamp": "2026-02-23 09:15:01,100",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "filesystem",
+            "api": "CreateDirectoryW",
+            "status": true,
+            "return": "0x00000001",
+            "arguments": [
+              {
+                "name": "DirectoryName",
+                "value": "C:\\ProgramData\\KanigaraSync"
+              }
+            ],
+            "repeated": 0,
+            "id": 2
+          },
+          {
+            "timestamp": "2026-02-23 09:15:01,800",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "filesystem",
+            "api": "NtCreateFile",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "FileHandle",
+                "value": "0x00000124"
+              },
+              {
+                "name": "DesiredAccess",
+                "value": "0x40100080"
+              },
+              {
+                "name": "FileName",
+                "value": "C:\\ProgramData\\KanigaraSync\\synchelper.exe"
+              },
+              {
+                "name": "CreateDisposition",
+                "value": "2"
+              },
+              {
+                "name": "ShareAccess",
+                "value": "0"
+              }
+            ],
+            "repeated": 0,
+            "id": 3
+          },
+          {
+            "timestamp": "2026-02-23 09:15:01,900",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "filesystem",
+            "api": "NtWriteFile",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "FileHandle",
+                "value": "0x00000124"
+              },
+              {
+                "name": "HandleName",
+                "value": "C:\\ProgramData\\KanigaraSync\\synchelper.exe"
+              },
+              {
+                "name": "Length",
+                "value": "9992"
+              }
+            ],
+            "repeated": 0,
+            "id": 4
+          },
+          {
+            "timestamp": "2026-02-23 09:15:02,200",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "registry",
+            "api": "RegOpenKeyExW",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "Registry",
+                "value": "0x80000001"
+              },
+              {
+                "name": "SubKey",
+                "value": "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+              },
+              {
+                "name": "Handle",
+                "value": "0x00000130"
+              },
+              {
+                "name": "FullName",
+                "value": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+              }
+            ],
+            "repeated": 0,
+            "id": 5
+          },
+          {
+            "timestamp": "2026-02-23 09:15:02,300",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "registry",
+            "api": "RegSetValueExW",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "Handle",
+                "value": "0x00000130"
+              },
+              {
+                "name": "ValueName",
+                "value": "SyncHelper"
+              },
+              {
+                "name": "Type",
+                "value": "1"
+              },
+              {
+                "name": "Buffer",
+                "value": "C:\\ProgramData\\KanigaraSync\\synchelper.exe /svc 17"
+              },
+              {
+                "name": "FullName",
+                "value": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SyncHelper"
+              }
+            ],
+            "repeated": 0,
+            "id": 6
+          },
+          {
+            "timestamp": "2026-02-23 09:15:02,500",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "process",
+            "api": "CreateProcessInternalW",
+            "status": true,
+            "return": "0x00000001",
+            "arguments": [
+              {
+                "name": "ApplicationName",
+                "value": ""
+              },
+              {
+                "name": "CommandLine",
+                "value": "\"C:\\ProgramData\\KanigaraSync\\synchelper.exe\" /svc 17"
+              },
+              {
+                "name": "CreationFlags",
+                "value": "0x00000000"
+              },
+              {
+                "name": "ProcessId",
+                "value": "3388"
+              },
+              {
+                "name": "ThreadId",
+                "value": "3392"
+              }
+            ],
+            "repeated": 0,
+            "id": 7
+          },
+          {
+            "timestamp": "2026-02-23 09:15:02,700",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "process",
+            "api": "NtTerminateProcess",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "ProcessHandle",
+                "value": "0x00000000"
+              },
+              {
+                "name": "ExitCode",
+                "value": "0x00000000"
+              }
+            ],
+            "repeated": 0,
+            "id": 8
+          },
+          {
+            "timestamp": "2026-02-23 09:15:02,800",
+            "thread_id": "2108",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "process",
+            "api": "NtTerminateProcess",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "ProcessHandle",
+                "value": "0xffffffffffffffff"
+              },
+              {
+                "name": "ExitCode",
+                "value": "0x00000000"
+              }
+            ],
+            "repeated": 0,
+            "id": 9
+          }
+        ],
+        "threads": [
+          "2108"
+        ],
+        "environ": {
+          "UserName": "analyst",
+          "ComputerName": "DESKTOP-LAB",
+          "WindowsPath": "C:\\Windows",
+          "CommandLine": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\sync-agent-found.exe\"",
+          "ProductName": "Windows 10 Pro",
+          "Bitness": "64-bit"
+        }
+      },
+      {
+        "process_id": 3388,
+        "process_name": "synchelper.exe",
+        "parent_id": 2104,
+        "module_path": "C:\\ProgramData\\KanigaraSync\\synchelper.exe",
+        "first_seen": "2026-02-23 09:15:02,600",
+        "calls": [
+          {
+            "timestamp": "2026-02-23 09:15:02,900",
+            "thread_id": "3392",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "registry",
+            "api": "RegQueryValueExW",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "Handle",
+                "value": "0x00000088"
+              },
+              {
+                "name": "ValueName",
+                "value": "ProductId"
+              },
+              {
+                "name": "FullName",
+                "value": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProductId"
+              }
+            ],
+            "repeated": 0,
+            "id": 0
+          },
+          {
+            "timestamp": "2026-02-23 09:15:03,000",
+            "thread_id": "3392",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "filesystem",
+            "api": "NtCreateFile",
+            "status": false,
+            "return": "0xc0000034",
+            "arguments": [
+              {
+                "name": "FileHandle",
+                "value": "0x00000000"
+              },
+              {
+                "name": "DesiredAccess",
+                "value": "0x80100080"
+              },
+              {
+                "name": "FileName",
+                "value": "C:\\ProgramData\\KanigaraSync\\settings.ini"
+              },
+              {
+                "name": "CreateDisposition",
+                "value": "1"
+              }
+            ],
+            "repeated": 0,
+            "id": 1
+          },
+          {
+            "timestamp": "2026-02-23 09:15:04,000",
+            "thread_id": "3420",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "network",
+            "api": "GetAddrInfoW",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "NodeName",
+                "value": "updates.kanigara.example"
+              },
+              {
+                "name": "ServiceName",
+                "value": "8443"
+              }
+            ],
+            "repeated": 0,
+            "id": 2
+          },
+          {
+            "timestamp": "2026-02-23 09:15:04,200",
+            "thread_id": "3420",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "network",
+            "api": "socket",
+            "status": true,
+            "return": "0x000001a4",
+            "arguments": [
+              {
+                "name": "af",
+                "value": "2"
+              },
+              {
+                "name": "type",
+                "value": "1"
+              },
+              {
+                "name": "protocol",
+                "value": "6"
+              },
+              {
+                "name": "socket",
+                "value": "0x000001a4"
+              }
+            ],
+            "repeated": 0,
+            "id": 3
+          },
+          {
+            "timestamp": "2026-02-23 09:15:04,300",
+            "thread_id": "3420",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "network",
+            "api": "connect",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "socket",
+                "value": "0x000001a4"
+              },
+              {
+                "name": "ip",
+                "value": "203.0.113.45"
+              },
+              {
+                "name": "port",
+                "value": "8443"
+              }
+            ],
+            "repeated": 0,
+            "id": 4
+          },
+          {
+            "timestamp": "2026-02-23 09:15:05,000",
+            "thread_id": "3392",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "system",
+            "api": "NtDelayExecution",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "Milliseconds",
+                "value": "60000"
+              },
+              {
+                "name": "Status",
+                "value": "Skipped"
+              }
+            ],
+            "repeated": 1,
+            "id": 5
+          },
+          {
+            "timestamp": "2026-02-23 09:16:06,000",
+            "thread_id": "3392",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "filesystem",
+            "api": "DeleteFileW",
+            "status": false,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "FileName",
+                "value": "C:\\ProgramData\\KanigaraSync\\sync.tmp"
+              }
+            ],
+            "repeated": 0,
+            "id": 6
+          }
+        ],
+        "threads": [
+          "3392",
+          "3420"
+        ],
+        "environ": {
+          "UserName": "analyst",
+          "ComputerName": "DESKTOP-LAB",
+          "WindowsPath": "C:\\Windows",
+          "CommandLine": "\"C:\\ProgramData\\KanigaraSync\\synchelper.exe\" /svc 17",
+          "ProductName": "Windows 10 Pro",
+          "Bitness": "64-bit"
+        }
+      },
+      {
+        "process_id": 912,
+        "process_name": "svchost.exe",
+        "parent_id": 640,
+        "module_path": "C:\\Windows\\System32\\svchost.exe",
+        "first_seen": "2026-02-23 09:15:31,000",
+        "calls": [
+          {
+            "timestamp": "2026-02-23 09:15:31,000",
+            "thread_id": "1000",
+            "caller": "0x00000000",
+            "parentcaller": "0x00000000",
+            "category": "network",
+            "api": "connect",
+            "status": true,
+            "return": "0x00000000",
+            "arguments": [
+              {
+                "name": "socket",
+                "value": "0x00000444"
+              },
+              {
+                "name": "ip",
+                "value": "198.51.100.123"
+              },
+              {
+                "name": "port",
+                "value": "123"
+              }
+            ],
+            "repeated": 0,
+            "id": 0
+          }
+        ],
+        "threads": [
+          "1000"
+        ],
+        "environ": {
+          "UserName": "LOCAL SERVICE",
+          "ComputerName": "DESKTOP-LAB",
+          "WindowsPath": "C:\\Windows",
+          "CommandLine": "\"C:\\Windows\\System32\\svchost.exe\"",
+          "ProductName": "Windows 10 Pro",
+          "Bitness": "64-bit"
+        }
+      }
+    ],
+    "anomaly": [],
+    "processtree": [
+      {
+        "name": "sync-agent-found.exe",
+        "pid": 2104,
+        "parent_id": 1532,
+        "module_path": "C:\\Users\\analyst\\AppData\\Local\\Temp\\sync-agent-found.exe",
+        "children": [
+          {
+            "name": "synchelper.exe",
+            "pid": 3388,
+            "parent_id": 2104,
+            "module_path": "C:\\ProgramData\\KanigaraSync\\synchelper.exe",
+            "children": [],
+            "threads": [
+              "3392",
+              "3420"
+            ],
+            "environ": {
+              "UserName": "analyst",
+              "ComputerName": "DESKTOP-LAB",
+              "WindowsPath": "C:\\Windows",
+              "CommandLine": "\"C:\\ProgramData\\KanigaraSync\\synchelper.exe\" /svc 17",
+              "ProductName": "Windows 10 Pro",
+              "Bitness": "64-bit"
+            }
+          }
+        ],
+        "threads": [
+          "2108"
+        ],
+        "environ": {
+          "UserName": "analyst",
+          "ComputerName": "DESKTOP-LAB",
+          "WindowsPath": "C:\\Windows",
+          "CommandLine": "\"C:\\Users\\analyst\\AppData\\Local\\Temp\\sync-agent-found.exe\"",
+          "ProductName": "Windows 10 Pro",
+          "Bitness": "64-bit"
+        }
+      },
+      {
+        "name": "svchost.exe",
+        "pid": 912,
+        "parent_id": 640,
+        "module_path": "C:\\Windows\\System32\\svchost.exe",
+        "children": [],
+        "threads": [
+          "1000"
+        ],
+        "environ": {
+          "UserName": "LOCAL SERVICE",
+          "ComputerName": "DESKTOP-LAB",
+          "WindowsPath": "C:\\Windows",
+          "CommandLine": "\"C:\\Windows\\System32\\svchost.exe\"",
+          "ProductName": "Windows 10 Pro",
+          "Bitness": "64-bit"
+        }
+      }
+    ],
+    "summary": {
+      "files": [
+        "C:\\ProgramData\\KanigaraSync",
+        "C:\\ProgramData\\KanigaraSync\\synchelper.exe",
+        "C:\\ProgramData\\KanigaraSync\\settings.ini",
+        "C:\\ProgramData\\KanigaraSync\\sync.tmp"
+      ],
+      "read_files": [
+        "C:\\ProgramData\\KanigaraSync\\settings.ini"
+      ],
+      "write_files": [
+        "C:\\ProgramData\\KanigaraSync\\synchelper.exe"
+      ],
+      "delete_files": [
+        "C:\\ProgramData\\KanigaraSync\\sync.tmp"
+      ],
+      "keys": [
+        "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SyncHelper",
+        "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProductId"
+      ],
+      "read_keys": [
+        "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProductId"
+      ],
+      "write_keys": [
+        "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SyncHelper"
+      ],
+      "delete_keys": [],
+      "executed_commands": [
+        "\"C:\\ProgramData\\KanigaraSync\\synchelper.exe\" /svc 17"
+      ],
+      "resolved_apis": [
+        "kernel32.dll.CreateFileW"
+      ],
+      "mutexes": [
+        "kanigara-sync"
+      ],
+      "created_services": [],
+      "started_services": []
+    },
+    "enhanced": [],
+    "encryptedbuffers": []
+  },
+  "network": {
+    "hosts": [
+      {
+        "ip": "203.0.113.45",
+        "country_name": "unknown",
+        "asn": "",
+        "asn_name": "",
+        "hostname": "updates.kanigara.example",
+        "inaddrarpa": "",
+        "ports": [
+          8443
+        ]
+      },
+      {
+        "ip": "198.51.100.123",
+        "country_name": "unknown",
+        "asn": "",
+        "asn_name": "",
+        "hostname": "",
+        "inaddrarpa": "",
+        "ports": [
+          123
+        ]
+      }
+    ],
+    "domains": [
+      {
+        "domain": "updates.kanigara.example",
+        "ip": "203.0.113.45"
+      }
+    ],
+    "tcp": [
+      {
+        "src": "10.0.2.15",
+        "sport": 49712,
+        "dst": "203.0.113.45",
+        "dport": 8443,
+        "offset": 0,
+        "time": 4.3
+      }
+    ],
+    "udp": [
+      {
+        "src": "10.0.2.15",
+        "sport": 123,
+        "dst": "198.51.100.123",
+        "dport": 123,
+        "offset": 0,
+        "time": 31.0
+      }
+    ],
+    "icmp": [],
+    "http": [
+      {
+        "count": 1,
+        "host": "updates.kanigara.example:8443",
+        "port": 8443,
+        "data": "GET /status HTTP/1.1\r\nHost: updates.kanigara.example:8443\r\nUser-Agent: KanigaraSync/4.2\r\n\r\n",
+        "uri": "http://updates.kanigara.example:8443/status",
+        "body": "",
+        "path": "/status",
+        "user-agent": "KanigaraSync/4.2",
+        "version": "1.1",
+        "method": "GET",
+        "first_seen": 1773216004.4
+      }
+    ],
+    "dns": [
+      {
+        "request": "updates.kanigara.example",
+        "type": "A",
+        "answers": [
+          {
+            "type": "A",
+            "data": "203.0.113.45"
+          }
+        ],
+        "first_seen": 1773216004.1
+      }
+    ],
+    "smtp": [],
+    "irc": [],
+    "dead_hosts": []
+  },
+  "dropped": [
+    {
+      "name": [
+        "synchelper.exe"
+      ],
+      "path": "/opt/CAPEv2/storage/analyses/17/files/8bb195a3046c46c8565ad71f3722e78bf45a79a8a4c0a49e505a5a3e1f77cbee",
+      "guest_paths": [
+        "C:\\ProgramData\\KanigaraSync\\synchelper.exe"
+      ],
+      "size": 9992,
+      "crc32": "9A6E6B51",
+      "md5": "29b0f466a3ecd5a9c16ae99a76b1cc51",
+      "sha1": "31f02118d92c4c216cbaeb3140da781602d9b038",
+      "sha256": "8bb195a3046c46c8565ad71f3722e78bf45a79a8a4c0a49e505a5a3e1f77cbee",
+      "sha512": "a22666ff8fe729fac535725eedc9e67f01e41308dc4049b973a1dbcb4d362fd477cd83bdaa67f3187f2b81b66d103e00ed90dd27682639f4b12b9261bdba68a6",
+      "type": "PE32+ executable (GUI) x86-64, for MS Windows",
+      "pid": 2104
+    },
+    {
+      "name": [
+        "sync.log"
+      ],
+      "path": "/opt/CAPEv2/storage/analyses/17/files/c27e3edb6f61c241a34b105f2e434e324f6bf9e5fe1d8539855d84df1ff4cb1d",
+      "guest_paths": [
+        "C:\\ProgramData\\KanigaraSync\\sync.log"
+      ],
+      "size": 9,
+      "crc32": "76192ADE",
+      "md5": "6c902974aa4fdf02bebda5054a8c9e6a",
+      "sha1": "697390c9b5a314d3cb40e0c1576468ab7d351cae",
+      "sha256": "c27e3edb6f61c241a34b105f2e434e324f6bf9e5fe1d8539855d84df1ff4cb1d",
+      "sha512": "d2b7dbaadd6549aa924f282086b9910acdb92b497bdffac597e3155c38a66a7d2bf3a312a40b2cc6007694a8b6de3b1ef076d026585129c52b059eb321cc1b62",
+      "type": "ASCII text",
+      "pid": 3388
+    }
+  ],
+  "signatures": [
+    {
+      "name": "persistence_autorun",
+      "description": "Installs itself for autorun at Windows startup",
+      "categories": [
+        "persistence"
+      ],
+      "severity": 3,
+      "weight": 1,
+      "confidence": 100,
+      "references": [],
+      "data": [
+        {
+          "key": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SyncHelper"
+        },
+        {
+          "type": "call",
+          "pid": 2104,
+          "cid": 6
+        }
+      ],
+      "new_data": [],
+      "alert": false,
+      "families": []
+    },
+    {
+      "name": "network_connection",
+      "description": "Makes a network connection",
+      "categories": [
+        "network"
+      ],
+      "severity": 1,
+      "weight": 1,
+      "confidence": 80,
+      "references": [],
+      "data": [
+        {
+          "type": "call",
+          "pid": 3388,
+          "cid": 4
+        }
+      ],
+      "new_data": [],
+      "alert": false,
+      "families": []
+    }
+  ],
+  "malscore": 4.6
+}

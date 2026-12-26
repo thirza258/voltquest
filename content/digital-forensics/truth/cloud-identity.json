@@ -1,0 +1,697 @@
+{
+ "id": "cloud-identity",
+ "version": 1,
+ "answers": {
+  "t-coverage": {
+   "kind": "text",
+   "accept": [
+    "sbh-imaging-share",
+    "arn:aws:s3:::sbh-imaging-share/",
+    "arn:aws:s3:::sbh-imaging-share"
+   ],
+   "why": "Reading or listing objects is a data event. The trail selects them for one bucket only, and server access logging is off everywhere. For sbh-genomics-raw no source could record a read."
+  },
+  "t-foreign": {
+   "kind": "text",
+   "accept": [
+    "210987654321",
+    "arn:aws:iam::210987654321:root"
+   ],
+   "why": "The number names an account. Who owns it is a question for AWS or for the partners of the group. The third policy of the day names the test account 999988887777 and belongs to the change ticket."
+  },
+  "t-count": {
+   "kind": "number",
+   "accept": [
+    "3"
+   ],
+   "why": "Four rows are three requests: the test on sbh-guard-test, the change of sbh-imaging-share, and the change of sbh-genomics-raw, which was delivered twice."
+  },
+  "t-key": {
+   "kind": "text",
+   "accept": [
+    "ASIAI44QH8DHBEXAMPLE"
+   ],
+   "why": "Both requests carry the same key ID, so one session made them. This value leads back to the request that created the session."
+  },
+  "t-role": {
+   "kind": "text",
+   "accept": [
+    "research-pipeline",
+    "arn:aws:iam::123456789012:role/research-pipeline"
+   ],
+   "why": "The build runs use the same role with session names such as run-2291. The caller of AssumeRole types the session name, and AWS does not compare it with any user."
+  },
+  "t-origin": {
+   "kind": "text",
+   "accept": [
+    "maya.sutanto@selatbiru.example",
+    "maya.sutanto",
+    "Maya Sutanto"
+   ],
+   "why": "AssumeRole at 12:54:47 returned the second key and was signed with the first one. AssumeRoleWithSAML at 12:49:36 returned the first key to maya.sutanto. The directory shows a sign-in of this account three seconds earlier."
+  },
+  "t-open": {
+   "kind": "time",
+   "accept": [
+    "2026-06-23T12:58:21Z"
+   ],
+   "why": "The record was delivered about 42 minutes after the request, in the file from 13:40 UTC, and carries the addendum DELIVERY_DELAY. eventTime says when the request was completed.",
+   "toleranceSeconds": 1
+  },
+  "t-closer": {
+   "kind": "text",
+   "accept": [
+    "policy-guard",
+    "arn:aws:iam::123456789012:role/policy-guard"
+   ],
+   "why": "The function from CHG-5587 did what it was built for. Its log names the eventID of the request that started it, so the order of the two events does not depend on any clock."
+  },
+  "t-skip": {
+   "kind": "choice",
+   "accept": [
+    "tag"
+   ],
+   "why": "The function was started and decided not to act. The ticket names this limit under Scope. It explains why one bucket was open for three minutes and the other one for a night."
+  },
+  "t-closed": {
+   "kind": "time",
+   "accept": [
+    "2026-06-24T02:14:36Z"
+   ],
+   "why": "From 12:59:02 UTC on 23 June to 02:14:36 UTC on 24 June are 13 hours, 15 minutes and 34 seconds.",
+   "toleranceSeconds": 1
+  },
+  "t-address": {
+   "kind": "choice",
+   "accept": [
+    "shared"
+   ],
+   "why": "About 1,900 devices a day share the address, guests included. Maya's normal work comes from it as well. An address like this can support a link, but it cannot create one."
+  }
+ },
+ "claims": {
+  "c-galih": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-001#L32",
+    "EV-001#L29",
+    "EV-001#L43",
+    "EV-001#L34"
+   ],
+   "why": "The requests were signed with a key that AWS issued to a session of maya.sutanto. The name galih.pranoto is only the session name, a text that the caller typed. Galih's own sessions use the role BuildEngineer, the full address as session name and other keys.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-chain": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-002#L4",
+    "EV-001#L29",
+    "EV-001#L32"
+   ],
+   "why": "Two issued key IDs connect the change with AssumeRole and with AssumeRoleWithSAML. The SAML record names the account, and the directory log shows its sign-in three seconds earlier.",
+   "confidence": [
+    "high"
+   ]
+  },
+  "c-person": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-002#L4",
+    "EV-001#L29"
+   ],
+   "why": "The records show an account and not a person. The sign-in came from an unregistered Linux device, while Maya's usual device is a registered Windows laptop, and the second factor was not asked for again. A stolen browser session fits, and so does a second computer of Maya's.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "c-cover": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-001#L38",
+    "EV-006#L4",
+    "EV-004"
+   ],
+   "why": "The function policy-guard deleted the policy automatically. Its log names the outside account and the eventID that started it. The ticket describes exactly this behaviour.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-late": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-001#L43",
+    "EV-001#L38",
+    "EV-006#L4"
+   ],
+   "why": "13:40 is the delivery time in the name of the log file. The request was completed at 12:58:21, before the deletion at 13:01:07. No other request opened this bucket.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-imaging": {
+   "classification": "supported",
+   "refs": [
+    "EV-003#L1",
+    "EV-001#L40",
+    "EV-001#L38"
+   ],
+   "why": "The trail records object access for this bucket, and downloads by staff on the same day are in it. The foreign account has one listing of object names and no GetObject. A missing record supports this statement. It does not prove it, because CloudTrail does not guarantee delivery.",
+   "confidence": [
+    "medium",
+    "low"
+   ]
+  },
+  "c-genomics": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-003#L1",
+    "EV-001#L34",
+    "EV-001#L47",
+    "EV-003#L3"
+   ],
+   "why": "The bucket was open for more than thirteen hours. The trail selects no data events for it, and server access logging is off. The logs would look the same with and without a download.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "c-length": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-001#L34",
+    "EV-001#L47"
+   ],
+   "why": "The policy was written at 12:59:02 UTC on 23 June and deleted at 02:14:36 UTC on 24 June. Between the two no other request changed it.",
+   "confidence": [
+    "high"
+   ]
+  }
+ },
+ "keyEvidence": [
+  {
+   "ref": "EV-001#L32",
+   "label": "AssumeRole with the session name galih.pranoto",
+   "why": "Shows who really asked for the role, and which key was issued for it."
+  },
+  {
+   "ref": "EV-001#L29",
+   "label": "AssumeRoleWithSAML for maya.sutanto",
+   "why": "Origin of the first key of the chain."
+  },
+  {
+   "ref": "EV-002#L4",
+   "label": "Directory sign-in from an unregistered device",
+   "why": "The only record of how the session began, and of what differs from the usual sign-ins of this account."
+  },
+  {
+   "ref": "EV-001#L43",
+   "label": "Late record: policy written on sbh-imaging-share",
+   "why": "The change itself, with the foreign account and the real time of the request."
+  },
+  {
+   "ref": "EV-001#L34",
+   "label": "Policy written on sbh-genomics-raw",
+   "why": "The change that stayed for a night.",
+   "also": [
+    "EV-001#L41"
+   ]
+  },
+  {
+   "ref": "EV-001#L38",
+   "label": "Policy deleted by policy-guard",
+   "why": "The event that looks like covering tracks and is the automatic correction.",
+   "also": [
+    "EV-006#L4"
+   ]
+  },
+  {
+   "ref": "EV-003#L1",
+   "label": "Event selectors of the trail",
+   "why": "Decides for which bucket silence in the log has a meaning."
+  },
+  {
+   "ref": "EV-006#L5",
+   "label": "policy-guard did not check sbh-genomics-raw",
+   "why": "Explains why one bucket was closed and the other one stayed open."
+  }
+ ],
+ "acceptable": [
+  "EV-001#L30",
+  "EV-001#L31",
+  "EV-001#L32",
+  "EV-001#L33",
+  "EV-001#L34",
+  "EV-001#L41",
+  "EV-001#L35",
+  "EV-001#L36",
+  "EV-001#L38",
+  "EV-001#L39",
+  "EV-001#L42",
+  "EV-001#L43",
+  "EV-001#L40",
+  "EV-001#L18",
+  "EV-001#L47",
+  "EV-001#L1",
+  "EV-001#L5",
+  "EV-001#L6",
+  "EV-001#L7",
+  "EV-001#L12",
+  "EV-001#L14",
+  "EV-001#L15",
+  "EV-001#L16",
+  "EV-001#L17",
+  "EV-001#L18",
+  "EV-001#L19",
+  "EV-001#L20",
+  "EV-001#L21",
+  "EV-001#L22",
+  "EV-001#L27",
+  "EV-001#L29",
+  "EV-001#L35",
+  "EV-001#L36",
+  "EV-001#L37",
+  "EV-001#L38",
+  "EV-001#L39",
+  "EV-001#L44",
+  "EV-001#L45",
+  "EV-001#L46",
+  "EV-001#L47",
+  "EV-001#L48",
+  "EV-001#L49",
+  "EV-004",
+  "EV-005",
+  "EV-006",
+  "EV-003",
+  "EV-002"
+ ],
+ "timeline": [
+  {
+   "ref": "EV-002#L4",
+   "utc": "2026-06-23T12:49:33Z",
+   "label": "Sign-in of maya.sutanto from an unregistered device",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-001#L29",
+   "utc": "2026-06-23T12:49:36Z",
+   "label": "First temporary key issued to maya.sutanto",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-001#L32",
+   "utc": "2026-06-23T12:54:47Z",
+   "label": "Role research-pipeline assumed with the session name galih.pranoto",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-001#L43",
+   "utc": "2026-06-23T12:58:21Z",
+   "label": "sbh-imaging-share opened to the foreign account",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-001#L34",
+   "utc": "2026-06-23T12:59:02Z",
+   "label": "sbh-genomics-raw opened to the foreign account",
+   "why": "",
+   "toleranceSeconds": 1,
+   "also": [
+    "EV-001#L41"
+   ]
+  },
+  {
+   "ref": "EV-001#L40",
+   "utc": "2026-06-23T12:59:48Z",
+   "label": "Foreign account lists the objects of sbh-imaging-share",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-001#L38",
+   "utc": "2026-06-23T13:01:07Z",
+   "label": "policy-guard deletes the policy of sbh-imaging-share",
+   "why": "",
+   "toleranceSeconds": 1,
+   "also": [
+    "EV-006#L4"
+   ]
+  },
+  {
+   "ref": "EV-001#L47",
+   "utc": "2026-06-24T02:14:36Z",
+   "label": "Cloud team deletes the policy of sbh-genomics-raw",
+   "why": "",
+   "toleranceSeconds": 1
+  }
+ ],
+ "procedures": [
+  {
+   "label": "Audit trail examined",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-001"
+  },
+  {
+   "label": "Records counted by a field, so that duplicates show",
+   "ops": [
+    "records.count"
+   ],
+   "ref": "EV-001"
+  },
+  {
+   "label": "Directory sign-ins compared",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-002"
+  },
+  {
+   "label": "Logging settings checked",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-003"
+  },
+  {
+   "label": "Log of the function used as a second source",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-006"
+  },
+  {
+   "label": "Sources merged on one timeline",
+   "ops": [
+    "timeline.collect"
+   ]
+  }
+ ],
+ "clocks": [],
+ "proofs": [
+  {
+   "label": "task t-coverage",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "kind=trail"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "eventSelectors.0.DataResources.0.Values"
+   ],
+   "equals": "arn:aws:s3:::sbh-imaging-share/"
+  },
+  {
+   "label": "task t-foreign",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=PutBucketPolicy bucketName=sbh-imaging-share"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "requestParameters.bucketPolicy.Statement.0.Principal.AWS"
+   ],
+   "equals": "arn:aws:iam::210987654321:root"
+  },
+  {
+   "label": "task t-count",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-001",
+    "field": "eventID",
+    "query": "eventName=PutBucketPolicy"
+   },
+   "select": [
+    "length"
+   ],
+   "equals": 3
+  },
+  {
+   "label": "task t-key",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=PutBucketPolicy bucketName=sbh-genomics-raw"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.accessKeyId"
+   ],
+   "equals": "ASIAI44QH8DHBEXAMPLE"
+  },
+  {
+   "label": "task t-role",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=PutBucketPolicy bucketName=sbh-genomics-raw"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.sessionContext.sessionIssuer.userName"
+   ],
+   "equals": "research-pipeline"
+  },
+  {
+   "label": "task t-origin",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=AssumeRoleWithSAML accessKeyId=ASIAIOSFODNN7EXAMPLE"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.userName"
+   ],
+   "equals": "maya.sutanto@selatbiru.example"
+  },
+  {
+   "label": "task t-open",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=PutBucketPolicy bucketName=sbh-imaging-share"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-06-23T12:58:21Z"
+  },
+  {
+   "label": "task t-closer",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=DeleteBucketPolicy bucketName=sbh-imaging-share"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.sessionContext.sessionIssuer.userName"
+   ],
+   "equals": "policy-guard"
+  },
+  {
+   "label": "task t-skip",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "bucket=sbh-genomics-raw"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "reason"
+   ],
+   "equals": "tag data-class not set"
+  },
+  {
+   "label": "task t-closed",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=DeleteBucketPolicy bucketName=sbh-genomics-raw"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-06-24T02:14:36Z"
+  },
+  {
+   "label": "task t-address",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "address=203.0.113.50"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "used_by"
+   ],
+   "equals": "staff Wi-Fi, guest Wi-Fi and library"
+  },
+  {
+   "label": "rows of PutBucketPolicy for sbh-imaging-share",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=PutBucketPolicy bucketName=sbh-imaging-share"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "rows of PutBucketPolicy for sbh-genomics-raw",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=PutBucketPolicy bucketName=sbh-genomics-raw"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 2
+  },
+  {
+   "label": "rows of PutBucketPolicy for sbh-guard-test",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=PutBucketPolicy bucketName=sbh-guard-test"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "one session was created with the second key",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=AssumeRole accessKeyId=ASIAI44QH8DHBEXAMPLE"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "the caller of AssumeRole used the first key",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=AssumeRole accessKeyId=ASIAI44QH8DHBEXAMPLE"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.accessKeyId"
+   ],
+   "equals": "ASIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "label": "no download by the foreign account",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=GetObject accountId=210987654321"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 0
+  },
+  {
+   "label": "one listing by the foreign account",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=ListObjects accountId=210987654321"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "downloads by staff are recorded",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "eventName=GetObject"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 4
+  },
+  {
+   "label": "the function names the request that started it",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "bucket=sbh-imaging-share level=WARN"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "triggerEventID"
+   ],
+   "equals": "ab56d551-a18c-5920-ab93-c69b0705d483"
+  },
+  {
+   "label": "the evening sign-in has no registered device",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "rows",
+    "id=L4",
+    "cells",
+    "deviceDetail.displayName"
+   ],
+   "equals": ""
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": "At 12:49:33 UTC on 23 June the directory account maya.sutanto signed in from an unregistered Linux device. The session received a temporary key and assumed the role research-pipeline at 12:54:47 with the session name galih.pranoto. The second key opened sbh-imaging-share at 12:58:21 and sbh-genomics-raw at 12:59:02 to the account 210987654321. The function policy-guard, deployed by Galih the same day, deleted the first policy at 13:01:07. It skipped the second bucket because its tag was missing, so this bucket stayed open until 02:14:36 UTC on 24 June. The trail records object access for sbh-imaging-share only: one listing and no download. Whether data left sbh-genomics-raw cannot be answered."
+}

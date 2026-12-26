@@ -1,0 +1,180 @@
+{
+ "about": "What the readers of formats/windows.js and other tools say about files that our writers did not make. The files come from public test collections. They hold names and addresses of real computers, so they are not part of this repository. The digest of a group is the SHA-256 of the sorted SHA-256 values of its files, one per line, in hex.",
+ "date": "2026-12-25",
+ "groups": [
+  {
+   "name": "Event logs",
+   "source": "github.com/omerbenamram/evtx (samples), github.com/williballenthin/python-evtx (tests/data), dissect.eventlog 3.11 (tests)",
+   "files": 37,
+   "digest": "060d53f7c3449b81fcb8ae18f755d9652acaca9e6647917493ed3a1978033f85",
+   "results": {
+    "evtx 0.18.0": {
+     "logs": 36,
+     "records with the same content": 19571,
+     "records with a known difference": {
+      "characters XML does not allow": 6,
+      "true values other than 1": 97
+     },
+     "listed here as recovered": 21,
+     "half written records": 5
+    },
+    "libevtx 20260705": {
+     "logs": 36,
+     "records with the same content": 18589,
+     "records with a known difference": {
+      "negative Int32 or Int8": 23,
+      "empty or missing elements": 75,
+      "white space at the ends": 1,
+      "pointer or size values": 419
+     },
+     "records the tool cannot read": 26,
+     "XML that no parser reads": 396
+    },
+    "Windows (XML rendered by the service itself)": {
+     "logs": 23,
+     "records with the same content": 382,
+     "records with a known difference": {
+      "characters XML does not allow": 1
+     }
+    }
+   },
+   "notes": [
+    "true values other than 1: evtx prints the number; Windows, libevtx and this reader print true.",
+    "characters XML does not allow: evtx and Windows print _, this reader prints U+FFFD.",
+    "pointer or size values: libevtx prints values of the type size_t as 0x0.",
+    "negative Int32 or Int8: libevtx prints another number; evtx and Windows agree with this reader.",
+    "empty or missing elements, XML that no parser reads: libevtx writes values that contain markup without escaping them. In two records it leaves out the element RenderingInfo.",
+    "white space at the ends: libevtx leaves out a value that is only a line break.",
+    "half written records: in copies of logs that were in use, the end of a record is still filled with zero bytes. evtx lists such a record, libevtx does not, this reader lists it as damaged.",
+    "listed here as recovered: one chunk mixes newer and older records. The older ones behind the newest record have lower numbers, so this reader counts them as left over.",
+    "windows__types.evtx holds one value of every type and many impossible ones. Same content: 103 of 138 records as Windows, 108 as evtx, 92 as libevtx. The rest is the format of numbers, impossible times and times after the year 9999, text in the code page of the computer, which a log does not state, and a byte order mark at the start of a text, which this reader leaves out."
+   ]
+  },
+  {
+   "name": "Shortcuts",
+   "source": "github.com/EricZimmerman/Lnk (TestFiles), dissect.shellitem 3.13 (tests)",
+   "files": 226,
+   "digest": "a683603b0449e0047680c92046fdc2a1ddc37acdedfb04c0c3e9e84d730879ec",
+   "results": {
+    "liblnk 20260525 with libfwsi 20260522": {
+     "files read by both": 224,
+     "files refused by both": 2,
+     "equal values": {
+      "target times (created, accessed, modified)": 224,
+      "local path": 224,
+      "network path": 5,
+      "volume serial number, type and label": 97,
+      "tracker data": 99,
+      "item list": 158,
+      "file entries in item lists, with their times and file references": 382
+     }
+    }
+   },
+   "notes": [
+    "Every compared value is the same."
+   ]
+  },
+  {
+   "name": "Prefetch files",
+   "source": "github.com/EricZimmerman/Prefetch (TestFiles)",
+   "files": 55,
+   "digest": "fd22b01822e700218ffc3d89a6ab6f01ce60e8ec783a653a404bdca5a5c9fffb",
+   "results": {
+    "libscca 20260527": {
+     "files read by both": 54,
+     "files refused by both": 1,
+     "versions": {
+      "17": 12,
+      "23": 13,
+      "26": 23,
+      "30": 6
+     },
+     "equal values": {
+      "name, hash, run count, run times": 54,
+      "file names": 54,
+      "volumes": 54,
+      "file references": 42
+     },
+     "program path found by its hash": 46
+    }
+   },
+   "notes": [
+    "Version 30 files are compressed (MAM). Both tools expand them.",
+    "Where the path was not confirmed, the reader says so: such programs run with a hash over their command line or from a package."
+   ]
+  },
+  {
+   "name": "Jump lists",
+   "source": "github.com/EricZimmerman/JumpList (TestFiles), dtformats 20180527 (test files)",
+   "files": 9,
+   "digest": "f048d9f625777f4108a874f613fa928565dfcf3084823a6543021fc8ab0aabe9",
+   "results": {
+    "olefile 0.47 and libolecf 20260526": {
+     "equal streams": 39
+    },
+    "dtformats 20180527": {
+     "equal DestList entries": 31
+    }
+   },
+   "notes": [
+    "One of the files is a custom list with 9 entries. It was read completely, but not compared entry by entry."
+   ]
+  },
+  {
+   "name": "Registry hive of a computer",
+   "source": "dissect.regf 3.14 (tests), a SYSTEM hive",
+   "files": 1,
+   "digest": "82554dd8bef8a8d7cd9961d172c956ddb18421240807388bc841db0c52338e2e",
+   "results": {
+    "libregf 20260526": {
+     "keys with the same time, subkeys and value names": 33317,
+     "values with the same type": 74454,
+     "values with the same data": 73895,
+     "values with a known difference": {
+      "data of 1 to 3 bytes": 546,
+      "text that holds more than one NUL": 13,
+      "numbers of 2^31 and more": 475
+     }
+    },
+    "python-registry 1.3.1": {
+     "keys with the same time and subkeys": 33317,
+     "values with the same name": 74454,
+     "values with the same data": 70836,
+     "values with a known difference": {
+      "data of up to 4 bytes": 3618
+     }
+    },
+    "yarp 1.0.33": {
+     "keys with the same time": 33317,
+     "values with the same type and data": 74454,
+     "deleted keys found by both": 2,
+     "deleted values found by both": 5
+    }
+   },
+   "notes": [
+    "libregf returns the wrong end of data shorter than 4 bytes, cuts text at the first NUL or drops a second one, and prints large DWORD values as negative numbers.",
+    "python-registry returns 4 bytes for shorter data, and no data or the type field for lists and device properties of up to 4 bytes.",
+    "yarp gives the same data as this reader for every value of the hive."
+   ]
+  },
+  {
+   "name": "Damaged and unusual hives",
+   "source": "github.com/msuhanov/yarp 1.0.33 (hives_for_tests)",
+   "files": 58,
+   "digest": "bb4059bb0674d037632c1a3bacec644345fdba5188ec8590c7e6f2936c42def2",
+   "results": {
+    "yarp 1.0.33": {
+     "same keys and values": 44,
+     "of these, same deleted keys and values": 39,
+     "refused by both": 5,
+     "refused by yarp, read here": 9,
+     "of these, with a warning about the damage": 6
+    }
+   },
+   "notes": [
+    "yarp finds more deleted keys in 5 hives, because it also searches cells that are marked as in use although nothing refers to them.",
+    "This reader gives no warning for subkeys in the wrong order, for two subkeys with the same name and for a key that names another parent. yarp refuses such hives."
+   ]
+  }
+ ]
+}

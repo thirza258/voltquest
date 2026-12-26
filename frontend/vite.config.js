@@ -6,6 +6,8 @@ import { sitemapPlugin } from './vite-sitemap.js'
 import { courseCatalogPlugin } from './courseCatalog.js'
 import { localeChunkName, localeCorePlugin } from './vite-locales.js'
 import { routeMetadataStrings } from './vite-prerender.js'
+import { forensicsChunkName, forensicsPlugin } from './vite-forensics.js'
+import { pyodidePlugin } from './vite-pyodide.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const contentDir = path.resolve(here, '../content')
@@ -14,6 +16,10 @@ export default defineConfig({
   plugins: [
     react(),
     courseCatalogPlugin({ contentDir }),
+    // `virtual:vq-forensics`: the forensics academy index, with one lazy chunk per course.
+    forensicsPlugin({ contentDir }),
+    // `/pyodide/<version>/`: CPython for the forensic Python lab, served from this site and loaded on demand.
+    pyodidePlugin({ root: here }),
     sitemapPlugin({ contentDir }),
     // `locales/<locale>.json?core`: the part of each dictionary the first paint needs (vite-locales.js).
     localeCorePlugin({ srcDir: path.resolve(here, 'src'), extraKeys: () => routeMetadataStrings(contentDir) }),
@@ -47,6 +53,8 @@ export default defineConfig({
           if (id.includes('vite/preload-helper') || id.includes('commonjsHelpers')) return 'vendor'
           const locale = localeChunkName(id)
           if (locale) return locale
+          const forensics = forensicsChunkName(id)
+          if (forensics) return forensics
           if (id.includes('node_modules/monaco-editor') || id.includes('node_modules/@monaco-editor')) return 'monaco'
           if (id.includes('node_modules/blockly')) return 'blockly'
           if (id.includes('node_modules/three/')) return 'three'
@@ -57,6 +65,7 @@ export default defineConfig({
           if (id.includes('/src/engine/labeling/')) return 'labeling-model'
           if (id.includes('/src/engine/cybersecurity/')) return 'cybersecurity-model'
           if (id.includes('/src/engine/cryptography/')) return 'cryptography-model'
+          if (id.includes('/src/engine/forensics/')) return 'forensics-model'
           if (id.includes('node_modules/@noble/')) return 'noble-crypto'
           if (id.includes('/src/engine/')) return 'engine'
           if (id.includes('node_modules/react') || id.includes('node_modules/scheduler') || id.includes('node_modules/zustand') || id.includes('node_modules/react-router')) return 'vendor'

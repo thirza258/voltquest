@@ -1,0 +1,2326 @@
+{
+ "note": "Synthetic teaching data: devices, builds and servers are fictional, and the images contain no working code.",
+ "tools": {
+  "esptool": "5.7.0",
+  "esp_idf_nvs_partition_gen": "0.4.0",
+  "nvs_tool.py (parser and integrity check)": "ESP-IDF v5.3.1",
+  "gen_esp32part.py": "1.3 (ESP-IDF v5.3.1)",
+  "littlefs-python": "0.19.2 (littlefs 2.11, disk version 2.1)",
+  "mkenvimage, image.c and env/common.c": "U-Boot v2024.01, compiled for this check",
+  "file": "5.41",
+  "bsdcpio": "bsdcpio 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8 "
+ },
+ "crosscheck": {
+  "image layouts equal to esptool's": 30,
+  "nvs": {
+   "lists with equal values in our file and the generator's": 300,
+   "of these byte for byte equal": 290,
+   "of these equal with the generator's own page rules": 10,
+   "histories read alike by nvs_tool, without complaints": 100
+  },
+  "LittleFS volumes read and continued by the library": 100,
+  "environments equal to mkenvimage's": 40
+ },
+ "redundant environments (flags, flags, copy U-Boot takes)": [
+  [
+   1,
+   2,
+   2
+  ],
+  [
+   2,
+   1,
+   1
+  ],
+  [
+   255,
+   0,
+   2
+  ],
+  [
+   0,
+   255,
+   1
+  ],
+  [
+   7,
+   7,
+   1
+  ],
+  [
+   254,
+   255,
+   2
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   200,
+   2
+  ]
+ ],
+ "samples": {
+  "own-flash.bin": {
+   "file": "own-flash.bin.gz",
+   "size": 2097152,
+   "sha256": "aae4fc790e7f6c199e82f867145b8b9ed3f42711edee1233eec628bf8cf0c3c8",
+   "readings": {
+    "gen_esp32part.py": [
+     {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 20480
+     },
+     {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "size": 8192
+     },
+     {
+      "name": "ota_0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "size": 786432
+     },
+     {
+      "name": "ota_1",
+      "type": 0,
+      "subtype": 17,
+      "offset": 851968,
+      "size": 786432
+     },
+     {
+      "name": "storage",
+      "type": 1,
+      "subtype": 131,
+      "offset": 1638400,
+      "size": 196608
+     },
+     {
+      "name": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": 2031616,
+      "size": 65536
+     }
+    ],
+    "esptool": {
+     "/ota_0": {
+      "chip": "ESP32",
+      "size": "118640 bytes",
+      "entry": "0x400811e8",
+      "flash": "2MB",
+      "speed": "40m",
+      "mode": "DIO",
+      "oldest": "v0.0, (legacy min_rev = 0)",
+      "newest": "v3.99",
+      "checksum": "0x2e (valid)",
+      "sha256": "66584e5970a419788dd44d5ec20fd0c6260fa61aa8f242a9b80b12fbe249046b (valid)",
+      "project": "greenhouse-node",
+      "version": "1.4.2",
+      "compiled": "Feb 10 2026 09:12:33",
+      "elf": "0a3a27ee2a06eea33fe14f14b7a526c44f8c92fbe2cab762fbf24372858b1943",
+      "idf": "v5.3.1",
+      "secure": "0",
+      "segments": [
+       {
+        "size": 12800,
+        "address": 1061158944,
+        "header": 24,
+        "memory": [
+         "DROM"
+        ]
+       },
+       {
+        "size": 2304,
+        "address": 1073414144,
+        "header": 12832,
+        "memory": [
+         "BYTE_ACCESSIBLE",
+         "DRAM"
+        ]
+       },
+       {
+        "size": 1028,
+        "address": 1074266112,
+        "header": 15144,
+        "memory": [
+         "IRAM"
+        ]
+       },
+       {
+        "size": 49372,
+        "address": 1074267140,
+        "header": 16180,
+        "memory": [
+         "IRAM"
+        ]
+       },
+       {
+        "size": 49152,
+        "address": 1074593824,
+        "header": 65560,
+        "memory": [
+         "IROM"
+        ]
+       },
+       {
+        "size": 3876,
+        "address": 1074316512,
+        "header": 114720,
+        "memory": [
+         "IRAM"
+        ]
+       }
+      ]
+     },
+     "/ota_1": {
+      "chip": "ESP32",
+      "size": "118640 bytes",
+      "entry": "0x400811e8",
+      "flash": "2MB",
+      "speed": "40m",
+      "mode": "DIO",
+      "oldest": "v0.0, (legacy min_rev = 0)",
+      "newest": "v3.99",
+      "checksum": "0x91 (valid)",
+      "sha256": "84a76c738d2fddd9a9c8722ec075ee64562bd8e1969b4acf0ccad7501e9ef8e0 (valid)",
+      "project": "greenhouse-node",
+      "version": "1.5.0",
+      "compiled": "Mar  1 2026 15:40:02",
+      "elf": "f72ed1f7a1798621f1fa26af9f53a5ba7d8a19d0d3c259de69e2ef90ae70e3a8",
+      "idf": "v5.3.1",
+      "secure": "0",
+      "segments": [
+       {
+        "size": 12800,
+        "address": 1061158944,
+        "header": 24,
+        "memory": [
+         "DROM"
+        ]
+       },
+       {
+        "size": 2304,
+        "address": 1073414144,
+        "header": 12832,
+        "memory": [
+         "BYTE_ACCESSIBLE",
+         "DRAM"
+        ]
+       },
+       {
+        "size": 1028,
+        "address": 1074266112,
+        "header": 15144,
+        "memory": [
+         "IRAM"
+        ]
+       },
+       {
+        "size": 49372,
+        "address": 1074267140,
+        "header": 16180,
+        "memory": [
+         "IRAM"
+        ]
+       },
+       {
+        "size": 49152,
+        "address": 1074593824,
+        "header": 65560,
+        "memory": [
+         "IROM"
+        ]
+       },
+       {
+        "size": 3876,
+        "address": 1074316512,
+        "header": 114720,
+        "memory": [
+         "IRAM"
+        ]
+       }
+      ]
+     },
+     "/$Bootloader": {
+      "chip": "ESP32",
+      "size": "24880 bytes",
+      "entry": "0x40080640",
+      "flash": "2MB",
+      "speed": "40m",
+      "mode": "DIO",
+      "oldest": "v0.0, (legacy min_rev = 0)",
+      "newest": "v3.99",
+      "checksum": "0x4b (valid)",
+      "sha256": "ea2e9f8d78d823ac1092b44fc58927a948160773a65b61bb3937258429723fee (valid)",
+      "compiled": "Feb 10 2026 09:12:33",
+      "idf": "v5.3.1",
+      "segments": [
+       {
+        "size": 6364,
+        "address": 1073676336,
+        "header": 24,
+        "memory": [
+         "BYTE_ACCESSIBLE",
+         "DRAM",
+         "DIRAM_DRAM"
+        ]
+       },
+       {
+        "size": 15360,
+        "address": 1074233344,
+        "header": 6396,
+        "memory": [
+         "CACHE_APP"
+        ]
+       },
+       {
+        "size": 3072,
+        "address": 1074267136,
+        "header": 21764,
+        "memory": [
+         "IRAM"
+        ]
+       }
+      ]
+     },
+     "/$Unreferenced-2": {
+      "chip": "ESP32",
+      "size": "89968 bytes",
+      "entry": "0x400811e8",
+      "flash": "2MB",
+      "speed": "40m",
+      "mode": "DIO",
+      "oldest": "v0.0, (legacy min_rev = 0)",
+      "newest": "v3.99",
+      "checksum": "0x54 (valid)",
+      "sha256": "84b1b52a96941716ce24598f207fb3d83b7c0343d3323d9804c6d718b1d8f3ac (valid)",
+      "project": "greenhouse-node",
+      "version": "1.3.0",
+      "compiled": "Jan 20 2026 10:02:11",
+      "elf": "19df54a91e4dba95d6da8cb1203c1df4cfbadc8b6aab1ca1fcf006fa61eb3a5c",
+      "idf": "v5.3.1",
+      "secure": "0",
+      "segments": [
+       {
+        "size": 12800,
+        "address": 1061158944,
+        "header": 24,
+        "memory": [
+         "DROM"
+        ]
+       },
+       {
+        "size": 2304,
+        "address": 1073414144,
+        "header": 12832,
+        "memory": [
+         "BYTE_ACCESSIBLE",
+         "DRAM"
+        ]
+       },
+       {
+        "size": 1028,
+        "address": 1074266112,
+        "header": 15144,
+        "memory": [
+         "IRAM"
+        ]
+       },
+       {
+        "size": 49372,
+        "address": 1074267140,
+        "header": 16180,
+        "memory": [
+         "IRAM"
+        ]
+       },
+       {
+        "size": 20480,
+        "address": 1074593824,
+        "header": 65560,
+        "memory": [
+         "IROM"
+        ]
+       },
+       {
+        "size": 3876,
+        "address": 1074316512,
+        "header": 86048,
+        "memory": [
+         "IRAM"
+        ]
+       }
+      ]
+     }
+    },
+    "nvs_tool.py": {
+     "/nvs": [
+      [
+       0,
+       0,
+       "written",
+       0,
+       "config",
+       "namespace",
+       1
+      ],
+      [
+       0,
+       1,
+       "erased",
+       1,
+       "server",
+       "string",
+       "broker.greenhouse.example"
+      ],
+      [
+       0,
+       3,
+       "erased",
+       1,
+       "interval",
+       "u16",
+       600
+      ],
+      [
+       0,
+       4,
+       "written",
+       1,
+       "site",
+       "string",
+       "Greenhouse 2"
+      ],
+      [
+       0,
+       6,
+       "written",
+       0,
+       "cal",
+       "namespace",
+       2
+      ],
+      [
+       0,
+       7,
+       "written",
+       2,
+       "ph",
+       "blob data",
+       "4dbdc2b2b62cb00749785bc84202236dbc3777d74660611b8e58812f0cfde6c3"
+      ],
+      [
+       0,
+       10,
+       "written",
+       2,
+       "ph",
+       "blob",
+       48
+      ],
+      [
+       0,
+       11,
+       "written",
+       2,
+       "offset",
+       "i16",
+       -120
+      ],
+      [
+       0,
+       12,
+       "erased",
+       1,
+       "debug",
+       "u8",
+       1
+      ],
+      [
+       0,
+       13,
+       "written",
+       1,
+       "interval",
+       "u16",
+       60
+      ],
+      [
+       0,
+       14,
+       "written",
+       1,
+       "server",
+       "string",
+       "collector.metrics.invalid"
+      ],
+      [
+       0,
+       16,
+       "written",
+       0,
+       "stats",
+       "namespace",
+       3
+      ],
+      [
+       0,
+       17,
+       "written",
+       3,
+       "uptime",
+       "u64",
+       "1152921504606846977"
+      ]
+     ],
+     "/$Unreferenced-1": [
+      [
+       0,
+       0,
+       "written",
+       0,
+       "config",
+       "namespace",
+       1
+      ],
+      [
+       0,
+       1,
+       "written",
+       1,
+       "server",
+       "string",
+       "test.greenhouse.example"
+      ],
+      [
+       0,
+       3,
+       "written",
+       1,
+       "interval",
+       "u16",
+       5
+      ]
+     ]
+    },
+    "littlefs": {
+     "/storage": {
+      "files": {
+       "/config.json": [
+        79,
+        "fe1a6ce742179375cede5b7757789073880ba9e602c0ddef13222e235f17bffa",
+        1772499720
+       ],
+       "/logs/telemetry.csv": [
+        7566,
+        "2ee67a09c8513fee809c05d4d1bcb364e7fb1c8cc1534522810b9a172e413d13",
+        1772562000
+       ],
+       "/untimed.bin": [
+        256,
+        "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+        null
+       ],
+       "/www/empty.txt": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        1770690665
+       ],
+       "/www/index.html": [
+        1163,
+        "2f1ed4de0628edfbe2f2f8dfcb44fe3d93dc61d54938ac5e97e945d626b7d6a8",
+        1770690660
+       ]
+      },
+      "folders": [
+       "/logs",
+       "/notes",
+       "/www"
+      ]
+     }
+    }
+   }
+  },
+  "esptool-c3.bin": {
+   "file": "esptool-c3.bin.gz",
+   "size": 74608,
+   "sha256": "f3085b5b207895705b56cdb82eeb5023a44e4c62e1afdf2f4666c4c04b4e7258",
+   "readings": {
+    "esptool": {
+     "chip": "ESP32-C3",
+     "size": "74608 bytes",
+     "entry": "0x403804d2",
+     "flash": "2MB",
+     "speed": "80m",
+     "mode": "DIO",
+     "oldest": "v0.0, (legacy min_rev = 0)",
+     "newest": "v1.99",
+     "checksum": "0xff (valid)",
+     "sha256": "44abfeddc2dae191213e6b13874a70595a8e3c0dcfb79eac13bd58f641918101 (valid)",
+     "project": "valve-controller",
+     "version": "2.0.1-rc1",
+     "compiled": "Jan  5 2026 08:15:00",
+     "elf": "e34cb9e34d3d297b0e120b9de08d8e6354dee406327e0648c5a3c3587ef96124",
+     "idf": "v5.1.4",
+     "secure": "3",
+     "segments": [
+      {
+       "size": 1520,
+       "address": 1006698528,
+       "header": 24,
+       "memory": [
+        "DROM"
+       ]
+      },
+      {
+       "size": 900,
+       "address": 1070112768,
+       "header": 1552,
+       "memory": [
+        "DRAM",
+        "BYTE_ACCESSIBLE"
+       ]
+      },
+      {
+       "size": 5004,
+       "address": 1077411840,
+       "header": 2460,
+       "memory": [
+        "IRAM"
+       ]
+      },
+      {
+       "size": 64,
+       "address": 1342177280,
+       "header": 7472,
+       "memory": [
+        "RTC_IRAM",
+        "RTC_DRAM"
+       ]
+      },
+      {
+       "size": 58008,
+       "address": 0,
+       "header": 7544,
+       "memory": [
+        "PADDING"
+       ]
+      },
+      {
+       "size": 9000,
+       "address": 1107296288,
+       "header": 65560,
+       "memory": [
+        "IROM"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "own-uart.log": {
+   "file": "own-uart.log.gz",
+   "size": 7167,
+   "sha256": "551506dcc5400d12351d4c9d73b740b6b023582f40ef4cd8d72d1db05918c149",
+   "readings": {
+    "lib/firmware.py": [
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.250Z",
+     "2026-03-02T02:10:00.277Z",
+     "2026-03-02T02:10:00.281Z",
+     "2026-03-02T02:10:00.285Z",
+     "2026-03-02T02:10:00.288Z",
+     "2026-03-02T02:10:00.290Z",
+     "2026-03-02T02:10:00.295Z",
+     "2026-03-02T02:10:00.297Z",
+     "2026-03-02T02:10:00.303Z",
+     "2026-03-02T02:10:00.310Z",
+     "2026-03-02T02:10:00.316Z",
+     "2026-03-02T02:10:00.322Z",
+     "2026-03-02T02:10:00.329Z",
+     "2026-03-02T02:10:00.335Z",
+     "2026-03-02T02:10:00.341Z",
+     "2026-03-02T02:10:00.344Z",
+     "2026-03-02T02:10:00.358Z",
+     "2026-03-02T02:10:00.366Z",
+     "2026-03-02T02:10:00.374Z",
+     "2026-03-02T02:10:00.406Z",
+     "2026-03-02T02:10:00.438Z",
+     "2026-03-02T02:10:00.448Z",
+     "2026-03-02T02:10:00.453Z",
+     "2026-03-02T02:10:00.457Z",
+     "2026-03-02T02:10:00.469Z",
+     "2026-03-02T02:10:00.472Z",
+     "2026-03-02T02:10:00.476Z",
+     "2026-03-02T02:10:00.480Z",
+     "2026-03-02T02:10:00.484Z",
+     "2026-03-02T02:10:00.488Z",
+     "2026-03-02T02:10:00.492Z",
+     "2026-03-02T02:10:00.497Z",
+     "2026-03-02T02:10:00.500Z",
+     "2026-03-02T02:10:00.513Z",
+     "2026-03-02T02:10:01.652Z",
+     "2026-03-02T02:10:04.250Z",
+     "2026-03-02T02:10:09.750Z",
+     "2026-03-02T02:14:37.350Z",
+     "2026-03-02T02:14:37.350Z",
+     "2026-03-02T02:14:37.350Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.900Z",
+     "2026-03-02T02:14:37.927Z",
+     "2026-03-02T02:14:37.931Z",
+     "2026-03-02T02:14:37.935Z",
+     "2026-03-02T02:14:37.938Z",
+     "2026-03-02T02:14:37.940Z",
+     "2026-03-02T02:14:37.945Z",
+     "2026-03-02T02:14:37.947Z",
+     "2026-03-02T02:14:37.953Z",
+     "2026-03-02T02:14:37.960Z",
+     "2026-03-02T02:14:37.966Z",
+     "2026-03-02T02:14:37.972Z",
+     "2026-03-02T02:14:37.979Z",
+     "2026-03-02T02:14:37.985Z",
+     "2026-03-02T02:14:37.991Z",
+     "2026-03-02T02:14:37.994Z",
+     "2026-03-02T02:14:38.008Z",
+     "2026-03-02T02:14:38.016Z",
+     "2026-03-02T02:14:38.024Z",
+     "2026-03-02T02:14:38.056Z",
+     "2026-03-02T02:14:38.088Z",
+     "2026-03-02T02:14:38.098Z",
+     "2026-03-02T02:14:38.103Z",
+     "2026-03-02T02:14:38.107Z",
+     "2026-03-02T02:14:38.119Z",
+     "2026-03-02T02:14:38.122Z",
+     "2026-03-02T02:14:38.126Z",
+     "2026-03-02T02:14:38.130Z",
+     "2026-03-02T02:14:38.134Z",
+     "2026-03-02T02:14:38.138Z",
+     "2026-03-02T02:14:38.142Z",
+     "2026-03-02T02:14:38.147Z",
+     "2026-03-02T02:14:38.150Z",
+     "2026-03-02T02:14:38.163Z",
+     "2026-03-02T02:14:39.900Z",
+     "2026-03-02T09:19:37.900Z",
+     "2026-03-02T09:20:57.900Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.000Z",
+     "2026-03-02T09:21:05.027Z",
+     "2026-03-02T09:21:05.031Z",
+     "2026-03-02T09:21:05.035Z",
+     "2026-03-02T09:21:05.038Z",
+     "2026-03-02T09:21:05.040Z",
+     "2026-03-02T09:21:05.045Z",
+     "2026-03-02T09:21:05.047Z",
+     "2026-03-02T09:21:05.053Z",
+     "2026-03-02T09:21:05.060Z",
+     "2026-03-02T09:21:05.066Z",
+     "2026-03-02T09:21:05.072Z",
+     "2026-03-02T09:21:05.079Z",
+     "2026-03-02T09:21:05.085Z",
+     "2026-03-02T09:21:05.091Z",
+     "2026-03-02T09:21:05.094Z",
+     "2026-03-02T09:21:05.108Z",
+     "2026-03-02T09:21:05.116Z",
+     "2026-03-02T09:21:05.124Z",
+     "2026-03-02T09:21:05.156Z",
+     "2026-03-02T09:21:05.188Z",
+     "2026-03-02T09:21:05.198Z",
+     "2026-03-02T09:21:05.203Z",
+     "2026-03-02T09:21:05.207Z",
+     "2026-03-02T09:21:05.219Z",
+     "2026-03-02T09:21:05.222Z",
+     "2026-03-02T09:21:05.226Z",
+     "2026-03-02T09:21:05.230Z",
+     "2026-03-02T09:21:05.234Z",
+     "2026-03-02T09:21:05.238Z",
+     "2026-03-02T09:21:05.242Z",
+     "2026-03-02T09:21:05.247Z",
+     "2026-03-02T09:21:05.250Z",
+     "2026-03-02T09:21:05.263Z",
+     "2026-03-02T09:21:07.000Z",
+     "2026-03-02T09:21:08.500Z"
+    ]
+   }
+  },
+  "generator-nvs.bin": {
+   "file": "generator-nvs.bin.gz",
+   "size": 24576,
+   "sha256": "5f779bf44ad65fa307e9962bc088aa1f6679b411cd55146483aca05ab46d7b93",
+   "readings": {
+    "esp_idf_nvs_partition_gen": [
+     [
+      "device",
+      "serial",
+      "string",
+      "VQ-SN-0042"
+     ],
+     [
+      "device",
+      "boots",
+      "u32",
+      17
+     ],
+     [
+      "device",
+      "uid",
+      "u64",
+      "1152921504606846977"
+     ],
+     [
+      "device",
+      "drift",
+      "i64",
+      -5
+     ],
+     [
+      "device",
+      "a",
+      "u8",
+      255
+     ],
+     [
+      "device",
+      "b",
+      "i8",
+      -1
+     ],
+     [
+      "device",
+      "c",
+      "u16",
+      65535
+     ],
+     [
+      "device",
+      "d",
+      "i32",
+      -70000
+     ],
+     [
+      "device",
+      "e",
+      "i16",
+      -2
+     ],
+     [
+      "mqtt",
+      "host",
+      "string",
+      "broker.greenhouse.example"
+     ],
+     [
+      "mqtt",
+      "curve",
+      "blob",
+      "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+     ],
+     [
+      "mqtt",
+      "port",
+      "u16",
+      8883
+     ],
+     [
+      "mqtt",
+      "table",
+      "blob",
+      "b5cf211eec2660ba27f391994aafead03efa8eda1fc8341c04332e3e33cc98e1"
+     ],
+     [
+      "mqtt",
+      "after",
+      "string",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     ],
+     [
+      "mqtt",
+      "exact",
+      "string",
+      "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+     ],
+     [
+      "float",
+      "ratio",
+      "float",
+      0.15625
+     ],
+     [
+      "float",
+      "pi",
+      "double",
+      3.141592653589793
+     ]
+    ]
+   }
+  },
+  "own-nvs.bin": {
+   "file": "own-nvs.bin.gz",
+   "size": 20480,
+   "sha256": "09749e1ddae763b10e0be554e7565d0ceb01b6e576ed78ca48821777a45bb4e5",
+   "readings": {
+    "nvs_tool.py": [
+     [
+      0,
+      0,
+      "erased",
+      3,
+      "k4",
+      "i16",
+      9381
+     ],
+     [
+      0,
+      1,
+      "erased",
+      2,
+      "k0",
+      "blob data",
+      "2bc92d90cccc466e91a8e710ddebb9227c7882477b36b792ee29cf372f3f1271"
+     ],
+     [
+      0,
+      9,
+      "erased",
+      2,
+      "k0",
+      "blob",
+      217
+     ],
+     [
+      0,
+      10,
+      "written",
+      2,
+      "k2",
+      "blob data",
+      "3cceeba3e901c9381b44c5f1ed54eda9e0c8f7b154ee4ba0be4e26346038d486"
+     ],
+     [
+      0,
+      20,
+      "written",
+      2,
+      "k2",
+      "blob",
+      270
+     ],
+     [
+      0,
+      21,
+      "erased",
+      1,
+      "k5",
+      "u16",
+      60933
+     ],
+     [
+      0,
+      22,
+      "written",
+      3,
+      "k11",
+      "u32",
+      1887436881
+     ],
+     [
+      0,
+      23,
+      "written",
+      2,
+      "k1",
+      "blob data",
+      "bcd40698204dad53c9e54851d07cbfbe22570914a630abb72923c6a01dfedbf0"
+     ],
+     [
+      0,
+      70,
+      "written",
+      2,
+      "k1",
+      "blob",
+      1452
+     ],
+     [
+      0,
+      71,
+      "erased",
+      3,
+      "k5",
+      "u16",
+      15720
+     ],
+     [
+      0,
+      72,
+      "erased",
+      1,
+      "k1",
+      "blob data",
+      "56f574ff9fba2da27b4db241615b5f7bfe196693604a50b8a47f7aff3c46893a"
+     ],
+     [
+      0,
+      103,
+      "erased",
+      1,
+      "k1",
+      "blob",
+      953
+     ],
+     [
+      0,
+      104,
+      "written",
+      1,
+      "k0",
+      "blob data",
+      "c171e93e166d8c1df639126d6685ce152df0000e81664d26dd134a3b58127e2e"
+     ],
+     [
+      0,
+      122,
+      "written",
+      1,
+      "k0",
+      "blob",
+      538
+     ],
+     [
+      0,
+      123,
+      "erased",
+      1,
+      "k2",
+      "blob data",
+      "e8f315094f0feac6eac8078a2e05c711749b52668c4012a27c2181b529c4b033"
+     ],
+     [
+      0,
+      125,
+      "erased",
+      1,
+      "k2",
+      "blob",
+      17
+     ],
+     [
+      2,
+      0,
+      "written",
+      1,
+      "k6",
+      "string",
+      "ccc"
+     ],
+     [
+      2,
+      2,
+      "written",
+      2,
+      "k6",
+      "i64",
+      "2704873720183524331"
+     ],
+     [
+      2,
+      3,
+      "written",
+      2,
+      "k11",
+      "u8",
+      237
+     ],
+     [
+      2,
+      4,
+      "written",
+      3,
+      "k10",
+      "i8",
+      -15
+     ],
+     [
+      2,
+      5,
+      "written",
+      2,
+      "k4",
+      "u64",
+      "18303269637604225414"
+     ],
+     [
+      2,
+      6,
+      "written",
+      3,
+      "k8",
+      "u32",
+      2401844587
+     ],
+     [
+      2,
+      7,
+      "written",
+      3,
+      "k7",
+      "u32",
+      522657765
+     ],
+     [
+      2,
+      8,
+      "written",
+      1,
+      "k11",
+      "u16",
+      6209
+     ],
+     [
+      2,
+      9,
+      "written",
+      3,
+      "k6",
+      "u16",
+      26629
+     ],
+     [
+      2,
+      10,
+      "written",
+      1,
+      "k4",
+      "u16",
+      52971
+     ],
+     [
+      2,
+      11,
+      "written",
+      3,
+      "k5",
+      "string",
+      "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+     ],
+     [
+      2,
+      39,
+      "written",
+      1,
+      "k5",
+      "string",
+      "fffff"
+     ],
+     [
+      2,
+      41,
+      "written",
+      2,
+      "k3",
+      "u64",
+      "2694948601513159593"
+     ],
+     [
+      2,
+      42,
+      "written",
+      1,
+      "k3",
+      "i64",
+      "-1885569933831206119"
+     ],
+     [
+      2,
+      43,
+      "written",
+      3,
+      "k0",
+      "blob data",
+      "7a4f0aaeedf23c60a4e3716dade9ff0c8d4d7f1d74f54a8fe7264c97e25d137f"
+     ],
+     [
+      2,
+      51,
+      "written",
+      3,
+      "k0",
+      "blob",
+      203
+     ],
+     [
+      2,
+      52,
+      "erased",
+      2,
+      "k10",
+      "string",
+      "ccc"
+     ],
+     [
+      2,
+      54,
+      "erased",
+      1,
+      "k1",
+      "blob data",
+      "67586e98fad27da0b9968bc039a1ef34c939b9b8e523a8bef89d478608c5ecf6"
+     ],
+     [
+      2,
+      56,
+      "erased",
+      1,
+      "k1",
+      "blob",
+      1
+     ],
+     [
+      2,
+      57,
+      "written",
+      1,
+      "k1",
+      "blob data",
+      "beef4ea951eabfe78677f80f1857d68a65b52f6f76e9f7a76754fa77ed30d474"
+     ],
+     [
+      2,
+      93,
+      "written",
+      1,
+      "k1",
+      "blob",
+      2586
+     ],
+     [
+      2,
+      94,
+      "written",
+      1,
+      "k9",
+      "string",
+      "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+     ],
+     [
+      2,
+      104,
+      "written",
+      2,
+      "k10",
+      "i32",
+      917253918
+     ],
+     [
+      3,
+      0,
+      "written",
+      0,
+      "alpha",
+      "namespace",
+      1
+     ],
+     [
+      3,
+      1,
+      "written",
+      0,
+      "gamma",
+      "namespace",
+      2
+     ],
+     [
+      3,
+      2,
+      "written",
+      0,
+      "beta",
+      "namespace",
+      3
+     ],
+     [
+      3,
+      3,
+      "erased",
+      3,
+      "k7",
+      "u16",
+      42364
+     ],
+     [
+      3,
+      4,
+      "erased",
+      2,
+      "k3",
+      "u8",
+      248
+     ],
+     [
+      3,
+      5,
+      "erased",
+      1,
+      "k11",
+      "u16",
+      27014
+     ],
+     [
+      3,
+      6,
+      "erased",
+      1,
+      "k0",
+      "blob data",
+      "2ba9649b89e554e407e7755c705f7f1b88e1091add107a0d5abd9486b8029235"
+     ],
+     [
+      3,
+      29,
+      "written",
+      3,
+      "k2",
+      "blob data",
+      "ecacfb3f86af54cefdfa60ff1de29b038f80ec5017931c659d3fc7f283b902ea"
+     ],
+     [
+      3,
+      69,
+      "written",
+      3,
+      "k2",
+      "blob",
+      2371
+     ],
+     [
+      3,
+      70,
+      "written",
+      2,
+      "k8",
+      "i64",
+      "7803609208671651344"
+     ],
+     [
+      3,
+      71,
+      "erased",
+      3,
+      "k6",
+      "string",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ],
+     [
+      3,
+      91,
+      "written",
+      2,
+      "k9",
+      "u16",
+      22976
+     ],
+     [
+      3,
+      92,
+      "erased",
+      1,
+      "k9",
+      "string",
+      "eeeeeeeeeeeeeeeeeeeeeeeeee"
+     ],
+     [
+      3,
+      94,
+      "erased",
+      1,
+      "k3",
+      "i16",
+      32459
+     ],
+     [
+      3,
+      95,
+      "written",
+      3,
+      "k3",
+      "i32",
+      333722789
+     ],
+     [
+      3,
+      96,
+      "erased",
+      3,
+      "k1",
+      "blob data",
+      "3ead98d7fd3438434d425a000b152ece714456b9450679b4fdd925af3f2c1f65"
+     ],
+     [
+      3,
+      98,
+      "erased",
+      3,
+      "k1",
+      "blob",
+      6
+     ],
+     [
+      3,
+      99,
+      "erased",
+      1,
+      "k9",
+      "i32",
+      1850210743
+     ],
+     [
+      3,
+      100,
+      "written",
+      3,
+      "k9",
+      "u64",
+      "8516067739940518059"
+     ],
+     [
+      3,
+      101,
+      "erased",
+      1,
+      "k7",
+      "u8",
+      237
+     ],
+     [
+      3,
+      102,
+      "written",
+      1,
+      "k7",
+      "string",
+      "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     ],
+     [
+      3,
+      114,
+      "erased",
+      2,
+      "k1",
+      "blob data",
+      "ce002e84c13da8ff0b094d572502d4a70e4d135a389f09bb1fcff6c782a27c8c"
+     ],
+     [
+      3,
+      120,
+      "erased",
+      2,
+      "k1",
+      "blob",
+      146
+     ],
+     [
+      3,
+      121,
+      "erased",
+      2,
+      "k3",
+      "u32",
+      1897045909
+     ],
+     [
+      3,
+      122,
+      "erased",
+      3,
+      "k0",
+      "blob data",
+      "c0048ba1278d9aae9bdfe20db31722f5b5a790b785a81007c98aab2c5f3ff0d4"
+     ],
+     [
+      3,
+      125,
+      "erased",
+      3,
+      "k0",
+      "blob",
+      39
+     ],
+     [
+      4,
+      0,
+      "written",
+      2,
+      "k5",
+      "i64",
+      "5825690961155578621"
+     ],
+     [
+      4,
+      1,
+      "erased",
+      1,
+      "k10",
+      "u8",
+      67
+     ],
+     [
+      4,
+      2,
+      "written",
+      3,
+      "k2",
+      "blob data",
+      "2dc4b1dddbf1d9dafb01919785ecb8963d7fb34112a06bcc68a6b41a86863859"
+     ],
+     [
+      4,
+      39,
+      "written",
+      3,
+      "k1",
+      "blob data",
+      "9ace9689830bcb5db58e9bd2fecfe390c40745f645b7071afdec56e5ab2c4455"
+     ],
+     [
+      4,
+      41,
+      "written",
+      3,
+      "k1",
+      "blob",
+      12
+     ],
+     [
+      4,
+      42,
+      "written",
+      2,
+      "k7",
+      "u8",
+      10
+     ],
+     [
+      4,
+      43,
+      "written",
+      2,
+      "k0",
+      "blob data",
+      "4fa81fc24117da8a51f8915f990d2a52127f4400eaf9eecf34aff0131983195b"
+     ],
+     [
+      4,
+      58,
+      "written",
+      2,
+      "k0",
+      "blob",
+      418
+     ],
+     [
+      4,
+      59,
+      "erased",
+      3,
+      "k4",
+      "string",
+      "ddddddd"
+     ],
+     [
+      4,
+      61,
+      "written",
+      1,
+      "k10",
+      "u32",
+      610266153
+     ],
+     [
+      4,
+      62,
+      "written",
+      1,
+      "k2",
+      "blob data",
+      "33ab7fcc0972644815c3632ac9aa40c9cfdbf51280f9b73ba62bea78590fe986"
+     ],
+     [
+      4,
+      77,
+      "written",
+      1,
+      "k2",
+      "blob",
+      429
+     ],
+     [
+      4,
+      78,
+      "written",
+      3,
+      "k4",
+      "u16",
+      49622
+     ],
+     [
+      4,
+      79,
+      "written",
+      1,
+      "k1",
+      "blob data",
+      "59766e6c6e36f749893cf35d70e1f8bcb6a64e181bcf139bb1d41ac4719c322d"
+     ]
+    ],
+    "copies from recycled pages": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      2,
+      39
+     ],
+     [
+      2,
+      41
+     ],
+     [
+      2,
+      42
+     ],
+     [
+      2,
+      43
+     ],
+     [
+      2,
+      51
+     ],
+     [
+      2,
+      52
+     ],
+     [
+      2,
+      54
+     ],
+     [
+      2,
+      56
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   }
+  },
+  "littlefs-history.bin": {
+   "file": "littlefs-history.bin.gz",
+   "size": 262144,
+   "sha256": "60e87960767d6ce4b1ec755ed18a859215029a9164047ffb2e9e6d90fe4ad47b",
+   "readings": {
+    "littlefs": {
+     "files": {
+      "/a.csv": [
+       60,
+       "b4ffd9208fbedc38e1d526b89cf4254bf78b9e001f918f318985d80c064185f7",
+       1772460155
+      ],
+      "/config.json": [
+       5,
+       "188889c978c8a536e54c50e0c5e04aa460c5f2135705ed08c6a96f9354375bf0",
+       1772439395
+      ],
+      "/index.html": [
+       60,
+       "2cb63de3c3613e2005b7305801e43dc4a4104e794c907b60609dbd5e8cab32b0",
+       1772486087
+      ],
+      "/logs/a.csv": [
+       3065,
+       "9b7c1c4a6cc2fb4333550a195c2b85629412058aca1fa92fd621f410e1236660",
+       1772455564
+      ],
+      "/logs/config.json": [
+       5,
+       "188889c978c8a536e54c50e0c5e04aa460c5f2135705ed08c6a96f9354375bf0",
+       1772471030
+      ],
+      "/state.bin": [
+       760,
+       "c7982e869fdcfd699e2ff98d4d3b37d5143ce1f511e3d0b1a965e80971d34372",
+       1772447038
+      ],
+      "/www/config.json": [
+       3000,
+       "e451d10124fb609ab56285dd95f1d341a8a18eebf1a3d2d277a179cf47fcecf8",
+       1772416800
+      ],
+      "/www/state.bin": [
+       700,
+       "3ffe4d86c5ea7799136ad441d9c54e438e40c366d5b4b794c0b6f31d0dbbd86d",
+       1772481661
+      ]
+     },
+     "folders": [
+      "/logs",
+      "/logs/2026",
+      "/www"
+     ]
+    },
+    "every content": [
+     "00151fcb7b81da31d92ec24c3ccd392f4a54ac299231106d23df5a1a94383ff1",
+     "02f4dc3b40c2f1161fb08a218081aacdaaaec5c63648c04f4b6687585a15c81f",
+     "086502787e33734e444fc08330011563d81ced993d44f82b64ebe5e76ebd1d81",
+     "0925d83a437b23575f7d85618be13c8eae5cac8de35bb45b689bcda9099eb92a",
+     "1390d6a635bcb5675d10ec22cad784cbbe10433cdaa29db3ec414e7f8850d33b",
+     "15155445d85566e3ae1f7b2e6774a4d05a10f71dd5c955e70c1f98b445ae45dc",
+     "16ecd602e78f66cacca655761a1cff3859535af896b347c6975235eb8c37385f",
+     "17b8d2a2ff3512f7fe788abbcd05cda77ad21071b4ab6ae2bac8bfbe3a3a619d",
+     "17be33e277d58bb8d4db6005f9f96f6d368b3e9a9afc338883b07439f8115027",
+     "188889c978c8a536e54c50e0c5e04aa460c5f2135705ed08c6a96f9354375bf0",
+     "1900499735e277e95dfe7218d5e456eda1b0ff169fda173546ef8857e21d7af7",
+     "288928f8b2ac627125a8226a7e7f34493b53b6e73814b25134e9c9881c08dc02",
+     "2cb63de3c3613e2005b7305801e43dc4a4104e794c907b60609dbd5e8cab32b0",
+     "326fed3d7819ea741b020f7ab78051bfa5f0b1ce38133e6abff35620a15c457d",
+     "37a3b6b562759faaa1f4c47893905dcda4cb513070b71dff404cdcdd57c20584",
+     "3856e4ea849742539c8d463733a92aad0e60d2b9d75c349eb0ad88edf0703bee",
+     "3b121b276e50c63ebc8a8e62388dd6c1ccbdca3c8173b3016e56dc3f47bee45b",
+     "3e04c15c0dae4d06d770fc207b3ee78f8f4109888d92e06281e1000441a000e6",
+     "3ffe4d86c5ea7799136ad441d9c54e438e40c366d5b4b794c0b6f31d0dbbd86d",
+     "41b22a3ce174ad3fdc9cc59c460eee0a130c4212b0dec45fd3efd6876af7c7ae",
+     "433fce2986c1061073c4050c4e8f948dd24642716762ee76caf6bbbca0fb880a",
+     "450f4673c312025e85dfdf4fbf39ddc2e93c2a3dca0b0ebfe21515e4149fbd70",
+     "4935ea5c43973a3148a91382c2374466d1e1a7df81d48b1a4b7c1746ddc7cfdf",
+     "4dab0fbee3618076d504bea0e6c31a685612ff8c99acf58e077e39831012b47f",
+     "4fb97e2ac0e6e4fd66d6a322caa00d9f8f913fe30fecc0c2695fa869de6a1bda",
+     "5012e019dd276b8c2f3f6c781f9f85fa5f2d5a6c4a85fcf1cd1d468c05d3fee3",
+     "6057dc5d990e465acfee5e700a69948edf2e7816bfe0e2689392c24b7722965e",
+     "611c029992fcc5ce22260ee3be7bf9d519439b724aa333448466391d38b68967",
+     "6196c39122a474d3b429fac22c573db485da3e267d381de1589110e41e601d5f",
+     "61f2658f9a37e7f5a1c1daa7f205cd02b8d52a75b3a6b4f733bea68c83c77701",
+     "64ad7efd5e3047abe5f9b4a863517a501d90f78bf85c699d43923f5094f51174",
+     "653d7148d8c5c97641c10606905de1d3ea84e87a3fff2810b2afad11e3ddf65d",
+     "68ad182df057ad040f5fabfbee2a877e1288d7442a65b1cccb2bc4662a47252d",
+     "69ed8cca72aadd87f32a54e60536aa0a0f5428204bd5b2cbeda3194a7754b5cb",
+     "6b085682f1a8107e7f9f44031ab773a818a8fc0194a0e2cc647022da89c27355",
+     "772f276a685b9beed3b65b5606b6a5f6fca1ca392ea91fe43cb4da44b75b5071",
+     "7c5e0831f2fa512dc836a69a39c3fdf624b484c03318eacfe16d3e5bf4a3921b",
+     "83608257c4478d024301bf985271cb1e8f3b62d5704fc33b95da49437d287c40",
+     "876acf95b3478966dec553edcb142399733d7ec7a1aa49a60ce79b56b116d333",
+     "8871c987097b76608373853002449ac7c81726b1a48c08c1372b36970b97290c",
+     "8b4b78c9b400a6a6d2e78cb0dea680d1a3eff7256ef950fe52bca282b8a94304",
+     "8d652953fc69457a6fb4caf5ded2392f6ec42fb786de5547f55c02351041bd89",
+     "96d2ce448808dcf04fae2be0c03d2c9598f5a88077830ad9d4cac1feff078fea",
+     "96e0a571bb8ae6a16471dac48989b0807ec83af4c5862c6154da6c9e659f7cfb",
+     "9aeaec8fa259f4174ce88dea02bf5a7ce8098fb872447a776a1fd4383bca3e10",
+     "9b7c1c4a6cc2fb4333550a195c2b85629412058aca1fa92fd621f410e1236660",
+     "a1e5511b6df5019b7c5f571dfd90b04a31e4da447b3767c71b67b07d0a151b15",
+     "a66785d77506ef1496458fe7f44745122afa03ae3fdf5f1d00b6bfc111164da4",
+     "a78b1d7f2646539d46f43aa69d4ccfa95b27879fba0ce6d15f4631cd4960c083",
+     "a88c0e322f4a1dddb2364d3894d217c00f5c2e625ca75094d52a8ac4815afded",
+     "a8d13474eb0dbbcabb2234239f8628fced5e0625fc1eef339737859807b79508",
+     "aae6e42f72174ddad65c5e211455cc8f7dc4ef9f0424c99959ccb1dc515bd356",
+     "b1dbd9cb40e16981a6480764ec166613d85216721f4e02b035565b4386c0d3dd",
+     "b457bd70d77b07c125cd88c04582745286f144366b0567f29a63c81a5772481f",
+     "b4ffd9208fbedc38e1d526b89cf4254bf78b9e001f918f318985d80c064185f7",
+     "b71ed48683f902b2e7c757d135caf6eed3682161aacb530b0acc77585e3a6405",
+     "b855099f2a569d2e2ab83fef434f473f622e0d18dff6c1825fc653107ee603e8",
+     "c49938e79fb622f0dcd054d778ca5f45968cfdc35b2aac8b72047c095617c868",
+     "c7982e869fdcfd699e2ff98d4d3b37d5143ce1f511e3d0b1a965e80971d34372",
+     "ce8f438bd8959048800fd632f2ff27e0f595321d96fbc44f4894cecca4117c94",
+     "d06f330604be69cb9bcca4606861898ceb51915682381ff5ddee4c71dfc9e4e0",
+     "d3180a5e32d2e2760ee2706d47556471448c1e59817c1454ab66715541b35558",
+     "d9c00f37d900fc63f4a3f3cf7ca69dd8ede68da87da45b7b5e7f85e96ad4a7e7",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "e451d10124fb609ab56285dd95f1d341a8a18eebf1a3d2d277a179cf47fcecf8",
+     "e6bc08ecc0557665b74a7bd71a7c40d9e447e61f5bfd3318d7840cad0f3ab2ae",
+     "f4df87ca79ab72e92f6d951d20ac809b6ae62f4e2aedfe90156b5266884923e5"
+    ]
+   }
+  },
+  "littlefs-power-cut.bin": {
+   "file": "littlefs-power-cut.bin.gz",
+   "size": 131072,
+   "sha256": "8b693eeadb0a6adf48b3fa289b8fc994260764684fc905a3430bca7fe3c637bc",
+   "readings": {
+    "littlefs": {
+     "files": {
+      "/a.csv": [
+       700,
+       "9efa5235fc3d76c226ae9c1653c63e3d3626f17830970a3852189edd604d556f",
+       1772483454
+      ],
+      "/config.json": [
+       9300,
+       "99952378cfe5e01badb7a135ca8f05207ab81c163e06ca4e2003e29af45c976f",
+       1772428799
+      ],
+      "/logs/2026/a.csv": [
+       700,
+       "c252219fdac506d33d5786f3a9dd6ea6dd54c5a5a42818d6d68ee8a164b604e7",
+       1772470003
+      ],
+      "/logs/2026/config.json": [
+       3060,
+       "50cdd2094c8fc601dc2696995f40ef5e5c7c42493d45bdc939752dd0f8a32cf8",
+       1772453609
+      ],
+      "/logs/2026/state.bin": [
+       3600,
+       "ab84d9d139dc4701821c48071b563c73327701c93a0f7e5f522d4333fbed6739",
+       1772436158
+      ],
+      "/logs/a.csv": [
+       9000,
+       "b60ed561cfa36b43103ab6e0bea9be2482c81fcc805429353d28dc24eb590f49",
+       1772452611
+      ],
+      "/logs/index.html": [
+       5,
+       "188889c978c8a536e54c50e0c5e04aa460c5f2135705ed08c6a96f9354375bf0",
+       1772494654
+      ],
+      "/logs/state.bin": [
+       60,
+       "5eb4592b1448a0cec92c0d99fa63b34fec7da8964745760d00038a453f35df92",
+       1772473409
+      ],
+      "/www/a.csv": [
+       9705,
+       "f8101f7226e97ad014a2dcec886910d89d1b0e74ff56399ed982069679ab3b9f",
+       1772467900
+      ],
+      "/www/config.json": [
+       300,
+       "61539856458c0117fb9bad4c9b214137cc0134910ecc90c44f409faf8aac6937",
+       1772421874
+      ],
+      "/www/index.html": [
+       9000,
+       "2e8f9c6d5182e582520342ad007452e16271cfb2a87481a2c9f3f4bf767fa0d7",
+       1772466249
+      ],
+      "/www/state.bin": [
+       9000,
+       "7f94e14b2320cf7ef7c3567defbe4e00613b217e3c30ab142663d9a98ee79f53",
+       1772435546
+      ]
+     },
+     "folders": [
+      "/logs",
+      "/logs/2026",
+      "/www"
+     ]
+    },
+    "hidden before the repair": [
+     "/www/a.csv",
+     "/www/config.json",
+     "/www/index.html",
+     "/www/state.bin"
+    ],
+    "every content": [
+     "022262bb6268eabb7430ce9db70c9a3efeab6ee8cd59f8739c1e39aadf241686",
+     "035897bf9740aa74783ba2dae7b2ec807348fdb3c2b7a4d00a2a587db68208a8",
+     "04289bdf30483eb5889d802b026b8c68983d7f46c3ac463ceb1c72182dce6740",
+     "054a3b30e5e876f74dc734c9e82d3dec7d9d144ba5c8fd4e8ecc4670621f147f",
+     "090f7270ae2d84ebd5d18cfec9e8952be817b809d76cf363b17ff371740ef8db",
+     "0c888245fd8297b718150e2883427141506e4375b7b0d9c70ac597333dbd1dc3",
+     "0d52ae57fb8c547d53ecd2b066638f287ac4abc8d63eb0d95d7256b83bb35cc1",
+     "0e2dd3a622f41a7ecec28975c4bb0bd4fa1e2494055934bae6f21627dfa61366",
+     "0f44f4fed52922c5d5bb1f77d4c2db9487329c4744d5c4fe624f1383ba68cdfa",
+     "11bdfa9c31ee78a90b67342643f324dfeac7d06e3205b441682379df37445510",
+     "132364b938ed66dcbfd6211e26213d289186c4fbeb83924e9e6d93fc37b17960",
+     "1363f22f55c01904ad01741ebaf1b66fd86434b5160897b7a53876549e0d8a4b",
+     "1603db5eb01c79a569a92b44e1f460f10b5756f8d0f5564f6f306303f557a4b2",
+     "188889c978c8a536e54c50e0c5e04aa460c5f2135705ed08c6a96f9354375bf0",
+     "1b23bb8d2843c13170c2d3d68e376d29e8b5ee4a4533ff2f6a928d9ede44afe2",
+     "1ced8e9ecaff963e4c02542e84e082efdd8faea3bc51290daccb18705e092cb4",
+     "1db9a0e6e670cdb29479dc2e28638bc07a7637fbcf5b7f1f9cb900faf36e352b",
+     "22d595ce566fa639c28ce0827906528046d80c9ac398355fe466a0095336c10e",
+     "26e0151149d3138571e13ee623506f136e231e668c17f8460b3506b5342bbce1",
+     "26f342e7ea3fff87ba0afdeca4de48e076ec80069ff52d1be967477953deb55e",
+     "29f460c41f101a4c3b9dcc9e15c144d7f0afaecc0f046b28bda406decac7d004",
+     "2ab51cacecd0124ee7978e4b74a49b040ac144d86c5335d05a5f79f3a41fcffc",
+     "2e23fd00259ecae4744445b5838dce6138605347465e564ee0bb85679db9da25",
+     "2e8f9c6d5182e582520342ad007452e16271cfb2a87481a2c9f3f4bf767fa0d7",
+     "2f57bbf63bc8b0e6d9a3c96728ebacf7562d32624075465072925cabca21d6a2",
+     "312309d581437b1c6c0de284b3b15b49c40640e5f35d49e333df682a7bd2e66b",
+     "328743492ef199b28cde34a1d58d9b78c93983b4e62dedec454c3e5a65feb6b8",
+     "33115629b9242071ffcc180dc6302ce06a82f14cdfa2465257cb6506e8d22b11",
+     "338b7386dcbd89509e5f65bd1f7a69f66afe1d37322fa29d84b65f5ad580070a",
+     "35a742a7a5db9f7f058314fbcd591f7b5980e8793b043ae56bd34f9985349671",
+     "35e7a6e8b5dd4d53d874110f9af97e64e47a9cf5721f7aeb45dfb2e70e3957d5",
+     "3ad54a77d4aa9d8635e12c43dd034cedf1b8175e5aee3554c36e2372dffd52ac",
+     "3f4f43ad8836104497d498e0245236b1559ee5daa5dfeb95febbd70ed593deeb",
+     "41613f050d9a9d950a0f5eb2e3fd83a00f72a2ff8409a4906aaa12ae0dc6aedf",
+     "42ca0d43afa81ee699a415c4e2b9cb5753fb4141bc5898db2f125ab77fe40d3e",
+     "4398c64db2d5dc346bcf360780075558a47c783509cb67cfdf186ed104937c93",
+     "4656bd3ff93d8416c0992f4c1abc0d8fbd5eb55e0659f1e6d76361a2051f93ca",
+     "47376f8b0b0e4503ed9fd0f0c0c2e1bb8a0b10164293df0046ae8c2ea6f854dc",
+     "47529e9df79cd8f65fbfd971f80163c13543895b3868a6fcfffe4c1fb1bdee5c",
+     "491f8dbb1ea645065bddc1ad3d05cd7fbf8bcdb352090dd24ddc1662ed21085e",
+     "4bef6c9b93f72480f1e644cffa1cf8934b77cc2578754540df94be37f0c3a958",
+     "4cbd2149715d79c5c3edc53e66ed2ab6625965e6bdc2ecd5996cfb19b559d780",
+     "4ef8d1a66b01a81fe1c9af062019ca15638b342984f56509584de12ed4bb4f45",
+     "4f8c93a6a71dffffe8d6c0a0ec956d30ddda1f84614d9712904a3e5f9648dd2c",
+     "4ff0f2f3d1585894dd7264b45a358a57c6a129dacc7daeed2ac0fbf745318c50",
+     "50cdd2094c8fc601dc2696995f40ef5e5c7c42493d45bdc939752dd0f8a32cf8",
+     "54cdeb55dcc36b217c6dcef8d1492957e92560bdaf9a85307cd86c645cbb0248",
+     "55f1caa998bb8cc69311a4eaafb03a456f0e2ce26b1405758d5d5487c1d45cd1",
+     "58af2a0d4589cac6be26f0e84d237be4884377bbf63ddb66d37945c30d59fc5c",
+     "5ba5b1c9cd04bd02b9444a61d56c581989b9f7973ce1c9ba7f86cb299c2170f3",
+     "5eb4592b1448a0cec92c0d99fa63b34fec7da8964745760d00038a453f35df92",
+     "61539856458c0117fb9bad4c9b214137cc0134910ecc90c44f409faf8aac6937",
+     "6264fbebd1a995c36fa193511e2547357724b1ea72b2ee81fb509895513f00d4",
+     "66834c76dcbfdf9921ce0a123b2fb5fdc4c378b05ec14521297507a4ef0a3898",
+     "690a97ca308d891e89cb8eae44d9eba53009cff7798c5a1e91bee6cdc13dbae9",
+     "69880fbf548f84b249bc94c4f7c92440805217c4545cb807ca3c13903b009c18",
+     "6c52a450af03f9fb8b0adfe8164cfdbbd641113d7622a8da429fd4cc806be99d",
+     "7282555b1c4f3f149c8185a329dcb0666b5a8ff395a3639e253af6b7a8993fe6",
+     "76796e552364c80aee881e31624b7de62716a398170789ce0a6585b6255521b7",
+     "76b7efc1b90cdae092c889402f394ee59f4c71d19117b7b0a0e2e1ff6bbf305f",
+     "77a3cd0f27e8e9b19171ccc69d209bc92d712d20ec700b932bbb04a01eaa9a75",
+     "7a05facf9ab99296564a5d1faa727f6b1d66d4d31b52ee2e15729d2a1b8c8b86",
+     "7a5ffe9001a66cdd5a5aa7bae90b897b09eac90cb747d70959f18d5f3faf6d90",
+     "7f94e14b2320cf7ef7c3567defbe4e00613b217e3c30ab142663d9a98ee79f53",
+     "826110ba2cac4c7a8b890391697324a139b5e920a82ada4d19960eea12aaebf0",
+     "82a376d643cb9c8d063b9b2fd11052aa86424bbfb672d3138e14852c35f92735",
+     "839650313aeaf9c24a65feae3b5899f620de8866737bef7b53de16afa6cea192",
+     "84fd66a108b9125aa256818f84e37af804755ccb658a8b1071a0c00c438078c8",
+     "85744a9e551bb1a07df57976348d32b65cec72d3074562b117b5b60cb6d41f90",
+     "8712fd94ed1c3ab371596ac145432d5c683bfccc919af0d1b56c2d3d7cf41e97",
+     "8d2d5d8f098250baff56263349d2136c09d0fff926b7d75c3536783060c9f51e",
+     "8ef12f722ffadd17b9cf383775a1979d8a8533edce3c5b63c3c5c4c1a241b0a0",
+     "91720d61fab4b131e89dd0924217d7607e35c2fccb008762ff5ac2530a7a62ea",
+     "95e10c6a93085cf711131658352c79871fe17decc17e0baa9f6352c5af2a05c9",
+     "98666025e8a5bfdd0af7efde9301d825bdfbaeaeab38171209d832eea70af286",
+     "993c1dc9cbab10e7301d05eb1b8fe62fede449f620318f28117a960759ed621a",
+     "99952378cfe5e01badb7a135ca8f05207ab81c163e06ca4e2003e29af45c976f",
+     "9a5d9f62899db4b2c3cd9e063a10512481e34135837d18710851b39b4e350aec",
+     "9be0979649dc7f734e41b68369c7a52e6c34b50898a19a15b340e4a06e37eb3e",
+     "9c215af577a037e7fb422c8faa3d2d457238789f18201398c93d424c6a018905",
+     "9c9457b85965c647481aa2c652db49f41faa1c06f048a3d210ca2e81a2ce3cf3",
+     "9de227fa0e659df3733ac7ff770605e9f11c8d06fa9abdf609562dae06a14cd0",
+     "9efa5235fc3d76c226ae9c1653c63e3d3626f17830970a3852189edd604d556f",
+     "a1be3d758e06f30acab6bc708c86e6cbb9d2980b7f289808c36666521876e5bb",
+     "a6eb06ea1034c0ae339bfbe0a9678fe451603d3411e121ac211ecdd5f320885d",
+     "a747338c6e3a59b8de95f21aa1ca07a79666b343dd6d7b223d1a7be5a96b1eba",
+     "aab9fb388128b03f49e414df6db6de484d36fc3a1cd0c2783c062e54c954e16a",
+     "ab84d9d139dc4701821c48071b563c73327701c93a0f7e5f522d4333fbed6739",
+     "b03eb25ce70739f750eaab594c940a16ef6a61bc7a3bcd33373a3abb8d3c869e",
+     "b07c9d628a6855dbf65abeec05280a2baefe28858e6fb7f16af88765bb73cbbe",
+     "b46d573748a7759beea4ba352a565e515e954829bb22c23dcba9a004ae1fb9e7",
+     "b60ed561cfa36b43103ab6e0bea9be2482c81fcc805429353d28dc24eb590f49",
+     "b6b0463694694367a77762a1b97d41c12c6c54b187369e84becbc5035c254b77",
+     "bc7fd49d4f6a842f273f993615ae5846dfabfb16b737f02eeb70906fa198572d",
+     "bcad443c56fb404ad45e8f4ef278d0bea377a8f45613b041f2025e7e47a4eed6",
+     "bf47393dec6f859056b6b8bffc16d9a04e9b06a6082ec5460e2ccd1fcdc0ac44",
+     "c1e18e611099d9ff63a5b70945dcfa1a080311f4e9b743cc41e20da31ad893b7",
+     "c252219fdac506d33d5786f3a9dd6ea6dd54c5a5a42818d6d68ee8a164b604e7",
+     "c3d9a4c49bbf1509f6b5213f5f5a0752987ad948ea8c722fa4c911c00c290970",
+     "c4c943967a19fcd12cf58239cf23ed85e79aa1c190626d4a2ea1f5f8b5ac2073",
+     "c80ba309cd1e867d18c2da27f60d276a21f8b9b885ae7646450e7cf5f6a1f8d8",
+     "c86632b684b48f188bdbc053f16cab257dde073135d8a8195f61cec68f11f779",
+     "c90d91a69389a3f0a63b6f29bc3ee4c5f65088dbe0d1afa70448dffb45c3ed3e",
+     "c9f368f6a9095fa8f0f3ed37ee29a72a1dc8b282d129b3c0cf6a85070be858c6",
+     "ca6e5fcc290519d46dfca51f7295fef247e8781fbbeba66e725835ae01cc215c",
+     "cbebe28395da58d056232e012e808936b1aeed3c0c89edc9d8493d31f298ca04",
+     "cf390fbb94439a583ec179b056fe120009e1e15a717508bfaeabdf952b8fdca1",
+     "d28d9d81e3f5cc9ea97e1cf928a3d9dcfcb2708ce55e994b619e8cce5ac9e878",
+     "d6669eb091daeb254a3a2d0bf5c0a44e9ce53e6025d97dd076fef2a598842325",
+     "d7581ac1f3117e93f8ff97b68041a07210041589df1270b6946c3a93bdec6240",
+     "db2cbfdc1af29058f782ea55606574934c8d435c4dd22e1b403778f1fdf6b36d",
+     "dd1041df75d951f7268819ae94262c007d8da2bfae6d1f9a2864777372cba9a8",
+     "de388d07777acdd78a50cd4e6bb51842087c58a50bf390ea5d53a1a826b3053b",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "e605813669d6d314002f5483f665044036bb3cf25ab4d1485d84d1d60fdaa1bc",
+     "e7e164b88dafa978270421664b93b4dd2ca3c2720002b86cb2dba42ea9304ca8",
+     "e9740db43e74b3126873e83a3cf78f7591a4db37715f7929a23e2be85718a2aa",
+     "ec20519deeca9a05a7b8981e9d6e5cff4688864416523b6e72f1999a2e78205e",
+     "f26cdc7976253a170a3cfaf64aab91b743480563bc20f6352fa153c1dbbb25c3",
+     "f487d5efc5bc1a317dfdb3ee128df85f320aaecab93470543b67ad994c9014ac",
+     "f62cda87bbabb3d655048b88abaa2bc99867f4dbe98de3ec9f6d01be209d973f",
+     "f8101f7226e97ad014a2dcec886910d89d1b0e74ff56399ed982069679ab3b9f",
+     "f9f94fdba02b0d9a2404046f3a55bbcc70b2173e775044f7feb0cdf111d0cfee",
+     "fa1c35e518ba618d05ab32aeccbe88b5fa00f92b0d407611be72f85c31bac72f",
+     "fb1833b0687e261146e619dfc56b23d9d59c6a8ec5076f4ee24450f908110dd0",
+     "feed74bba54206bac3b36c89a133f1895545561bd31b193d4f7a3698c7f3f797"
+    ]
+   }
+  },
+  "own-rootfs.img": {
+   "file": "own-rootfs.img.gz",
+   "size": 2345,
+   "sha256": "f3c670f8bbaaac5dce096596d43ec6fa8eacefd3b6a28ef1eed558de107338dd",
+   "readings": {
+    "U-Boot": {
+     "Checks": "magic 1, header 1, data 1",
+     "Image Name": "gateway rootfs 2.3.1",
+     "Created": "2026-01-15T07:30:00Z",
+     "Image Type": "MIPS Linux RAMDisk Image (gzip compressed)",
+     "Data Size": "2281",
+     "Load Address": "00000000",
+     "Entry Point": "00000000"
+    },
+    "header": {
+     "magic": "27051956",
+     "header crc": true,
+     "data crc": true,
+     "created": 1768462200,
+     "size": 2281,
+     "load": 0,
+     "entry": 0,
+     "codes": [
+      5,
+      5,
+      3,
+      1
+     ],
+     "name": "gateway rootfs 2.3.1"
+    },
+    "file": "u-boot legacy uImage, gateway rootfs 2.3.1, Linux/MIPS, RAMDisk Image (gzip), 2281 bytes, Thu Jan 15 07:30:00 2026, Load Address: 00000000, Entry Point: 00000000, Header CRC: 0XB1B8BA9C, Data CRC: 0X815A133D",
+    "bsdcpio": {
+     "/etc": {
+      "mode": "drwxr-xr-x",
+      "size": 0
+     },
+     "/etc/gateway.conf": {
+      "mode": "-rw-r--r--",
+      "size": 46,
+      "sha256": "a11f5d762dbc046f65c217a0891df1e7e27d18f8fceb93bb0c8ee36fc3f3bc36"
+     },
+     "/etc/passwd": {
+      "mode": "-rw-r--r--",
+      "size": 58,
+      "sha256": "0dcc54793f388ac746049ec7e57a48dbca4689fe7a3309d5a7d174cb23b62a19"
+     },
+     "/bin": {
+      "mode": "drwxr-xr-x",
+      "size": 0
+     },
+     "/bin/busybox": {
+      "mode": "-rwxr-xr-x",
+      "size": 6000,
+      "sha256": "111bf35a812911d44f1f6a28e419d93692e87eda1fbfb494fd3559809fc31903"
+     },
+     "/bin/sh": {
+      "mode": "lrwxrwxrwx",
+      "size": 7,
+      "link": "busybox"
+     },
+     "/etc/init.d": {
+      "mode": "drwxr-xr-x",
+      "size": 0
+     },
+     "/etc/init.d/S50gateway": {
+      "mode": "-rwxr-xr-x",
+      "size": 58,
+      "sha256": "8d7f047f9c1d96467bd07523268f7b37e6635f5b9b1ab73b456ff424f3901d75"
+     },
+     "/tmp": {
+      "mode": "drwxrwxrwt",
+      "size": 0
+     }
+    }
+   }
+  },
+  "own-rootfs-plain.img": {
+   "file": "own-rootfs-plain.img.gz",
+   "size": 7744,
+   "sha256": "b8c0de13f4e687c07d35b4a7a7fe67d73ae4aa014de8d0949769c2dfb229ec84",
+   "readings": {
+    "U-Boot": {
+     "Checks": "magic 1, header 1, data 1",
+     "Image Name": "gateway rootfs 2.3.1",
+     "Created": "2026-01-15T07:30:00Z",
+     "Image Type": "MIPS Linux RAMDisk Image (uncompressed)",
+     "Data Size": "7680",
+     "Load Address": "00000000",
+     "Entry Point": "00000000"
+    },
+    "header": {
+     "magic": "27051956",
+     "header crc": true,
+     "data crc": true,
+     "created": 1768462200,
+     "size": 7680,
+     "load": 0,
+     "entry": 0,
+     "codes": [
+      5,
+      5,
+      3,
+      0
+     ],
+     "name": "gateway rootfs 2.3.1"
+    },
+    "file": "u-boot legacy uImage, gateway rootfs 2.3.1, Linux/MIPS, RAMDisk Image (Not compressed), 7680 bytes, Thu Jan 15 07:30:00 2026, Load Address: 00000000, Entry Point: 00000000, Header CRC: 0X7DBC356A, Data CRC: 0X9CE87B64",
+    "bsdcpio": {
+     "/etc": {
+      "mode": "drwxr-xr-x",
+      "size": 0
+     },
+     "/etc/gateway.conf": {
+      "mode": "-rw-r--r--",
+      "size": 46,
+      "sha256": "a11f5d762dbc046f65c217a0891df1e7e27d18f8fceb93bb0c8ee36fc3f3bc36"
+     },
+     "/etc/passwd": {
+      "mode": "-rw-r--r--",
+      "size": 58,
+      "sha256": "0dcc54793f388ac746049ec7e57a48dbca4689fe7a3309d5a7d174cb23b62a19"
+     },
+     "/bin": {
+      "mode": "drwxr-xr-x",
+      "size": 0
+     },
+     "/bin/busybox": {
+      "mode": "-rwxr-xr-x",
+      "size": 6000,
+      "sha256": "111bf35a812911d44f1f6a28e419d93692e87eda1fbfb494fd3559809fc31903"
+     },
+     "/bin/sh": {
+      "mode": "lrwxrwxrwx",
+      "size": 7,
+      "link": "busybox"
+     },
+     "/etc/init.d": {
+      "mode": "drwxr-xr-x",
+      "size": 0
+     },
+     "/etc/init.d/S50gateway": {
+      "mode": "-rwxr-xr-x",
+      "size": 58,
+      "sha256": "8d7f047f9c1d96467bd07523268f7b37e6635f5b9b1ab73b456ff424f3901d75"
+     },
+     "/tmp": {
+      "mode": "drwxrwxrwt",
+      "size": 0
+     }
+    }
+   }
+  },
+  "own-multi.img": {
+   "file": "own-multi.img.gz",
+   "size": 10785,
+   "sha256": "4178907c7fb4fe95db20149abc6c533e342554863b9af9ecc55bc84287ce1ce2",
+   "readings": {
+    "U-Boot": {
+     "Checks": "magic 1, header 1, data 1",
+     "Image Name": "kernel and rootfs",
+     "Created": "2026-01-15T07:30:00Z",
+     "Image Type": "MIPS Linux Multi-File Image (uncompressed)",
+     "Data Size": "10721",
+     "Load Address": "80060000",
+     "Entry Point": "80060400",
+     "Image 0": "3001",
+     "Image 1": "7680",
+     "Image 2": "21"
+    },
+    "header": {
+     "magic": "27051956",
+     "header crc": true,
+     "data crc": true,
+     "created": 1768462200,
+     "size": 10721,
+     "load": 2147876864,
+     "entry": 2147877888,
+     "codes": [
+      5,
+      5,
+      4,
+      0
+     ],
+     "name": "kernel and rootfs"
+    },
+    "file": "u-boot legacy uImage, kernel and rootfs, Linux/MIPS, Multi-File Image (Not compressed), 10721 bytes, Thu Jan 15 07:30:00 2026, Load Address: 0X80060000, Entry Point: 0X80060400, Header CRC: 0X96872540, Data CRC: 0XED9E6E1D",
+    "parts": [
+     [
+      3001,
+      "6b24eed5f9d3db99546ad3ce1eca70d85239294b40b789cd3313b65d24babe25"
+     ],
+     [
+      7680,
+      "a2d4e39f0ffaa6e59a2de7a6e755ebc8c2b365da8a6e1590f5a372e91d34c2c7"
+     ],
+     [
+      21,
+      "59309dfe01f88de2ea3a26ccb5d62e36125b17fddfc123ab6c4cf3ec4ed356c0"
+     ]
+    ]
+   }
+  },
+  "mkenvimage.bin": {
+   "file": "mkenvimage.bin.gz",
+   "size": 16384,
+   "sha256": "a7f225864c9f40f9d90ddf900177f7ec7df6fe73b1a4b0b177d98aaef615935c",
+   "readings": {
+    "mkenvimage": {
+     "bootcmd": "run flashboot",
+     "bootdelay": "3",
+     "ethaddr": "02:00:00:00:51:0a",
+     "serverip": "192.0.2.10",
+     "flashboot": "bootm 0x9f050000"
+    }
+   }
+  },
+  "env-pair.bin": {
+   "file": "env-pair.bin.gz",
+   "size": 16384,
+   "sha256": "1a63f2890fae252d11e802d351a51b3e1981a381f5e47aff2de30c03991467fa",
+   "readings": {
+    "U-Boot": 2,
+    "copies": [
+     {
+      "bootcmd": "run flashboot",
+      "bootdelay": "3",
+      "ethaddr": "02:00:00:00:51:0a",
+      "serverip": "192.0.2.10",
+      "flashboot": "bootm 0x9f050000"
+     },
+     {
+      "bootcmd": "run flashboot",
+      "ethaddr": "02:00:00:00:51:0a",
+      "serverip": "198.51.100.7",
+      "flashboot": "bootm 0x9f050000",
+      "bootargs": "console=ttyS0,115200 init=/bin/sh"
+     }
+    ]
+   }
+  }
+ }
+}

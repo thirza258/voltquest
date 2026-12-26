@@ -6,3 +6,10 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 This product includes OpenCV.js (@techstark/opencv-js), licensed under the
 Apache License, Version 2.0. Its license is included at
 frontend/public/licenses/opencv.txt.
+
+This product includes unmodified files of Pyodide 314.0.8, licensed under the
+Mozilla Public License 2.0. Its license is included at
+frontend/public/licenses/pyodide.txt; the source code is available at
+https://github.com/pyodide/pyodide/tree/314.0.8. Pyodide contains CPython 3.14
+and its standard library, licensed under the Python Software Foundation License
+Version 2, included at frontend/public/licenses/python.txt.

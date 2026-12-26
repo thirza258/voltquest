@@ -1,0 +1,855 @@
+{
+ "id": "lab-linux",
+ "version": 1,
+ "answers": {
+  "203-zone": {
+   "kind": "text",
+   "accept": [
+    "Asia/Kolkata"
+   ],
+   "why": "The link /etc/localtime decides, and /etc/timezone says the same. This zone is five hours and thirty minutes ahead of UTC all year."
+  },
+  "203-unit": {
+   "kind": "text",
+   "accept": [
+    "/etc/systemd/system/tray-report.timer",
+    "etc/systemd/system/tray-report.timer",
+    "tray-report.timer",
+    "EV-001:/etc/systemd/system/tray-report.timer",
+    "/etc/systemd/system/timers.target.wants/tray-report.timer",
+    "EV-001:/etc/systemd/system/timers.target.wants/tray-report.timer"
+   ],
+   "why": "The timer starts the service with the same name every day at 23:40. The entry of pnair in /var/spool/cron also says 23:40, but only on Fridays, and it runs another program. The job of the booking pages runs at 23:45."
+  },
+  "203-enabled": {
+   "kind": "time",
+   "accept": [
+    "2026-03-11T10:46:31Z"
+   ],
+   "why": "The link was made on 11 March at 10:46:31 UTC. The sudo record says 16:16:31 local time, which is the same moment. The unit files are two and a half minutes older: writing a unit and enabling it are two steps.",
+   "toleranceSeconds": 1
+  },
+  "203-login": {
+   "kind": "ref",
+   "accept": [
+    "EV-001:/var/log/auth.log#L1368"
+   ],
+   "why": "The account jsethi logged in at 16:04:11 and its session ended at 16:52:27. Its earlier session of that day had ended at 11:38:05. The binary login records agree: they show jsethi on the terminal pts/1 from 10:34:11 UTC, and the sudo record names the same terminal. The account pnair was logged in at that time too, but on pts/0."
+  },
+  "203-package": {
+   "kind": "time",
+   "accept": [
+    "2026-03-11T10:37:53Z"
+   ],
+   "why": "The line says 16:07:53. Local time is 5 hours 30 minutes ahead of UTC, so this is 10:37:53 UTC. The history of apt names the account that asked for it: jsethi.",
+   "toleranceSeconds": 1
+  },
+  "203-history": {
+   "kind": "time",
+   "accept": [
+    "2026-03-13T11:03:12Z"
+   ],
+   "why": "A number of this kind is UTC already, so the zone of the server is not added. The histories of jsethi and dkulkarni have no numbers: they give an order inside one session at best, and no time.",
+   "toleranceSeconds": 1
+  },
+  "203-forged": {
+   "kind": "ref",
+   "accept": [
+    "EV-002#L55"
+   ],
+   "why": "The program logger wrote it in a session of jsethi, and the shell history of jsethi has the command. In auth.log the same line looks almost real. Only the missing process id is unusual."
+  },
+  "203-clock": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "clock",
+     "ref": "EV-001"
+    }
+   ],
+   "why": "From now on the workbench shows the text logs of the archive in UTC."
+  },
+  "203-events": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "event",
+     "ref": "EV-001:/var/log/auth.log#L1368",
+     "utc": "2026-03-11T10:34:11Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-001:/var/log/auth.log#L1384",
+     "utc": "2026-03-11T10:46:31Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-002#L112",
+     "utc": "2026-03-11T18:10:27Z"
+    }
+   ],
+   "why": "Login 10:34:11, enabling 10:46:31 and first start 18:10:27 UTC. The timer says 23:40:00, and the start came 27 seconds later: systemd may delay a timer by up to one minute."
+  },
+  "211-time": {
+   "kind": "time",
+   "accept": [
+    "2026-03-12T14:11:05Z"
+   ],
+   "why": "The value is 1773324665318. Without the last three digits it is 14:11:05 UTC, or 19:41:05 on the clock of the workshop.",
+   "toleranceSeconds": 1
+  },
+  "211-field": {
+   "kind": "text",
+   "accept": [
+    "TargetUserName",
+    "winlog.event_data.TargetUserName",
+    "event_data.TargetUserName"
+   ],
+   "why": "SubjectUserName is CUTTER-PC$, the computer itself. TargetUserName is the account that was tried. In one table both would be wrong under the same name."
+  },
+  "211-total": {
+   "kind": "number",
+   "accept": [
+    "9"
+   ],
+   "why": "Four in the booking pages (d.kulkarni@workshop.example), two on the Windows computer (DKulkarni) and three in the journal of the server (dkulkarni) make nine. auth.log has none of the three, because it was not written at that time."
+  },
+  "211-alarms": {
+   "kind": "number",
+   "accept": [
+    "6"
+   ],
+   "why": "One alarm for 203.0.113.77, one for 10.20.4.20 and one per night for 10.20.4.15, on four nights."
+  },
+  "211-harmless": {
+   "kind": "number",
+   "accept": [
+    "5"
+   ],
+   "why": "The address 10.20.4.20 is the gateway of the training room, where seven people of one course mistyped a password. The address 10.20.4.15 is the storage box. Its password was changed on 12 March, and it sent the old one on the next four nights. Only one alarm in six comes from an outside address that guesses passwords. A rule without such a check would keep people busy with five false alarms."
+  },
+  "211-gap": {
+   "kind": "time",
+   "accept": [
+    "2026-03-12T13:12:16Z"
+   ],
+   "why": "At 13:12:16 UTC the account pnair stopped the service that writes auth.log. The log begins again at 16:37:52 UTC. The journal was running all the time, so an entry that is missing in auth.log is not an event that did not happen.",
+   "toleranceSeconds": 1
+  },
+  "211-sequence": {
+   "kind": "ref",
+   "accept": [
+    "EV-002#L368"
+   ],
+   "why": "The login at 14:23:02 UTC came nine minutes and fifty-two seconds after the last failed login in the booking pages. auth.log does not have it. A rule that reads only auth.log would have been silent."
+  },
+  "211-mark": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "event",
+     "ref": "EV-001:/var/log/auth.log#L1544",
+     "utc": "2026-03-12T13:12:16Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-001:/var/log/auth.log#L1546",
+     "utc": "2026-03-12T16:37:52Z"
+    }
+   ],
+   "why": "The gap is 3 hours, 25 minutes and 36 seconds long. State it in the report with its cause and with the source that fills it."
+  },
+  "211-rule": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "used",
+     "ops": [
+      "records.correlate"
+     ]
+    },
+    {
+     "type": "notes",
+     "count": 1
+    }
+   ],
+   "why": "Another person can repeat a rule only if the note has all its parts."
+  },
+  "410-records": {
+   "kind": "number",
+   "accept": [
+    "53"
+   ],
+   "why": "20,480 divided by 384 is 53, and 128 bytes are left over. The printed list has 60 lines, so the copy also misses six records completely."
+  },
+  "410-offset": {
+   "kind": "text",
+   "accept": [
+    "20352",
+    "20,352",
+    "0x4f80",
+    "0x4F80"
+   ],
+   "why": "53 times 384 is 20,352, or 0x4F80. The first bytes are 07 00, the type of a login. A report on a damaged record names this offset, the raw bytes and the problem."
+  },
+  "410-time": {
+   "kind": "time",
+   "accept": [
+    "2026-02-26T10:52:05Z"
+   ],
+   "why": "The four bytes at offset 9,940 are d5 25 a0 69, which is 1772103125 as a little-endian number. Line 26 of the printed list has the same time.",
+   "toleranceSeconds": 1
+  },
+  "410-expected": {
+   "kind": "time",
+   "accept": [
+    "2026-03-13T04:44:05Z"
+   ],
+   "why": "The rest of the record still shows a login of jsethi on pts/0 with its process id. Line 54 of the list has the same values and the time 04:44:05 UTC. The time comes from the list and not from the copy, and a report must say so.",
+   "toleranceSeconds": 1
+  },
+  "410-repeated": {
+   "kind": "number",
+   "accept": [
+    "48"
+   ],
+   "why": "auth.log has eight lines with a rejected password and eight lines that say message repeated 5 times. That makes 8 + 40 = 48. The journal has 48 single entries. The workbench gives the field event only to the first kind of line, so a count by this field shows 8."
+  },
+  "410-broken": {
+   "kind": "number",
+   "accept": [
+    "97"
+   ],
+   "why": "Line 97 begins with an unfinished entry, and the next entry follows on the same line. The program was killed while it wrote. The line is not valid JSON, so the table leaves out both parts, and one of them is the restart of the application."
+  },
+  "410-year": {
+   "kind": "number",
+   "accept": [
+    "2025"
+   ],
+   "why": "The file was last changed on 17 January 2026, and its last line is from 17 January. The lines of December are older, so they belong to 2025. The workbench uses one year for the whole archive, and with 2026 it would place these lines nine months after the collection."
+  },
+  "410-bytes": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "used",
+     "ops": [
+      "fs.read"
+     ],
+     "ref": "EV-005"
+    },
+    {
+     "type": "bookmark",
+     "ref": "EV-006#L54"
+    }
+   ],
+   "why": "The two items belong together: the copy shows the damage, and the list shows the expected value."
+  }
+ },
+ "claims": {},
+ "keyEvidence": [],
+ "acceptable": [],
+ "timeline": [],
+ "procedures": [],
+ "clocks": [
+  {
+   "evidence": "EV-001",
+   "offsetMinutes": 330,
+   "skewSeconds": 0,
+   "year": 2026
+  }
+ ],
+ "proofs": [
+  {
+   "label": "task 203-zone",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/etc/localtime"
+   },
+   "select": [
+    "entry",
+    "link"
+   ],
+   "equals": "/usr/share/zoneinfo/Asia/Kolkata"
+  },
+  {
+   "label": "zone in the text file",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/etc/timezone"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "Asia/Kolkata"
+  },
+  {
+   "label": "task 203-unit",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/etc/systemd/system/tray-report.timer",
+    "query": "\"OnCalendar\""
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "OnCalendar=*-*-* 23:40:00"
+  },
+  {
+   "label": "task 203-enabled",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/etc/systemd/system/timers.target.wants/tray-report.timer"
+   },
+   "select": [
+    "entry",
+    "times",
+    "modified",
+    "iso"
+   ],
+   "equals": "2026-03-11T10:46:31Z"
+  },
+  {
+   "label": "sudo record at the same moment",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/var/log/auth.log",
+    "query": "\"systemctl enable --now tray-report.timer\""
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-03-11T10:46:31Z"
+  },
+  {
+   "label": "task 203-login",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/var/log/auth.log",
+    "query": "event=login-accepted user=jsethi time:\"Mar 11 16:\""
+   },
+   "select": [
+    "rows",
+    0,
+    "ref"
+   ],
+   "equals": "EV-001:/var/log/auth.log#L1368"
+  },
+  {
+   "label": "task 203-package",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/var/log/dpkg.log",
+    "query": "\"install jq:amd64\""
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-03-11T10:37:53Z"
+  },
+  {
+   "label": "task 203-history",
+   "op": "time.interpret",
+   "args": {
+    "value": "1773399792"
+   },
+   "select": [
+    "label=Unix seconds",
+    "iso"
+   ],
+   "equals": "2026-03-13T11:03:12Z"
+  },
+  {
+   "label": "number above the command",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/home/pnair/.bash_history",
+    "query": "\"1773399792\""
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "#1773399792"
+  },
+  {
+   "label": "task 203-forged",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "SYSLOG_IDENTIFIER=sshd _EXE!=/usr/sbin/sshd"
+   },
+   "select": [
+    "rows",
+    0,
+    "ref"
+   ],
+   "equals": "EV-002#L55"
+  },
+  {
+   "label": "only one entry of this kind",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "SYSLOG_IDENTIFIER=sshd _EXE!=/usr/sbin/sshd"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "task 211-time",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "msg=\"login failed\" login:d.kulkarni"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-03-12T14:11:05Z"
+  },
+  {
+   "label": "task 211-field",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "event_id=4625"
+   },
+   "select": [
+    "rows",
+    -1,
+    "cells",
+    "winlog.event_data.TargetUserName"
+   ],
+   "equals": "DKulkarni"
+  },
+  {
+   "label": "task 211-total",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "msg=\"login failed\" login:d.kulkarni"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 4
+  },
+  {
+   "label": "failed Windows logins of the account",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "event_id=4625 TargetUserName=dkulkarni"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 2
+  },
+  {
+   "label": "failed SSH logins of the account in the journal",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "\"Failed password for dkulkarni\""
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 3
+  },
+  {
+   "label": "no failed SSH login of the account in auth.log on this evening",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/var/log/auth.log",
+    "query": "\"Failed password for dkulkarni\""
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 0
+  },
+  {
+   "label": "task 211-alarms",
+   "op": "records.correlate",
+   "args": {
+    "refs": [
+     "EV-001:/var/log/auth.log"
+    ],
+    "rule": {
+     "query": "event=login-failed",
+     "groupBy": "ip",
+     "count": 5,
+     "windowSeconds": 300,
+     "then": null
+    },
+    "clocks": {
+     "EV-001": {
+      "offsetMinutes": 330,
+      "skewSeconds": 0,
+      "year": 2026
+     }
+    }
+   },
+   "select": [
+    "length"
+   ],
+   "equals": "6"
+  },
+  {
+   "label": "task 211-harmless",
+   "op": "records.correlate",
+   "args": {
+    "refs": [
+     "EV-001:/var/log/auth.log"
+    ],
+    "rule": {
+     "query": "event=login-failed ip:10.20.4.",
+     "groupBy": "ip",
+     "count": 5,
+     "windowSeconds": 300,
+     "then": null
+    },
+    "clocks": {
+     "EV-001": {
+      "offsetMinutes": 330,
+      "skewSeconds": 0,
+      "year": 2026
+     }
+    }
+   },
+   "select": [
+    "length"
+   ],
+   "equals": "5"
+  },
+  {
+   "label": "nights of the storage box",
+   "op": "records.correlate",
+   "args": {
+    "refs": [
+     "EV-001:/var/log/auth.log"
+    ],
+    "rule": {
+     "query": "event=login-failed ip=10.20.4.15",
+     "groupBy": "ip",
+     "count": 5,
+     "windowSeconds": 300,
+     "then": null
+    },
+    "clocks": {
+     "EV-001": {
+      "offsetMinutes": 330,
+      "skewSeconds": 0,
+      "year": 2026
+     }
+    }
+   },
+   "select": [
+    "length"
+   ],
+   "equals": 4
+  },
+  {
+   "label": "changed password",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/var/log/auth.log",
+    "query": "\"password changed for backupro\""
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-03-12T09:35:30Z"
+  },
+  {
+   "label": "task 211-gap",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/var/log/auth.log",
+    "query": "\"stop syslog.socket rsyslog.service\""
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-03-12T13:12:16Z"
+  },
+  {
+   "label": "task 211-sequence",
+   "op": "records.correlate",
+   "args": {
+    "refs": [
+     "EV-004",
+     "EV-002"
+    ],
+    "rule": {
+     "query": "msg=\"login failed\" login:d.kulkarni",
+     "groupBy": null,
+     "count": 3,
+     "windowSeconds": 1800,
+     "then": "\"Accepted password for dkulkarni\""
+    },
+    "clocks": {}
+   },
+   "select": [
+    0,
+    "followed",
+    "ref"
+   ],
+   "equals": "EV-002#L368"
+  },
+  {
+   "label": "one sequence",
+   "op": "records.correlate",
+   "args": {
+    "refs": [
+     "EV-004",
+     "EV-002"
+    ],
+    "rule": {
+     "query": "msg=\"login failed\" login:d.kulkarni",
+     "groupBy": null,
+     "count": 3,
+     "windowSeconds": 1800,
+     "then": "\"Accepted password for dkulkarni\""
+    },
+    "clocks": {}
+   },
+   "select": [
+    "length"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "task 410-records",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-005"
+   },
+   "select": [
+    "size"
+   ],
+   "equals": 20480
+  },
+  {
+   "label": "lines of the independent list",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006"
+   },
+   "select": [
+    "total"
+   ],
+   "equals": 60
+  },
+  {
+   "label": "task 410-offset",
+   "op": "fs.read",
+   "args": {
+    "ref": "EV-005",
+    "offset": 20352,
+    "length": 8
+   },
+   "select": [
+    "rows",
+    0,
+    "hex"
+   ],
+   "equals": [
+    "07",
+    "00",
+    "00",
+    "00",
+    "dc",
+    "02",
+    "01",
+    "00"
+   ]
+  },
+  {
+   "label": "task 410-time",
+   "op": "fs.read",
+   "args": {
+    "ref": "EV-005",
+    "offset": 9940,
+    "length": 4
+   },
+   "select": [
+    "rows",
+    0,
+    "hex"
+   ],
+   "equals": [
+    "d5",
+    "25",
+    "a0",
+    "69"
+   ]
+  },
+  {
+   "label": "task 410-expected",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006"
+   },
+   "select": [
+    "rows",
+    "id=L54",
+    "cells",
+    "message"
+   ],
+   "equals": "[7] [66268] [ts/0] [jsethi  ] [pts/0       ] [10.20.4.32          ] [10.20.4.32     ] [2026-03-13T04:44:05,762721+00:00]"
+  },
+  {
+   "label": "user name in the incomplete record",
+   "op": "fs.read",
+   "args": {
+    "ref": "EV-005",
+    "offset": 20396,
+    "length": 6
+   },
+   "select": [
+    "rows",
+    0,
+    "hex"
+   ],
+   "equals": [
+    "6a",
+    "73",
+    "65",
+    "74",
+    "68",
+    "69"
+   ]
+  },
+  {
+   "label": "task 410-repeated",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "\"Failed password\" \"203.0.113.77\""
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": "48"
+  },
+  {
+   "label": "rows of the parser in auth.log",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/var/log/auth.log",
+    "query": "event=login-failed ip=203.0.113.77"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 8
+  },
+  {
+   "label": "joined messages in auth.log",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/var/log/auth.log",
+    "query": "\"message repeated 5 times\" \"203.0.113.77\""
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 8
+  },
+  {
+   "label": "task 410-broken",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "limit": 500
+   },
+   "select": [
+    "rows",
+    96,
+    "id"
+   ],
+   "equals": "L98"
+  },
+  {
+   "label": "row before the broken line",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "limit": 500
+   },
+   "select": [
+    "rows",
+    95,
+    "id"
+   ],
+   "equals": "L96"
+  },
+  {
+   "label": "one line fewer than the file has",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "total"
+   ],
+   "equals": 120
+  },
+  {
+   "label": "task 410-year",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/var/log/auth.log.2.gz"
+   },
+   "select": [
+    "entry",
+    "times",
+    "modified",
+    "iso"
+   ],
+   "equals": "2026-01-17T18:15:01Z"
+  },
+  {
+   "label": "login on 29 December",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001:/var/log/auth.log.2.gz:/auth.log.2",
+    "query": "\"Dec 29\" \"Accepted publickey for pnair\""
+   },
+   "select": [
+    "rows",
+    0,
+    "raw"
+   ],
+   "equals": "Dec 29 11:49:35 lathe sshd[35758]: Accepted publickey for pnair from 10.20.4.31 port 55314 ssh2: ED25519 SHA256:+RQplcuiJKFlEd2i/Duh+eHvRXuPpF7ncF+MEUgwXkc"
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": ""
+}

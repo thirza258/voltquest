@@ -1,6 +1,6 @@
 # VoltQuest — agent handoff log
 
-**Last verified: 2026-12-24.** This is the state document: what exists, what remains unfinished,
+**Last verified: 2026-12-26.** This is the state document: what exists, what remains unfinished,
 and what to do next. The specifications in `docs/` remain binding.
 
 | Read | When |
@@ -29,6 +29,7 @@ and what to do next. The specifications in `docs/` remain binding.
 | `docs/ENGINEERING_STUDIO.md` | Shared architecture, assessment and verification for the two studios. |
 | `docs/PCB.md` | Before changing the schematic, solver, layout, ERC/DRC, manufacturing or PCB curriculum. |
 | `docs/DRONE_LAB.md` | Before changing PID, sensor fusion, missions, diagnostics, telemetry, HIL or the drone curriculum. |
+| `docs/DIGITAL_FORENSICS.md`, `scripts/forensics_cases/README.md` | Before editing the digital forensics academy: courses, evidence formats, cases, scoring, the workbench, the Python lab or its Indonesian overlays. |
 
 ## 1. Current build, not the target product
 
@@ -215,6 +216,24 @@ their explanation or timing is correct. `features/tutorials/programming.test.js`
 numeric output, command dispatch and LED state transitions on all four C++ boards.
 
 ## 3. Completed in this continuation
+
+### Digital Forensics Academy, incomplete (2026-12-26)
+
+The user asked for all phases of `docs/DIGITAL_FORENSICS_PRD.md`. The platform and the 52 courses are done; the work
+stopped before most evidence packs, tool guides, Python exercises and all translations. **Exact state and how to
+continue: `docs/DIGITAL_FORENSICS.md` §12.** The catalogue is now **429**.
+
+- **Source**: courses in `scripts/forensics_courses/`, cases in `scripts/forensics_cases/`. Both generators write
+  JSON and evidence packs under `content/`; never edit those by hand.
+- **Engine**: `frontend/src/engine/forensics/` parses real formats in a Web Worker, never in the main thread, and never
+  executes evidence. Originals stay in the worker; every analysis runs on a verified working copy.
+- **Scoring**: a finding needs references to evidence. Files that the learner carves or extracts (`DV-…`) count for the
+  item they came from (`sourcesOf` in `refs.js`).
+- **Missing packs**: the course page says that the laboratory or case is not available yet. `--partial` accepts them.
+- **Failing on purpose**: three translation tests and two content freshness tests, listed in §12. `make check` stays red
+  until the rest exists.
+- **Not verified**: 13 courses had no complete second reading; the parsers were compared with third-party tools on our own
+  synthetic samples only.
 
 ### Mechanical engineering courses in the PCB track (2026-12-24)
 

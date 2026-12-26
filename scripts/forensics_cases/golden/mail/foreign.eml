@@ -1,0 +1,56 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=harbour.example;
+ i=@harbour.example; q=dns/txt; s=mail2024; t=1798173888; h=from : to :
+ subject : date; bh=PmSpOLlyl738jdy59kLFwfpJYbxuVC4pDEviH0nlJmE=;
+ b=hSx8NMJO5QveoIoPqC/p2DDqY9NCuzLm0Cf+duZetpj5KD7B9hkp8fJmcFd9iRmx2T2t8
+ iQzQ7yzismfh+eFcJxkRnGnUBkcvHZ7nTvrbm+jfRj8PrKItZswgiXbWNaoVXTczSavA9aj
+ L6HliO8VOXxgvhiRckkkF+6GH81kIbHRkh25drqX2nAnxFHj0uGzT8IF6pMYX2Q6HYgyddA
+ KrDYIWbC4YW4Hz4V7m0HE3Sdyh6+VDuzoZ8VJErgHUwSCg2aoo1w+/JIBP3HNds4gMTStBo
+ kiAcXW2mIb06q77A2vdk11I2vZNDRId0p1O6qwpB7N+thDlJ+pwEI0PL+rBg==
+From: Rafael Okoro <rafael@harbour.example>
+To: Lea Brandt <lea@harbour.example>, dock@harbour.example
+Subject: Lieferung =?utf-8?q?f=C3=BCr_Halle_3=3A_=C3=9Cbersicht?= und Fotos
+ vom Verladen am Dienstagmorgen
+Date: Tue, 12 May 2026 06:30:00 +0000
+Message-ID: <a1@harbour.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4178577791628445667=="
+
+--===============4178577791628445667==
+Content-Type: multipart/alternative;
+ boundary="===============5546005490532036594=="
+
+--===============5546005490532036594==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello Lea,
+
+see the attached list.   
+
+.
+From the dock
+
+
+
+--===============5546005490532036594==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Hello <b>Lea</b>, see <a href=3D"https://files.harbour.example/x?a=3D1&amp=
+;b=3D2">the list</a>.</p>
+
+--===============5546005490532036594==--
+
+--===============4178577791628445667==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename*0*=utf-8''%C3%9Cbersicht%20der%20Lieferungen%20f%C3%BCr%20die%20Hal;
+ filename*1*=le%203%20im%20zweiten%20Quartal%202026%2C%20endg%C3%BCltige%20Fa;
+ filename*2*=ssung.csv
+MIME-Version: 1.0
+
+cG9zaXRpb247cXVhbnRpdHkKMTsyMAo=
+
+--===============4178577791628445667==--

@@ -1,0 +1,661 @@
+{
+ "id": "lab-mail",
+ "version": 1,
+ "answers": {
+  "208-preserve": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "verified",
+     "ref": "EV-001"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-001"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-002"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-002"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-003"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-003"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-004"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-004"
+    }
+   ],
+   "why": "A message source changes easily when a program saves it again. The value shows that your copy is the exported file."
+  },
+  "208-envelope": {
+   "kind": "text",
+   "accept": [
+    "mail.cloudletter.example"
+   ],
+   "why": "SPF looks at the envelope sender, which is an address of the mailing service. The other field reports a pass for the school's domain, but it names a server that does not belong to the school, and the sender put it there."
+  },
+  "208-border": {
+   "kind": "text",
+   "accept": [
+    "203.0.113.66",
+    "[203.0.113.66]"
+   ],
+   "why": "The server of the school saw this address on the connection, so no statement of the sender is needed. The SPF record of the mailing service allows it."
+  },
+  "208-claim": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "bookmark",
+     "ref": "EV-003#header/7"
+    }
+   ],
+   "why": "The real server mail would have delivered the message inside the school, as it did with message A. The field also has another type of identifier and another time zone than the fields of this server."
+  },
+  "208-time": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "event",
+     "ref": "EV-003#header/4",
+     "utc": "2026-06-11T06:12:44Z"
+    }
+   ],
+   "why": "14:12:44 +0800 is 06:12:44 UTC. This is the earliest time in the header that does not depend on the sender."
+  },
+  "208-clock": {
+   "kind": "number",
+   "accept": [
+    "97",
+    "-97"
+   ],
+   "why": "02:20:26 is 97 seconds before 02:22:03. The two clocks differed by at least this amount. The concert hall's server wrote 02:20:14, which fits mx1, so the clock of Hostbridge was probably ahead."
+  },
+  "208-forwarded": {
+   "kind": "choice",
+   "accept": [
+    "forwarder"
+   ],
+   "why": "The first provider saw 192.0.2.130 and reported a pass. mx1 saw 198.51.100.140, the address of the forwarder. The signature of the concert hall stayed valid, so DMARC passed."
+  },
+  "208-type": {
+   "kind": "choice",
+   "accept": [
+    "zip"
+   ],
+   "why": "The file begins with 50 4B 03 04 and holds a table and a short text. A different type does not show that a file is dangerous. It shows that name and declared type are wrong."
+  },
+  "208-hash": {
+   "kind": "hash",
+   "accept": [
+    "46d678835fe5e3acf9427d3c86ae4019bcd5a09fec3817f5b05de5922f7ce8a2"
+   ],
+   "why": "This is the value of the file that a recipient would save. The value of the .eml file covers the whole message and is a different one."
+  },
+  "208-signatures": {
+   "kind": "choice",
+   "accept": [
+    "domains"
+   ],
+   "why": "A signature connects a message with a domain and shows that the signed content is unchanged. The use of an account by a person needs other records, such as the login records of the server."
+  }
+ },
+ "claims": {},
+ "keyEvidence": [],
+ "acceptable": [],
+ "timeline": [],
+ "procedures": [],
+ "clocks": [],
+ "proofs": [
+  {
+   "label": "task 208-envelope",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "authentication",
+    "server=mx1.larkfield-music.example",
+    "results",
+    "method=spf",
+    "properties",
+    "smtp.mailfrom"
+   ],
+   "equals": "mail.cloudletter.example"
+  },
+  {
+   "label": "task 208-border",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "route",
+    "by=mx1.larkfield-music.example",
+    "ip"
+   ],
+   "equals": "203.0.113.66"
+  },
+  {
+   "label": "task 208-clock",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-001:/message-0005.eml"
+   },
+   "select": [
+    "route",
+    2,
+    "delaySeconds"
+   ],
+   "equals": -97
+  },
+  {
+   "label": "task 208-forwarded",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-001:/message-0005.eml"
+   },
+   "select": [
+    "authentication",
+    "server=mx1.larkfield-music.example",
+    "results",
+    "method=spf",
+    "result"
+   ],
+   "equals": "fail"
+  },
+  {
+   "label": "task 208-type",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-003:/attachments/staff-form.pdf"
+   },
+   "select": [
+    "kind",
+    "type"
+   ],
+   "equals": "zip"
+  },
+  {
+   "label": "task 208-hash",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-003:/attachments/staff-form.pdf"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "46d678835fe5e3acf9427d3c86ae4019bcd5a09fec3817f5b05de5922f7ce8a2"
+  },
+  {
+   "label": "task 208-signatures",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-003",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "domain"
+   ],
+   "equals": "cloudletter.example"
+  },
+  {
+   "label": "signature of EV-002 is valid",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-002",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of EV-002 is unchanged",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-002",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signing domain of EV-002",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-002",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "domain"
+   ],
+   "equals": "larkfield-music.example"
+  },
+  {
+   "label": "signature of EV-003 is valid",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-003",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of EV-003 is unchanged",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-003",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signing domain of EV-003",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-003",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "domain"
+   ],
+   "equals": "cloudletter.example"
+  },
+  {
+   "label": "signature of EV-001:/message-0005.eml is valid",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0005.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of EV-001:/message-0005.eml is unchanged",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0005.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signing domain of EV-001:/message-0005.eml",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0005.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "domain"
+   ],
+   "equals": "quillon-hall.example"
+  },
+  {
+   "label": "signature of EV-001:/message-0001.eml is valid",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0001.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of EV-001:/message-0001.eml is unchanged",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0001.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signing domain of EV-001:/message-0001.eml",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0001.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "domain"
+   ],
+   "equals": "larkfield-music.example"
+  },
+  {
+   "label": "signature of EV-001:/message-0002.eml is valid",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0002.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of EV-001:/message-0002.eml is unchanged",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0002.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signing domain of EV-001:/message-0002.eml",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0002.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "domain"
+   ],
+   "equals": "cloudletter.example"
+  },
+  {
+   "label": "signature of EV-001:/message-0003.eml is valid",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0003.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of EV-001:/message-0003.eml is unchanged",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0003.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signing domain of EV-001:/message-0003.eml",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0003.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "domain"
+   ],
+   "equals": "freemail.example"
+  },
+  {
+   "label": "signature of EV-001:/message-0004.eml is valid",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0004.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of EV-001:/message-0004.eml is unchanged",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0004.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signing domain of EV-001:/message-0004.eml",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0004.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "domain"
+   ],
+   "equals": "larkfield-music.example"
+  },
+  {
+   "label": "same sender in A",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "summary",
+    "from"
+   ],
+   "equals": "\"Ines Calloway\" <ines.calloway@larkfield-music.example>"
+  },
+  {
+   "label": "same sender in B",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "summary",
+    "from"
+   ],
+   "equals": "\"Ines Calloway\" <ines.calloway@larkfield-music.example>"
+  },
+  {
+   "label": "message A has two hops",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "route",
+    "length"
+   ],
+   "equals": 2
+  },
+  {
+   "label": "message B has three hops",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "route",
+    "length"
+   ],
+   "equals": 3
+  },
+  {
+   "label": "time of the border field",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "route",
+    "by=mx1.larkfield-music.example",
+    "ms"
+   ],
+   "equals": 1781158364000
+  },
+  {
+   "label": "DMARC failed for the school's domain",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "authentication",
+    "server=mx1.larkfield-music.example",
+    "results",
+    "method=dmarc",
+    "result"
+   ],
+   "equals": "fail"
+  },
+  {
+   "label": "invented result",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "authentication",
+    "server=inbound.trusted-mail.example",
+    "results",
+    "method=dmarc",
+    "result"
+   ],
+   "equals": "pass"
+  },
+  {
+   "label": "forwarder reported a pass",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-001:/message-0005.eml"
+   },
+   "select": [
+    "authentication",
+    "server=in1.hostbridge.example",
+    "results",
+    "method=spf",
+    "result"
+   ],
+   "equals": "pass"
+  },
+  {
+   "label": "DMARC passed for the concert hall",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-001:/message-0005.eml"
+   },
+   "select": [
+    "authentication",
+    "server=mx1.larkfield-music.example",
+    "results",
+    "method=dmarc",
+    "result"
+   ],
+   "equals": "pass"
+  },
+  {
+   "label": "SPF record of the concert hall",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    "id=L7",
+    "cells",
+    "message"
+   ],
+   "equals": "quillon-hall.example. 3600 IN TXT \"v=spf1 ip4:192.0.2.130 -all\""
+  },
+  {
+   "label": "SPF record of the mailing service",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    "id=L5",
+    "cells",
+    "message"
+   ],
+   "equals": "mail.cloudletter.example. 3600 IN TXT \"v=spf1 ip4:203.0.113.64/28 -all\""
+  },
+  {
+   "label": "attachment of message A is a PDF",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-002:/attachments/summer-concert-programme.pdf"
+   },
+   "select": [
+    "kind",
+    "type"
+   ],
+   "equals": "pdf"
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": ""
+}

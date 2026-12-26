@@ -5,6 +5,7 @@ import { SITE_ORIGIN, collectRoutes } from './vite-sitemap.js'
 import { readCourseCatalog } from './courseCatalog.js'
 import { DEFAULT_LOCALE, LOCALES, LOCALE_PREFIX, OG_LOCALE, alternateLinks, localizePath, localizeTitle } from './localeRoutes.js'
 import { CRYPTO_HUB_PAGE, CRYPTO_LEVEL_PAGES } from './src/features/cryptography/seo.js'
+import { FORENSICS_HUB_PAGE, FORENSICS_PAGES } from './src/features/forensics/seo.js'
 
 const readJsonSafe = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null)
 
@@ -74,6 +75,8 @@ const STATIC_ROUTES = {
   '/drone-engineering': { title: 'Drone Engineering — VoltQuest', description: "Learn the complete quadcopter stack: frames, motors and propellers; ESC, battery and power distribution; ESP32 flight-controller architecture; IMU, barometer and receiver integration; 6-DOF flight dynamics; motor mixing; PID tuning; sensor fusion; mission planning; telemetry; fault diagnosis; failsafe and HIL contracts." },
   '/cryptography': CRYPTO_HUB_PAGE,
   ...CRYPTO_LEVEL_PAGES,
+  '/digital-forensics': FORENSICS_HUB_PAGE,
+  ...FORENSICS_PAGES,
   '/privacy': { title: 'Privacy Policy — VoltQuest', description: 'The VoltQuest privacy policy.' },
   '/terms': { title: 'Terms of Service — VoltQuest', description: 'The VoltQuest terms of service.' },
 }

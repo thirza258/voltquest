@@ -1,0 +1,319 @@
+{
+ "version": 1,
+ "generatedBy": "scripts/forensics_cases/build.py",
+ "cases": [
+  {
+   "id": "suspicious-login",
+   "version": 1,
+   "code": "INV-102",
+   "kind": "mission",
+   "level": "beginner",
+   "title": "The Suspicious Login",
+   "summary": "Two thousand failed logins in one night, and one that worked. Find the login that matters, place it in time, and say how far the evidence reaches.",
+   "minutes": 50,
+   "tools": [
+    "shell",
+    "python"
+   ],
+   "domains": [
+    "foundations"
+   ],
+   "evidence": 5,
+   "packBytes": 36526
+  },
+  {
+   "id": "altered-invoice",
+   "version": 1,
+   "code": "INV-104",
+   "kind": "mission",
+   "level": "beginner",
+   "title": "The Altered Invoice",
+   "summary": "A school and its supplier hold the same invoice with two different account numbers. Find out which copy arrived in August, what is different, and what the evidence cannot decide.",
+   "minutes": 50,
+   "tools": [
+    "exiftool",
+    "shell",
+    "powershell"
+   ],
+   "domains": [
+    "foundations"
+   ],
+   "evidence": 6,
+   "packBytes": 9868
+  },
+  {
+   "id": "missing-document",
+   "version": 1,
+   "code": "INV-105",
+   "kind": "capstone",
+   "level": "beginner",
+   "title": "The Missing Document",
+   "summary": "A grant proposal has vanished from a shared workstation the morning it is due. Work out what happened to it, and what the evidence cannot tell you.",
+   "minutes": 60,
+   "tools": [
+    "exiftool",
+    "cyberchef"
+   ],
+   "domains": [
+    "disk"
+   ],
+   "evidence": 4,
+   "packBytes": 6737
+  },
+  {
+   "id": "suspicious-email",
+   "version": 1,
+   "code": "INV-202",
+   "kind": "mission",
+   "level": "intermediate",
+   "title": "The Suspicious Email",
+   "summary": "An accountant receives new bank details in the middle of a conversation with a supplier. Find out where the message entered, which domain sent it and what the attached letter is.",
+   "minutes": 75,
+   "tools": [
+    "exiftool",
+    "python",
+    "shell",
+    "cyberchef"
+   ],
+   "domains": [
+    "network"
+   ],
+   "evidence": 5,
+   "packBytes": 17488
+  },
+  {
+   "id": "cloud-identity",
+   "version": 1,
+   "code": "INV-302",
+   "kind": "mission",
+   "level": "advanced",
+   "title": "The Cloud Identity Incident",
+   "summary": "Research storage of a hospital group was opened to a foreign account, and the log shows the name of a build engineer. Find out whose credentials changed the permissions, what closed them again, and what nobody can know.",
+   "minutes": 90,
+   "tools": [
+    "shell",
+    "aws",
+    "cyberchef"
+   ],
+   "domains": [
+    "cloud"
+   ],
+   "evidence": 6,
+   "packBytes": 12478
+  },
+  {
+   "id": "container-intrusion",
+   "version": 1,
+   "code": "INV-303",
+   "kind": "mission",
+   "level": "advanced",
+   "title": "The Container Intrusion",
+   "summary": "On the day of a big sale, a ticket shop finds a pod in its cluster that nobody ordered. The engineer on call is under suspicion. Use an image, container logs, the audit log and the registry to find out which credential started the pod, and from where.",
+   "minutes": 90,
+   "tools": [
+    "kubectl",
+    "docker",
+    "shell"
+   ],
+   "domains": [
+    "cloud"
+   ],
+   "evidence": 8,
+   "packBytes": 16311
+  },
+  {
+   "id": "lab-file-room",
+   "version": 1,
+   "code": "LAB-01",
+   "kind": "lab",
+   "level": "beginner",
+   "title": "The File Room",
+   "summary": "A print cooperative printed the wrong poster and found a picture that will not open. Practise first examination, hashing, filtering, reasoning and reporting on the same evidence.",
+   "minutes": 25,
+   "tools": [
+    "exiftool",
+    "cyberchef"
+   ],
+   "domains": [
+    "foundations",
+    "disk"
+   ],
+   "exercises": [
+    {
+     "id": "introduction-to-digital-forensics",
+     "title": "First examination of a folder"
+    },
+    {
+     "id": "file-metadata-and-hashing",
+     "title": "Fingerprints and metadata"
+    },
+    {
+     "id": "command-line-investigation",
+     "title": "Filter, count and decode"
+    },
+    {
+     "id": "digital-investigation-methodology",
+     "title": "Test two explanations"
+    },
+    {
+     "id": "forensic-documentation-and-reporting",
+     "title": "Review a draft report"
+    }
+   ],
+   "evidence": 5,
+   "packBytes": 19251
+  },
+  {
+   "id": "lab-linux",
+   "version": 1,
+   "code": "LAB-07",
+   "kind": "lab",
+   "level": "intermediate",
+   "title": "The Quiet Server",
+   "summary": "A small web server works without trouble, and nobody knows exactly how. Read its logins, its journal, its timers and its logs, and check the programs that read them.",
+   "minutes": 150,
+   "tools": [
+    "shell",
+    "python"
+   ],
+   "domains": [
+    "foundations",
+    "disk"
+   ],
+   "exercises": [
+    {
+     "id": "linux-forensics",
+     "title": "Who set up the nightly report?"
+    },
+    {
+     "id": "log-forensics-and-siem",
+     "title": "One table from three logs"
+    },
+    {
+     "id": "forensic-tool-development",
+     "title": "Check the reader before you trust it"
+    }
+   ],
+   "evidence": 6,
+   "packBytes": 96068
+  },
+  {
+   "id": "lab-mail",
+   "version": 1,
+   "code": "LAB-10",
+   "kind": "lab",
+   "level": "intermediate",
+   "title": "Two Messages, One Name",
+   "summary": "A music school received two messages with the same sender on one day. Practise reading routes, MIME parts, check results and signatures in the source of each message.",
+   "minutes": 35,
+   "tools": [
+    "python",
+    "shell",
+    "cyberchef"
+   ],
+   "domains": [
+    "network"
+   ],
+   "exercises": [
+    {
+     "id": "email-forensics",
+     "title": "Records and claims in an email header"
+    }
+   ],
+   "evidence": 4,
+   "packBytes": 9747
+  },
+  {
+   "id": "lab-memory",
+   "version": 1,
+   "code": "LAB-14",
+   "kind": "lab",
+   "level": "advanced",
+   "title": "Memory Laboratory: What Was Running?",
+   "summary": "A desktop kept connecting to an address that nobody in the studio knows. Examine its memory, separate ordinary differences from those that need an explanation, and measure how far a check can be trusted.",
+   "minutes": 120,
+   "tools": [
+    "volatility"
+   ],
+   "domains": [
+    "memory-malware"
+   ],
+   "exercises": [
+    {
+     "id": "memory-forensics-1",
+     "title": "Processes That Need an Explanation"
+    },
+    {
+     "id": "memory-forensics-2",
+     "title": "A Guided Volatility 3 Workflow"
+    },
+    {
+     "id": "advanced-memory-research",
+     "title": "Raw Structures and a Measured Check"
+    }
+   ],
+   "evidence": 8,
+   "packBytes": 199255
+  },
+  {
+   "id": "lab-cloud",
+   "version": 1,
+   "code": "LAB-15",
+   "kind": "lab",
+   "level": "advanced",
+   "title": "The Permission That Stayed",
+   "summary": "A parcel start-up gave three technical identities broad rights for one day. Compare the audit logs of three clouds, follow a key and a role across accounts, and find out what the log archive does not hold.",
+   "minutes": 60,
+   "tools": [
+    "shell",
+    "aws",
+    "cyberchef"
+   ],
+   "domains": [
+    "cloud"
+   ],
+   "exercises": [
+    {
+     "id": "cloud-forensics",
+     "title": "Three clouds, one change ticket"
+    },
+    {
+     "id": "cloud-and-enterprise-forensic-architecture",
+     "title": "Is the archive complete?"
+    }
+   ],
+   "evidence": 8,
+   "packBytes": 33345
+  },
+  {
+   "id": "lab-containers",
+   "version": 1,
+   "code": "LAB-16",
+   "kind": "lab",
+   "level": "advanced",
+   "title": "The Layer Below",
+   "summary": "A vegetable box shop asks two questions about its cluster: is a deleted password file really gone from an image, and why was one order charged twice? Open the layers, read the runtime and audit records, and put four logs with different clocks into order.",
+   "minutes": 60,
+   "tools": [
+    "docker",
+    "kubectl",
+    "shell"
+   ],
+   "domains": [
+    "cloud"
+   ],
+   "exercises": [
+    {
+     "id": "container-and-kubernetes-forensics",
+     "title": "A deleted file in an image"
+    },
+    {
+     "id": "distributed-systems-forensics",
+     "title": "One order in four logs"
+    }
+   ],
+   "evidence": 10,
+   "packBytes": 15896
+  }
+ ]
+}

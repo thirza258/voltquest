@@ -73,6 +73,16 @@
       "key": "courses"
     },
     {
+      "id": "digital-forensics",
+      "title": "Digital Forensics & Cyber Investigation Academy",
+      "label": "Digital Forensics",
+      "hubTitle": "Learn Digital Forensics from Beginner to Expert — VoltQuest",
+      "domain": "security-hpc",
+      "route": "/digital-forensics",
+      "file": "digital-forensics.json",
+      "key": "courses"
+    },
+    {
       "id": "matlab",
       "title": "MATLAB Numerical Computing & Simulation",
       "label": "MATLAB",

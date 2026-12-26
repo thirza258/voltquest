@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Account</key>
+	<dict>
+		<key>Name</key>
+		<string>Dina Example</string>
+		<key>Identifier</key>
+		<string>dina@harbor.example</string>
+	</dict>
+	<key>Badge Count</key>
+	<integer>7</integer>
+	<key>Big</key>
+	<integer>9223372036854775807</integer>
+	<key>Negative</key>
+	<integer>-42</integer>
+	<key>Ratio</key>
+	<real>0.25</real>
+	<key>Whole</key>
+	<real>3.0</real>
+	<key>Enabled</key>
+	<true/>
+	<key>Hidden</key>
+	<false/>
+	<key>Last Sync</key>
+	<date>2026-03-02T08:00:00Z</date>
+	<key>lastBackupAt</key>
+	<integer>1772440215</integer>
+	<key>Token</key>
+	<data>
+	AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJw==
+	</data>
+	<key>Folders</key>
+	<array>
+		<string>Inbox</string>
+		<string>Archive/2026</string>
+		<dict>
+			<key>Name</key>
+			<string>Übersee ✓</string>
+			<key>Unread</key>
+			<integer>0</integer>
+		</dict>
+	</array>
+	<key>Empty</key>
+	<array/>
+	<key>Slash/Key#1:x</key>
+	<string>escaped</string>
+	<key>Nested</key>
+	<data>
+	YnBsaXN0MDDRAQJVaW5uZXKjAwQFEAEQAtEGB1RkZWVwM0HHqr2AAAAACAsRFRcZHCEA
+	AAAAAAABAQAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAKg==
+	</data>
+</dict>
+</plist>

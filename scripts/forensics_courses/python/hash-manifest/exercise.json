@@ -1,0 +1,20 @@
+{
+ "title": "Hash every file in an evidence container",
+ "brief": [
+  "A manifest is the shortest useful document in forensics: one line for each file, with its size and SHA-256 value. It lets somebody else prove, years later, that they are looking at the same content.",
+  "The file room of the print cooperative was collected twice as a ZIP container. Write two functions. The first builds a manifest from a container without unpacking it to disk. The second compares two manifests and says what was added, removed and changed."
+ ],
+ "level": "beginner",
+ "minutes": 30,
+ "courses": ["command-line-investigation"],
+ "mounts": [
+  { "pack": "lab-file-room", "path": "evidence/EV-001/file-room.zip", "as": "file-room.zip" },
+  { "pack": "lab-file-room", "path": "evidence/EV-002/file-room-backup-2026-05-15.zip", "as": "backup.zip" }
+ ],
+ "hints": [
+  "zipfile.ZipFile(path) gives infolist(). An entry with is_dir() is a folder and has no content to hash.",
+  "Read a member in blocks: with archive.open(info) as member, call member.read(65536) until it returns b''. The hash object takes one block after the other.",
+  "For the comparison, turn each manifest into a dictionary from path to sha256. Set operations on the keys give the added and removed paths."
+ ],
+ "limits": "A manifest proves equal content. It says nothing about who wrote the file, when, or whether the first copy was already altered."
+}

@@ -1,0 +1,180 @@
+{
+ "tools": {
+  "python email": "3.12.16",
+  "dkimpy": "1.1.8"
+ },
+ "samples": {
+  "own.eml": {
+   "headers": [
+    [
+     "From",
+     "Bayleaf Accounts <accounts@bayleaf.example>"
+    ],
+    [
+     "Reply-To",
+     "accounts@bayleaf-billing.test"
+    ],
+    [
+     "To",
+     "Ana Sørensen <ana@northwind.example>"
+    ],
+    [
+     "Subject",
+     "Invoice 8841 – overdue"
+    ]
+   ],
+   "fields": 15,
+   "date": 1772419317.0,
+   "parts": [
+    {
+     "section": "1.1",
+     "type": "text/plain",
+     "name": "",
+     "size": 98,
+     "sha256": "7ed57c91e0ce45da763055e327f4b1211f300a39dd7e13d542473de3a97ba511"
+    },
+    {
+     "section": "1.2",
+     "type": "text/html",
+     "name": "",
+     "size": 219,
+     "sha256": "50995101c7e62508da24fd53cea962227d5a6e9501cda61a09c0a3cbc02659a3"
+    },
+    {
+     "section": "2",
+     "type": "application/pdf",
+     "name": "invoice-8841.pdf",
+     "size": 777,
+     "sha256": "42968c4869362db43dd8fb9c82d11fb9c680aca4f77c70f2ec8ffdf5ea023de7"
+    },
+    {
+     "section": "3",
+     "type": "application/octet-stream",
+     "name": "Rechnung März.bin",
+     "size": 7,
+     "sha256": "7eace3c56d395ece354023cbfdc0af53cc4bad9b2ac034d6de1314b5ff04a02c"
+    },
+    {
+     "section": "4",
+     "type": "message/rfc822",
+     "name": "original.eml",
+     "size": 306,
+     "sha256": "3a630cdee68d8eb72e4f0e057d2620043fb3d3e6c8763b61eb5af9bb909d8f97"
+    }
+   ],
+   "dkim": true,
+   "record": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7Y2UwQJC7uID4Rns4WT039Q31KSivbgAt0LMcrM1kgTsp86UH6OE/I3Cop/XcJ7DVVpwiQIN0MeSdkqjxNp56U08Xbm30BSXi3iQD+xVGHClsjIbqrUBS8cPWcSB7DkiRYDp+WAEDEQbgADfyUtj9UtbtQJTD+TTDsQbvvjh46Qft8dqtke2pzR1yf3U1H+xe0I04Nui2eYp0eBQJRLw/IKT3iaMUycBdgM33STShaMxQSIHDjyAx9QJwI6r4AyeGLHnXA6GTMld6R821GOAacNaUG8h97l5S9NBB6XSosN+XZqhq3iakiJ/s+hqmm6RjamS2kCSydl5kUwZ3FWmQwIDAQAB"
+  },
+  "foreign.eml": {
+   "headers": [
+    [
+     "From",
+     "Rafael Okoro <rafael@harbour.example>"
+    ],
+    [
+     "To",
+     "Lea Brandt <lea@harbour.example>, dock@harbour.example"
+    ],
+    [
+     "Subject",
+     "Lieferung für Halle 3: Übersicht und Fotos vom Verladen am Dienstagmorgen"
+    ]
+   ],
+   "fields": 8,
+   "date": 1778567400.0,
+   "parts": [
+    {
+     "section": "1.1",
+     "type": "text/plain",
+     "name": "",
+     "size": 65,
+     "sha256": "711118c238d45c30d93d07ee90565b1689d6fa02d5cbbff0d0a171b4f5777e08"
+    },
+    {
+     "section": "1.2",
+     "type": "text/html",
+     "name": "",
+     "size": 98,
+     "sha256": "2341d8bd3824a0b471881fe6fc72e30ec4ede5ccce14d30a3a53206bba500313"
+    },
+    {
+     "section": "2",
+     "type": "text/csv",
+     "name": "Übersicht der Lieferungen für die Halle 3 im zweiten Quartal 2026, endgültige Fassung.csv",
+     "size": 23,
+     "sha256": "1c4479a0790fd07a9d194f7bc6e534f3c0aeba62716933959ca9bc3303ed5152"
+    }
+   ],
+   "dkim": true,
+   "record": "mail2024._domainkey.harbour.example. 3600 IN TXT ( \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxNY5j4ywwMDoheWYYJJm0swZ/OwOovyeXGjlv3O1PTcRk6Kvxj0ClMb2Nd2Tl81uyzAKV0sMe9c6rDliv6CSpMhanUWxuni/dycfUrSqdr6BNo51LB7KNi86rbAkagwFttUvvzA3bkVt3uyg8Ba1ADMav4J5\"\n    \"36pNp9eRZ35whmiERufRXCbNaXf4XvC4O5GdDH9Iu/BJ71EE0ct5v7JVRmxRiFyGKroJHQ1aLaD90T/WaHlOfjS4XLSPPhgf9Blh8iMFYcx9tvTvDtASwaL80BMB/PzpHEBDHRH6iII3gGOO5wtppEjAzZGMkxh7y7tXmUuzNBzS0OpOD8XpzbQLmQIDAQAB\" )\n"
+  },
+  "changed.eml": {
+   "headers": [
+    [
+     "From",
+     "Bayleaf Accounts <accounts@bayleaf.example>"
+    ],
+    [
+     "Reply-To",
+     "accounts@bayleaf-billing.test"
+    ],
+    [
+     "To",
+     "Ana Sørensen <ana@northwind.example>"
+    ],
+    [
+     "Subject",
+     "Invoice 8841 – overdue"
+    ]
+   ],
+   "fields": 15,
+   "date": 1772419317.0,
+   "parts": [
+    {
+     "section": "1.1",
+     "type": "text/plain",
+     "name": "",
+     "size": 99,
+     "sha256": "5acbfcf1a790eeef98aa134a5abbe7445e2cf80180f1444e4f08221eb5fd2847"
+    },
+    {
+     "section": "1.2",
+     "type": "text/html",
+     "name": "",
+     "size": 219,
+     "sha256": "50995101c7e62508da24fd53cea962227d5a6e9501cda61a09c0a3cbc02659a3"
+    },
+    {
+     "section": "2",
+     "type": "application/pdf",
+     "name": "invoice-8841.pdf",
+     "size": 777,
+     "sha256": "42968c4869362db43dd8fb9c82d11fb9c680aca4f77c70f2ec8ffdf5ea023de7"
+    },
+    {
+     "section": "3",
+     "type": "application/octet-stream",
+     "name": "Rechnung März.bin",
+     "size": 7,
+     "sha256": "7eace3c56d395ece354023cbfdc0af53cc4bad9b2ac034d6de1314b5ff04a02c"
+    },
+    {
+     "section": "4",
+     "type": "message/rfc822",
+     "name": "original.eml",
+     "size": 306,
+     "sha256": "3a630cdee68d8eb72e4f0e057d2620043fb3d3e6c8763b61eb5af9bb909d8f97"
+    }
+   ],
+   "dkim": false,
+   "record": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7Y2UwQJC7uID4Rns4WT039Q31KSivbgAt0LMcrM1kgTsp86UH6OE/I3Cop/XcJ7DVVpwiQIN0MeSdkqjxNp56U08Xbm30BSXi3iQD+xVGHClsjIbqrUBS8cPWcSB7DkiRYDp+WAEDEQbgADfyUtj9UtbtQJTD+TTDsQbvvjh46Qft8dqtke2pzR1yf3U1H+xe0I04Nui2eYp0eBQJRLw/IKT3iaMUycBdgM33STShaMxQSIHDjyAx9QJwI6r4AyeGLHnXA6GTMld6R821GOAacNaUG8h97l5S9NBB6XSosN+XZqhq3iakiJ/s+hqmm6RjamS2kCSydl5kUwZ3FWmQwIDAQAB"
+  }
+ },
+ "mbox": {
+  "messages": 2,
+  "ids": [
+   "<20260302.8841@bayleaf-billing.test>",
+   "<a1@harbour.example>"
+  ]
+ }
+}

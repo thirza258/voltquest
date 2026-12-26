@@ -1,0 +1,365 @@
+{
+ "id": "missing-document",
+ "version": 1,
+ "answers": {
+  "t-hash": {
+   "kind": "hash",
+   "accept": [
+    "388066c206794e4e798143920ad7a8f5d10cbdebb23f0b3f841d545c94462b7a"
+   ],
+   "why": "The inventory gives the content identity of the final version before Monday."
+  },
+  "t-where": {
+   "kind": "text",
+   "accept": [
+    "/Shared/Archive/2019/scan-0417.pdf",
+    "Shared/Archive/2019/scan-0417.pdf",
+    "Archive/2019/scan-0417.pdf",
+    "scan-0417.pdf",
+    "EV-001:/Shared/Archive/2019/scan-0417.pdf"
+   ],
+   "why": "Equal SHA-256 values mean equal content, whatever the file is called."
+  },
+  "t-format": {
+   "kind": "choice",
+   "accept": [
+    "docx"
+   ],
+   "why": "It starts with PK, the ZIP signature, and contains word/document.xml."
+  },
+  "t-time": {
+   "kind": "time",
+   "accept": [
+    "2026-03-02T02:41:57Z"
+   ],
+   "why": "09:41:57 WIB minus seven hours is 02:41:57 UTC. Two independent logs agree.",
+   "toleranceSeconds": 1
+  },
+  "t-account": {
+   "kind": "text",
+   "accept": [
+    "frontdesk"
+   ],
+   "why": "The account is shared, so this names an account and not a person."
+  },
+  "t-author": {
+   "kind": "text",
+   "accept": [
+    "Dina Prameswari"
+   ],
+   "why": "Office stores the author in docProps/core.xml. It is a setting anyone can change, so it supports rather than proves identity."
+  },
+  "t-deleted": {
+   "kind": "text",
+   "accept": [
+    "Grants/Grant-Proposal-2026-draft1.docx",
+    "Grant-Proposal-2026-draft1.docx",
+    "S:\\Grants\\Grant-Proposal-2026-draft1.docx"
+   ],
+   "why": "It was the January draft. Its inventory hash differs from the final version."
+  }
+ },
+ "claims": {
+  "c-exists": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-001:/Shared/Archive/2019/scan-0417.pdf",
+    "EV-002#L7"
+   ],
+   "why": "The SHA-256 of scan-0417.pdf equals the value recorded for Grant-Proposal-2026.docx on Friday.",
+   "confidence": [
+    "high"
+   ]
+  },
+  "c-renamed": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-003#L5",
+    "EV-004#L6"
+   ],
+   "why": "The server log and the workstation log record the same rename at the same second.",
+   "confidence": [
+    "high"
+   ]
+  },
+  "c-raka": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-003#L7",
+    "EV-002#L7",
+    "EV-002#L6"
+   ],
+   "why": "The deleted file is draft 1, with a different hash. The final version was already in the archive folder by then.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-changed": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-001:/Shared/Archive/2019/scan-0417.pdf",
+    "EV-002#L7"
+   ],
+   "why": "Equal hashes before and after rule out a content change.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-person": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-003#L5",
+    "EV-004#L6",
+    "EV-004#L5"
+   ],
+   "why": "The logs identify the account frontdesk. Reception was unattended, and nothing in the evidence identifies the person.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "c-intent": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-003#L5",
+    "EV-001:/Shared/Archive/2019/scan-0417.pdf"
+   ],
+   "why": "A misleading name and extension in an old folder is suspicious, but the evidence records an action, not a motive.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ },
+ "keyEvidence": [
+  {
+   "ref": "EV-001:/Shared/Archive/2019/scan-0417.pdf",
+   "label": "The proposal under its new name",
+   "why": "Content identity shows that this is the missing document."
+  },
+  {
+   "ref": "EV-002#L7",
+   "label": "Friday's inventory row for the proposal",
+   "why": "Gives the hash of the final version before the incident."
+  },
+  {
+   "ref": "EV-003#L5",
+   "label": "Server log: rename",
+   "why": "Shows the action, the account, the source and the destination."
+  },
+  {
+   "ref": "EV-004#L6",
+   "label": "Workstation log: rename",
+   "why": "Independent second source for the same action."
+  },
+  {
+   "ref": "EV-003#L7",
+   "label": "Server log: deletion of draft 1",
+   "why": "Explains Raka's memory and clears the final version."
+  }
+ ],
+ "acceptable": [
+  "EV-002#L6",
+  "EV-003#L4",
+  "EV-003#L9",
+  "EV-004#L5",
+  "EV-004#L7",
+  "EV-004#L8",
+  "EV-004#L4",
+  "EV-003#L6",
+  "EV-001:/Shared/Reception/visitor-notes.txt"
+ ],
+ "timeline": [
+  {
+   "ref": "EV-002#L7",
+   "utc": "2026-02-27T09:12:33Z",
+   "label": "Final version last modified",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-003#L4",
+   "utc": "2026-03-02T02:05:12Z",
+   "label": "Proposal opened by frontdesk",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-003#L5",
+   "utc": "2026-03-02T02:41:57Z",
+   "label": "Proposal renamed to scan-0417.pdf",
+   "why": "",
+   "toleranceSeconds": 1,
+   "also": [
+    "EV-004#L6"
+   ]
+  },
+  {
+   "ref": "EV-003#L7",
+   "utc": "2026-03-02T02:43:20Z",
+   "label": "Draft 1 deleted by raka",
+   "why": "",
+   "toleranceSeconds": 1,
+   "also": [
+    "EV-004#L8"
+   ]
+  },
+  {
+   "ref": "EV-003#L9",
+   "utc": "2026-03-02T03:12:08Z",
+   "label": "Dina's search finds nothing",
+   "why": "",
+   "toleranceSeconds": 1
+  }
+ ],
+ "procedures": [
+  {
+   "label": "Files compared by hash",
+   "ops": [
+    "fs.hash",
+    "fs.hashAll"
+   ],
+   "ref": "EV-001"
+  },
+  {
+   "label": "Embedded metadata inspected",
+   "ops": [
+    "fs.stat"
+   ],
+   "ref": "EV-001:/Shared/Archive/2019/scan-0417.pdf"
+  },
+  {
+   "label": "Server log examined",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-003"
+  },
+  {
+   "label": "Second log used to corroborate",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-004"
+  },
+  {
+   "label": "Sources merged on one timeline",
+   "ops": [
+    "timeline.collect"
+   ]
+  }
+ ],
+ "clocks": [
+  {
+   "evidence": "EV-003",
+   "offsetMinutes": 420,
+   "skewSeconds": 0
+  },
+  {
+   "evidence": "EV-001",
+   "offsetMinutes": 420,
+   "skewSeconds": 0
+  }
+ ],
+ "proofs": [
+  {
+   "label": "task t-hash",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "rows",
+    "id=L7",
+    "cells",
+    "sha256"
+   ],
+   "equals": "388066c206794e4e798143920ad7a8f5d10cbdebb23f0b3f841d545c94462b7a"
+  },
+  {
+   "label": "task t-where",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-001:/Shared/Archive/2019/scan-0417.pdf"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "388066c206794e4e798143920ad7a8f5d10cbdebb23f0b3f841d545c94462b7a"
+  },
+  {
+   "label": "task t-format",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/Shared/Archive/2019/scan-0417.pdf"
+   },
+   "select": [
+    "kind",
+    "type"
+   ],
+   "equals": "docx"
+  },
+  {
+   "label": "task t-time",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    "id=L6",
+    "utc"
+   ],
+   "equals": "2026-03-02T02:41:57Z"
+  },
+  {
+   "label": "task t-account",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "rows",
+    "id=L5",
+    "cells",
+    "user"
+   ],
+   "equals": "frontdesk"
+  },
+  {
+   "label": "task t-author",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/Shared/Archive/2019/scan-0417.pdf"
+   },
+   "select": [
+    "metadata",
+    "label=Author",
+    "value"
+   ],
+   "equals": "Dina Prameswari"
+  },
+  {
+   "label": "task t-deleted",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "action=delete"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "path"
+   ],
+   "equals": "Grants/Grant-Proposal-2026-draft1.docx"
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": "At 09:41:57 WIB (02:41:57 UTC) the shared account frontdesk renamed Grants/Grant-Proposal-2026.docx to Archive/2019/scan-0417.pdf. Raka's deletion 83 seconds later removed only the January draft. The final proposal was never lost: its SHA-256 matches the renamed file."
+}

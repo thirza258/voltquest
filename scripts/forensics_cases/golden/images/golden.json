@@ -1,0 +1,974 @@
+{
+ "tools": {
+  "libewf (pyewf)": "20260924",
+  "libvmdk (pyvmdk)": "20260714",
+  "libvhdi (pyvhdi)": "20260901",
+  "dissect.evidence": "3.13",
+  "dissect.hypervisor": "3.21",
+  "ewfacquire and ewfverify": "20260924",
+  "qemu-img": "2.12.0(v2.12.0-19097-g85fa07f04ef)"
+ },
+ "media": {
+  "small": {
+   "size": 102400,
+   "md5": "af51c7c663937bf7253cc6e6ec7e0460",
+   "sha1": "f49a0fb94c651da9117369f1eadec04965ec6867",
+   "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+  },
+  "before": {
+   "size": 4194304,
+   "md5": "994fc63deefd302d1822061b04c1f74f",
+   "sha1": "c2e8bba71476e375c14414b5b94f24c820e57646",
+   "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+  },
+  "after": {
+   "size": 4194304,
+   "md5": "c652d5656e52133a0b59db9119b6a970",
+   "sha1": "f48d2aa3fe877cd4db321b4e5951dd47136dd2fd",
+   "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964"
+  },
+  "later": {
+   "size": 4194304,
+   "md5": "94e0fa05b7744f4e7a2e3b4ebea11c29",
+   "sha1": "2e90af91ca5dfd58c967d81fd360b20c6bacb2fe",
+   "sha256": "fac6f8c527adf04d948a8028b166c31ae24f5fad20d849441b5f12d8cf9abd0c"
+  }
+ },
+ "samples": {
+  "ewfacquire-encase5.E01": {
+   "file": "ewfacquire-encase5.E01",
+   "size": 36962,
+   "sha256": "d14bfad8804b5ebb1276b9833408d4fb2a48c41bbe9dc18bc6ab0297000af9f5",
+   "content": "small",
+   "readings": {
+    "libewf": {
+     "mediaSize": 102400,
+     "sectorSize": 512,
+     "chunkSize": 32768,
+     "header": {
+      "case_number": "VQ-2026-014",
+      "description": "Reception PC, SSD",
+      "examiner_name": "R. Wibisana",
+      "evidence_number": "EV-001",
+      "notes": "Synthetic teaching data",
+      "acquiry_date": "Fri Dec 25 04:57:00 2026",
+      "system_date": "Fri Dec 25 04:57:00 2026",
+      "acquiry_operating_system": "Darwin",
+      "acquiry_software_version": "20260924"
+     },
+     "hashes": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460"
+     },
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "dissect.evidence": {
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "ewfverify": {
+     "success": true,
+     "calculated": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "damagedSectors": []
+    }
+   }
+  },
+  "ewfacquire-encase7.E01": {
+   "file": "ewfacquire-encase7.E01",
+   "size": 37432,
+   "sha256": "7e5ff8a9b40d83e3846a9db3163c2e3b3ecfe82b6a773c98fa9aafc560aefff8",
+   "content": "small",
+   "readings": {
+    "libewf": {
+     "mediaSize": 102400,
+     "sectorSize": 512,
+     "chunkSize": 8192,
+     "header": {
+      "case_number": "VQ-2026-014",
+      "description": "Reception PC, SSD",
+      "examiner_name": "R. Wibisana",
+      "evidence_number": "EV-001",
+      "notes": "Synthetic teaching data",
+      "acquiry_date": "Fri Dec 25 04:57:00 2026",
+      "system_date": "Fri Dec 25 04:57:00 2026",
+      "acquiry_operating_system": "Darwin",
+      "acquiry_software_version": "20260924",
+      "extents": "0"
+     },
+     "hashes": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "dissect.evidence": {
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "ewfverify": {
+     "success": true,
+     "calculated": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "damagedSectors": []
+    }
+   }
+  },
+  "ewfacquire-ewfx.e01": {
+   "file": "ewfacquire-ewfx.e01",
+   "size": 37223,
+   "sha256": "0446aa94c5a421cb38da155a0b3c5246443219ccc3b806a2633c05ee0387bef8",
+   "content": "small",
+   "readings": {
+    "libewf": {
+     "mediaSize": 102400,
+     "sectorSize": 512,
+     "chunkSize": 8192,
+     "header": {
+      "case_number": "VQ-2026-014",
+      "description": "Reception PC, SSD",
+      "examiner_name": "R. Wibisana",
+      "evidence_number": "EV-001",
+      "notes": "Synthetic teaching data",
+      "acquiry_date": "Fri Dec 25 04:57:00 2026 UTC",
+      "system_date": "Fri Dec 25 04:57:00 2026",
+      "acquiry_operating_system": "Darwin",
+      "acquiry_software_version": "20260924"
+     },
+     "hashes": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "dissect.evidence": {
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "ewfverify": {
+     "success": true,
+     "calculated": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "damagedSectors": []
+    }
+   }
+  },
+  "ewfacquire-ftk.E01": {
+   "file": "ewfacquire-ftk.E01",
+   "size": 36534,
+   "sha256": "d930ddb5e418cdd6d8593c3a7cda90b3ae368a6ef264b54294fdcc5347d9c309",
+   "content": "small",
+   "readings": {
+    "libewf": {
+     "mediaSize": 102400,
+     "sectorSize": 512,
+     "chunkSize": 32768,
+     "header": {
+      "case_number": "VQ-2026-014",
+      "description": "Reception PC, SSD",
+      "examiner_name": "R. Wibisana",
+      "evidence_number": "EV-001",
+      "notes": "Synthetic teaching data",
+      "acquiry_date": "Fri Dec 25 04:57:00 2026",
+      "system_date": "Fri Dec 25 04:57:00 2026",
+      "acquiry_operating_system": "Darwin",
+      "acquiry_software_version": "20260924",
+      "compression_level": "f"
+     },
+     "hashes": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460"
+     },
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "dissect.evidence": {
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "ewfverify": {
+     "success": true,
+     "calculated": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "damagedSectors": []
+    }
+   }
+  },
+  "ewfacquire-linen6.E01": {
+   "file": "ewfacquire-linen6.E01",
+   "size": 37030,
+   "sha256": "31dc68a3e555fbeb5c9b24ee2413133a7d1ea4af6c02adbb11271e74919ff06a",
+   "content": "small",
+   "readings": {
+    "libewf": {
+     "mediaSize": 102400,
+     "sectorSize": 512,
+     "chunkSize": 8192,
+     "header": {
+      "case_number": "VQ-2026-014",
+      "description": "Reception PC, SSD",
+      "examiner_name": "R. Wibisana",
+      "evidence_number": "EV-001",
+      "notes": "Synthetic teaching data",
+      "acquiry_date": "Fri Dec 25 04:57:00 2026",
+      "system_date": "Fri Dec 25 04:57:00 2026",
+      "acquiry_operating_system": "Darwin",
+      "acquiry_software_version": "20260924"
+     },
+     "hashes": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "dissect.evidence": {
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "ewfverify": {
+     "success": true,
+     "calculated": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "damagedSectors": []
+    }
+   }
+  },
+  "ewfacquire-smart.s01": {
+   "file": "ewfacquire-smart.s01",
+   "size": 34236,
+   "sha256": "018f9ab6563e84c517b1e2596f0d0a05a75a3e965d940b225fa15880508e7136",
+   "content": "small",
+   "readings": {
+    "libewf": {
+     "mediaSize": 102400,
+     "sectorSize": 512,
+     "chunkSize": 8192,
+     "header": {
+      "case_number": "VQ-2026-014",
+      "description": "Reception PC, SSD",
+      "examiner_name": "R. Wibisana",
+      "evidence_number": "EV-001",
+      "notes": "Synthetic teaching data",
+      "acquiry_date": "Fri Dec 25 04:57:00 2026",
+      "system_date": "Fri Dec 25 04:57:00 2026",
+      "acquiry_operating_system": "Darwin",
+      "acquiry_software_version": "20260924",
+      "compression_level": "f"
+     },
+     "hashes": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460"
+     },
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "dissect.evidence": {
+     "error": "EWFError: Unknown size of last chunk",
+     "difference": "dissect.evidence leaves out the 76-byte section descriptor when it computes where a SMART table ends, so it cannot find the end of the last chunk"
+    },
+    "ewfverify": {
+     "success": true,
+     "calculated": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "damagedSectors": []
+    }
+   }
+  },
+  "own-base.vmdk": {
+   "file": "own-base.vmdk.gz",
+   "size": 393216,
+   "sha256": "6b5f9cf1c58bec7380a3eea7edfda97a53763e079ed76faecced531ac5422b36",
+   "content": "before",
+   "readings": {
+    "libvmdk": {
+     "mediaSize": 4194304,
+     "contentId": "8ac0d8d9",
+     "parentContentId": "ffffffff",
+     "parentFile": null,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "dissect.hypervisor": {
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "qemu-img": {
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2",
+     "map": [
+      [
+       0,
+       65536,
+       "stored",
+       65536
+      ],
+      [
+       65536,
+       131072,
+       "zero",
+       null
+      ],
+      [
+       196608,
+       65536,
+       "stored",
+       131072
+      ],
+      [
+       262144,
+       720896,
+       "zero",
+       null
+      ],
+      [
+       983040,
+       131072,
+       "stored",
+       196608
+      ],
+      [
+       1114112,
+       2031616,
+       "zero",
+       null
+      ],
+      [
+       3145728,
+       65536,
+       "stored",
+       327680
+      ],
+      [
+       3211264,
+       983040,
+       "zero",
+       null
+      ]
+     ],
+     "check": "No errors were found on the image."
+    }
+   }
+  },
+  "own-damaged.E01": {
+   "file": "own-damaged.E01",
+   "size": 37745,
+   "sha256": "b1dd84d31f2f75fee25d7ddc6250c2855b2051ce556defe97dcc8e48d414e079",
+   "content": "small",
+   "readings": {
+    "libewf": {
+     "mediaSize": 102400,
+     "sectorSize": 512,
+     "chunkSize": 32768,
+     "header": {
+      "case_number": "VQ-2026-014",
+      "description": "Reception PC, SSD",
+      "examiner_name": "R. Wibisana",
+      "evidence_number": "EV-001",
+      "notes": "Synthetic teaching data",
+      "acquiry_date": "Mon Mar  2 03:41:00 2026",
+      "system_date": "Mon Mar  2 03:41:07 2026",
+      "acquiry_software_version": "VoltQuest writer"
+     },
+     "hashes": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "sha256": "f627ca4c2c322f15db26152df306bd4f983f0146409b81a4341b9b340c365a16",
+     "difference": "pyewf returns zeros for every chunk that fails its checksum; ewfverify and the JavaScript reader keep the bytes that can be unpacked"
+    },
+    "dissect.evidence": {
+     "error": "error: Error -3 while decompressing data: invalid block type",
+     "difference": "dissect.evidence ignores checksums and stops at a chunk that cannot be unpacked"
+    },
+    "ewfverify": {
+     "success": false,
+     "calculated": {
+      "MD5": "f586a38734d68acae5a87aede462c646",
+      "SHA1": "1fed53b64f5b28d8ec7748abcbacec07fd5bd67b"
+     },
+     "damagedSectors": [
+      [
+       0,
+       127
+      ],
+      [
+       192,
+       199
+      ]
+     ]
+    }
+   }
+  },
+  "own-delta.avhdx": {
+   "file": "own-delta.avhdx.gz",
+   "size": 8388608,
+   "sha256": "c5907f797c26321ac3cd972340fe3b735c8f6f088849a1a7b9e60d7e6020e4e7",
+   "content": "after",
+   "parent": "own-dynamic.vhdx",
+   "readings": {
+    "libvhdi": {
+     "mediaSize": 4194304,
+     "sectorSize": 512,
+     "diskType": "differencing",
+     "dataWriteId": "d43e8726-b93a-4304-9454-af8f71c49db9",
+     "parentDataWriteId": "856d020f-d88e-4818-81f2-efaa8e9afca4",
+     "parentFile": "\\\\?\\C:\\VMs\\reception\\own-dynamic.vhdx",
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964"
+    },
+    "dissect.hypervisor": {
+     "diskId": "3d212225-eb15-49ba-9ae9-fac3119b9700",
+     "blockSize": 1048576,
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964"
+    },
+    "qemu-img": {
+     "error": "qemu-img: Could not open 'own-delta.avhdx': Could not open 'own-delta.avhdx': Operation not supported"
+    }
+   }
+  },
+  "own-delta.vmdk": {
+   "file": "own-delta.vmdk.gz",
+   "size": 327680,
+   "sha256": "158ccb4c217ee38aa5b64ead85e5315acf46d5dd06c6f42c4e53cc761d14410c",
+   "content": "after",
+   "parent": "own-base.vmdk",
+   "readings": {
+    "libvmdk": {
+     "mediaSize": 4194304,
+     "contentId": "09de1ce0",
+     "parentContentId": "8ac0d8d9",
+     "parentFile": "own-base.vmdk",
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964"
+    },
+    "dissect.hypervisor": {
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964"
+    },
+    "qemu-img": {
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964",
+     "map": [
+      [
+       0,
+       196608,
+       "parent",
+       null
+      ],
+      [
+       196608,
+       65536,
+       "stored",
+       65536
+      ],
+      [
+       262144,
+       720896,
+       "parent",
+       null
+      ],
+      [
+       983040,
+       131072,
+       "stored",
+       131072
+      ],
+      [
+       1114112,
+       983040,
+       "parent",
+       null
+      ],
+      [
+       2097152,
+       65536,
+       "stored",
+       262144
+      ],
+      [
+       2162688,
+       2031616,
+       "parent",
+       null
+      ]
+     ],
+     "check": "No errors were found on the image."
+    }
+   }
+  },
+  "own-delta2.vmdk": {
+   "file": "own-delta2.vmdk.gz",
+   "size": 196608,
+   "sha256": "498e5484eb9e71d62457ecf59b04e4538f1321cbc262edb153f61b729ea198c6",
+   "content": "later",
+   "parent": "own-delta.vmdk",
+   "readings": {
+    "libvmdk": {
+     "mediaSize": 4194304,
+     "contentId": "23c50f89",
+     "parentContentId": "09de1ce0",
+     "parentFile": "own-delta.vmdk",
+     "sha256": "fac6f8c527adf04d948a8028b166c31ae24f5fad20d849441b5f12d8cf9abd0c"
+    },
+    "dissect.hypervisor": {
+     "sha256": "fac6f8c527adf04d948a8028b166c31ae24f5fad20d849441b5f12d8cf9abd0c"
+    },
+    "qemu-img": {
+     "sha256": "fac6f8c527adf04d948a8028b166c31ae24f5fad20d849441b5f12d8cf9abd0c",
+     "map": [
+      [
+       0,
+       196608,
+       "parent",
+       null
+      ],
+      [
+       196608,
+       65536,
+       "stored",
+       65536
+      ],
+      [
+       262144,
+       3670016,
+       "parent",
+       null
+      ],
+      [
+       3932160,
+       65536,
+       "stored",
+       131072
+      ],
+      [
+       3997696,
+       196608,
+       "parent",
+       null
+      ]
+     ],
+     "check": "No errors were found on the image."
+    }
+   }
+  },
+  "own-dynamic.vhdx": {
+   "file": "own-dynamic.vhdx.gz",
+   "size": 7340032,
+   "sha256": "8fb0a979d67cb74d99227b21c1032eb9ebe8976afad44f1988292b89a1ab5c6b",
+   "content": "before",
+   "readings": {
+    "libvhdi": {
+     "mediaSize": 4194304,
+     "sectorSize": 512,
+     "diskType": "dynamic",
+     "dataWriteId": "856d020f-d88e-4818-81f2-efaa8e9afca4",
+     "parentDataWriteId": null,
+     "parentFile": null,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "dissect.hypervisor": {
+     "diskId": "3d212225-eb15-49ba-9ae9-fac3119b9700",
+     "blockSize": 1048576,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "qemu-img": {
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2",
+     "check": "No errors were found on the image."
+    }
+   }
+  },
+  "own-fixed.vhdx": {
+   "file": "own-fixed.vhdx.gz",
+   "size": 8388608,
+   "sha256": "22a1d7e3931bcab42e73b10deda9346e808d33fa15dc3dc359aad40ca960fe77",
+   "content": "before",
+   "readings": {
+    "libvhdi": {
+     "mediaSize": 4194304,
+     "sectorSize": 512,
+     "diskType": "fixed",
+     "dataWriteId": "856d020f-d88e-4818-81f2-efaa8e9afca4",
+     "parentDataWriteId": null,
+     "parentFile": null,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "dissect.hypervisor": {
+     "diskId": "3d212225-eb15-49ba-9ae9-fac3119b9700",
+     "blockSize": 1048576,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "qemu-img": {
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2",
+     "check": "No errors were found on the image."
+    }
+   }
+  },
+  "own-wrong-hash.E01": {
+   "file": "own-wrong-hash.E01",
+   "size": 37093,
+   "sha256": "97240214532d978893e0ec5557aadd5be87cf4a32094b353107b55089d2dc6c3",
+   "content": "small",
+   "readings": {
+    "libewf": {
+     "mediaSize": 102400,
+     "sectorSize": 512,
+     "chunkSize": 8192,
+     "header": {
+      "case_number": "VQ-2026-014",
+      "description": "Reception PC, SSD",
+      "examiner_name": "R. Wibisana",
+      "evidence_number": "EV-001",
+      "notes": "Synthetic teaching data",
+      "acquiry_date": "Mon Mar  2 03:41:00 2026",
+      "system_date": "Mon Mar  2 03:41:07 2026",
+      "acquiry_software_version": "VoltQuest writer"
+     },
+     "hashes": {
+      "MD5": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+      "SHA1": "00112233445566778899aabbccddeeff01234567"
+     },
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "dissect.evidence": {
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "ewfverify": {
+     "success": false,
+     "calculated": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "damagedSectors": []
+    }
+   }
+  },
+  "own-zeroed.vmdk": {
+   "file": "own-zeroed.vmdk.gz",
+   "size": 196608,
+   "sha256": "596c7d333618c64345ed3f80e28e95d94d6b6c2c663c6e398f174c49dbd0762c",
+   "content": "after",
+   "parent": "own-base.vmdk",
+   "readings": {
+    "libvmdk": {
+     "mediaSize": 4194304,
+     "contentId": "09de1ce0",
+     "parentContentId": "8ac0d8d9",
+     "parentFile": "own-base.vmdk",
+     "sha256": "21ca442563f1f36c851ef44bb69406eec04e1f6e54163b425e67b1f5669b2ba9",
+     "difference": "libvmdk has no zeroed grains: it takes grain table entry 1 for a sector number and shows sector 1 of the file"
+    },
+    "dissect.hypervisor": {
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964"
+    },
+    "qemu-img": {
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964",
+     "map": [
+      [
+       0,
+       196608,
+       "parent",
+       null
+      ],
+      [
+       196608,
+       65536,
+       "stored",
+       65536
+      ],
+      [
+       262144,
+       720896,
+       "parent",
+       null
+      ],
+      [
+       983040,
+       131072,
+       "zero",
+       null
+      ],
+      [
+       1114112,
+       983040,
+       "parent",
+       null
+      ],
+      [
+       2097152,
+       65536,
+       "stored",
+       131072
+      ],
+      [
+       2162688,
+       2031616,
+       "parent",
+       null
+      ]
+     ],
+     "check": "No errors were found on the image."
+    }
+   }
+  },
+  "own.E01": {
+   "file": "own.E01",
+   "size": 37188,
+   "sha256": "50f7f7c2848d88efd0f57c4d7311b639e9e1dfe3c3bc11314c0e40e9bcb81d73",
+   "content": "small",
+   "readings": {
+    "libewf": {
+     "mediaSize": 102400,
+     "sectorSize": 512,
+     "chunkSize": 32768,
+     "header": {
+      "case_number": "VQ-2026-014",
+      "description": "Reception PC, SSD",
+      "examiner_name": "R. Wibisana",
+      "evidence_number": "EV-001",
+      "notes": "Synthetic teaching data",
+      "acquiry_date": "Mon Mar  2 03:41:00 2026",
+      "system_date": "Mon Mar  2 03:41:07 2026",
+      "acquiry_operating_system": "Linux",
+      "acquiry_software_version": "VoltQuest writer",
+      "model": "Example SSD 32",
+      "serial_number": "VQ000123"
+     },
+     "hashes": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "dissect.evidence": {
+     "sha256": "451cea8df05a8db90b54e11ad603a6dc86b3cd8b8bd369b2e698c21b287912d3"
+    },
+    "ewfverify": {
+     "success": true,
+     "calculated": {
+      "MD5": "af51c7c663937bf7253cc6e6ec7e0460",
+      "SHA1": "f49a0fb94c651da9117369f1eadec04965ec6867"
+     },
+     "damagedSectors": []
+    }
+   }
+  },
+  "qemu-base.vmdk": {
+   "file": "qemu-base.vmdk.gz",
+   "size": 393216,
+   "sha256": "384dae63b27865102de7df7e80d5cf7c4aed708d9d109635afcb71953df29274",
+   "content": "before",
+   "readings": {
+    "libvmdk": {
+     "mediaSize": 4194304,
+     "contentId": "61437bae",
+     "parentContentId": "ffffffff",
+     "parentFile": null,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "dissect.hypervisor": {
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "qemu-img": {
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2",
+     "map": [
+      [
+       0,
+       65536,
+       "stored",
+       65536
+      ],
+      [
+       65536,
+       131072,
+       "zero",
+       null
+      ],
+      [
+       196608,
+       65536,
+       "stored",
+       131072
+      ],
+      [
+       262144,
+       720896,
+       "zero",
+       null
+      ],
+      [
+       983040,
+       131072,
+       "stored",
+       196608
+      ],
+      [
+       1114112,
+       2031616,
+       "zero",
+       null
+      ],
+      [
+       3145728,
+       65536,
+       "stored",
+       327680
+      ],
+      [
+       3211264,
+       983040,
+       "zero",
+       null
+      ]
+     ]
+    }
+   }
+  },
+  "qemu-delta.vmdk": {
+   "file": "qemu-delta.vmdk.gz",
+   "size": 327680,
+   "sha256": "cc6698d2a612d462196c94d19e59af87b99bdf3cb1a43e11a9016767897fd41c",
+   "content": "after",
+   "parent": "own-base.vmdk",
+   "readings": {
+    "libvmdk": {
+     "mediaSize": 4194304,
+     "contentId": "429271a3",
+     "parentContentId": "8ac0d8d9",
+     "parentFile": "own-base.vmdk",
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964"
+    },
+    "dissect.hypervisor": {
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964"
+    },
+    "qemu-img": {
+     "sha256": "89db8a384b48a66fc385e703a63b794969e9e913899a8259ca66608e4b7a7964",
+     "map": [
+      [
+       0,
+       196608,
+       "parent",
+       null
+      ],
+      [
+       196608,
+       65536,
+       "stored",
+       65536
+      ],
+      [
+       262144,
+       720896,
+       "parent",
+       null
+      ],
+      [
+       983040,
+       131072,
+       "stored",
+       131072
+      ],
+      [
+       1114112,
+       983040,
+       "parent",
+       null
+      ],
+      [
+       2097152,
+       65536,
+       "stored",
+       262144
+      ],
+      [
+       2162688,
+       2031616,
+       "parent",
+       null
+      ]
+     ]
+    }
+   }
+  },
+  "qemu-dynamic.vhdx": {
+   "file": "qemu-dynamic.vhdx.gz",
+   "size": 11534336,
+   "sha256": "2b573c2fac1de9a082f02973048749f7f669cc8cd2fc6e384f71cae8097b9e84",
+   "content": "before",
+   "readings": {
+    "libvhdi": {
+     "mediaSize": 4194304,
+     "sectorSize": 512,
+     "diskType": "dynamic",
+     "dataWriteId": "bc0ba5b9-1850-ed40-ae0e-c9f19a8e80e9",
+     "parentDataWriteId": null,
+     "parentFile": null,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "dissect.hypervisor": {
+     "diskId": "a09c7d55-6a5b-bd44-a5b5-082216011c23",
+     "blockSize": 1048576,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "qemu-img": {
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    }
+   }
+  },
+  "qemu-fixed.vhdx": {
+   "file": "qemu-fixed.vhdx.gz",
+   "size": 15728640,
+   "sha256": "8e5974bc9d6f52e945d3760a4c6a540f943205def70eaf192330cfa678d608da",
+   "content": "before",
+   "readings": {
+    "libvhdi": {
+     "mediaSize": 4194304,
+     "sectorSize": 512,
+     "diskType": "fixed",
+     "dataWriteId": "13c970b6-4d39-1943-be73-4a2017f8ab65",
+     "parentDataWriteId": null,
+     "parentFile": null,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "dissect.hypervisor": {
+     "diskId": "ee1bcf0a-99e7-c944-b248-60edd0a7e5ec",
+     "blockSize": 1048576,
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    },
+    "qemu-img": {
+     "sha256": "26e1297e6d0b11b3977c32898872fb89c1d328c308b21476568589d038f74ca2"
+    }
+   }
+  },
+  "qemu-stream.vmdk": {
+   "file": "qemu-stream.vmdk.gz",
+   "size": 133120,
+   "sha256": "eeba1360c9c8fd46367216719b285ce2aab94281f7eaa00924169ea14f7035c9",
+   "content": "before",
+   "readings": {}
+  }
+ },
+ "vmsd": {
+  "file": "own.vmsd",
+  "dictionary": {
+   ".encoding": "UTF-8",
+   "snapshot.current": "2",
+   "snapshot.lastuid": "2",
+   "snapshot.numsnapshots": "2",
+   "snapshot0.createtimehigh": "412672",
+   "snapshot0.createtimelow": "1386275088",
+   "snapshot0.description": "Clean state |7C approved",
+   "snapshot0.disk0.filename": "own-base.vmdk",
+   "snapshot0.disk0.node": "scsi0:0",
+   "snapshot0.displayname": "Before |22update|22 4.2",
+   "snapshot0.filename": "own-base-Snapshot1.vmsn",
+   "snapshot0.numdisks": "1",
+   "snapshot0.uid": "1",
+   "snapshot1.createtimehigh": "412704",
+   "snapshot1.createtimelow": "-577895680",
+   "snapshot1.description": "",
+   "snapshot1.disk0.filename": "own-delta.vmdk",
+   "snapshot1.disk0.node": "scsi0:0",
+   "snapshot1.displayname": "After the invoice run",
+   "snapshot1.filename": "own-delta-Snapshot2.vmsn",
+   "snapshot1.numdisks": "1",
+   "snapshot1.parent": "1",
+   "snapshot1.type": "1",
+   "snapshot1.uid": "2"
+  }
+ }
+}

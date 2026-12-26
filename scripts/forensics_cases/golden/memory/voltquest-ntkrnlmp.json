@@ -1,0 +1,2455 @@
+{
+ "metadata": {
+  "format": "6.0.0",
+  "producer": {
+   "name": "VoltQuest synthetic teaching symbols: they match images from scripts/forensics_cases/lib/memory.py only, not a real Windows kernel",
+   "version": "1.0.0",
+   "datetime": "2026-01-01T00:00:00Z"
+  },
+  "windows": {
+   "pdb": {
+    "GUID": "564F4C5451554553944D454D00000001",
+    "age": 1,
+    "database": "ntkrnlmp.pdb",
+    "machine_type": 34404
+   },
+   "pe": {
+    "major": 10,
+    "minor": 0,
+    "revision": 19041,
+    "build": 1
+   }
+  }
+ },
+ "base_types": {
+  "void": {
+   "kind": "void",
+   "size": 0,
+   "signed": false,
+   "endian": "little"
+  },
+  "char": {
+   "kind": "char",
+   "size": 1,
+   "signed": true,
+   "endian": "little"
+  },
+  "unsigned char": {
+   "kind": "char",
+   "size": 1,
+   "signed": false,
+   "endian": "little"
+  },
+  "wchar": {
+   "kind": "int",
+   "size": 2,
+   "signed": false,
+   "endian": "little"
+  },
+  "short": {
+   "kind": "int",
+   "size": 2,
+   "signed": true,
+   "endian": "little"
+  },
+  "unsigned short": {
+   "kind": "int",
+   "size": 2,
+   "signed": false,
+   "endian": "little"
+  },
+  "unsigned be short": {
+   "kind": "int",
+   "size": 2,
+   "signed": false,
+   "endian": "big"
+  },
+  "long": {
+   "kind": "int",
+   "size": 4,
+   "signed": true,
+   "endian": "little"
+  },
+  "unsigned long": {
+   "kind": "int",
+   "size": 4,
+   "signed": false,
+   "endian": "little"
+  },
+  "int": {
+   "kind": "int",
+   "size": 4,
+   "signed": true,
+   "endian": "little"
+  },
+  "unsigned int": {
+   "kind": "int",
+   "size": 4,
+   "signed": false,
+   "endian": "little"
+  },
+  "long long": {
+   "kind": "int",
+   "size": 8,
+   "signed": true,
+   "endian": "little"
+  },
+  "unsigned long long": {
+   "kind": "int",
+   "size": 8,
+   "signed": false,
+   "endian": "little"
+  },
+  "pointer": {
+   "kind": "int",
+   "size": 8,
+   "signed": false,
+   "endian": "little"
+  }
+ },
+ "user_types": {
+  "_LIST_ENTRY": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {
+    "Flink": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_LIST_ENTRY"
+      }
+     }
+    },
+    "Blink": {
+     "offset": 8,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_LIST_ENTRY"
+      }
+     }
+    }
+   }
+  },
+  "_UNICODE_STRING": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {
+    "Length": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    },
+    "MaximumLength": {
+     "offset": 2,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    },
+    "Buffer": {
+     "offset": 8,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "wchar"
+      }
+     }
+    }
+   }
+  },
+  "_LARGE_INTEGER": {
+   "kind": "union",
+   "size": 8,
+   "fields": {
+    "LowPart": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "HighPart": {
+     "offset": 4,
+     "type": {
+      "kind": "base",
+      "name": "long"
+     }
+    },
+    "QuadPart": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "long long"
+     }
+    }
+   }
+  },
+  "_KSYSTEM_TIME": {
+   "kind": "struct",
+   "size": 12,
+   "fields": {
+    "LowPart": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "High1Time": {
+     "offset": 4,
+     "type": {
+      "kind": "base",
+      "name": "long"
+     }
+    },
+    "High2Time": {
+     "offset": 8,
+     "type": {
+      "kind": "base",
+      "name": "long"
+     }
+    }
+   }
+  },
+  "_EX_FAST_REF": {
+   "kind": "union",
+   "size": 8,
+   "fields": {
+    "Object": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "RefCnt": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 0,
+      "bit_length": 4,
+      "type": {
+       "kind": "base",
+       "name": "unsigned long long"
+      }
+     }
+    },
+    "Value": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    }
+   }
+  },
+  "_QUAD": {
+   "kind": "struct",
+   "size": 8,
+   "fields": {
+    "UseThisFieldToCopy": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "long long"
+     }
+    }
+   }
+  },
+  "_KUSER_SHARED_DATA": {
+   "kind": "struct",
+   "size": 1848,
+   "fields": {
+    "InterruptTime": {
+     "offset": 8,
+     "type": {
+      "kind": "struct",
+      "name": "_KSYSTEM_TIME"
+     }
+    },
+    "SystemTime": {
+     "offset": 20,
+     "type": {
+      "kind": "struct",
+      "name": "_KSYSTEM_TIME"
+     }
+    },
+    "NtSystemRoot": {
+     "offset": 48,
+     "type": {
+      "kind": "array",
+      "count": 260,
+      "subtype": {
+       "kind": "base",
+       "name": "wchar"
+      }
+     }
+    },
+    "NtBuildNumber": {
+     "offset": 608,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "NtProductType": {
+     "offset": 612,
+     "type": {
+      "kind": "enum",
+      "name": "_NT_PRODUCT_TYPE"
+     }
+    },
+    "NtMajorVersion": {
+     "offset": 620,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "NtMinorVersion": {
+     "offset": 624,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    }
+   }
+  },
+  "_DBGKD_GET_VERSION64": {
+   "kind": "struct",
+   "size": 40,
+   "fields": {
+    "MajorVersion": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    },
+    "MinorVersion": {
+     "offset": 2,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    },
+    "MachineType": {
+     "offset": 8,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    },
+    "KernBase": {
+     "offset": 16,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    },
+    "PsLoadedModuleList": {
+     "offset": 24,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    },
+    "DebuggerDataList": {
+     "offset": 32,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    }
+   }
+  },
+  "_POOL_HEADER": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {
+    "PreviousSize": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 0,
+      "bit_length": 8,
+      "type": {
+       "kind": "base",
+       "name": "unsigned short"
+      }
+     }
+    },
+    "PoolIndex": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 8,
+      "bit_length": 8,
+      "type": {
+       "kind": "base",
+       "name": "unsigned short"
+      }
+     }
+    },
+    "BlockSize": {
+     "offset": 2,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 0,
+      "bit_length": 8,
+      "type": {
+       "kind": "base",
+       "name": "unsigned short"
+      }
+     }
+    },
+    "PoolType": {
+     "offset": 2,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 8,
+      "bit_length": 8,
+      "type": {
+       "kind": "base",
+       "name": "unsigned short"
+      }
+     }
+    },
+    "PoolTag": {
+     "offset": 4,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    }
+   }
+  },
+  "_OBJECT_HEADER": {
+   "kind": "struct",
+   "size": 56,
+   "fields": {
+    "PointerCount": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "long long"
+     }
+    },
+    "HandleCount": {
+     "offset": 8,
+     "type": {
+      "kind": "base",
+      "name": "long long"
+     }
+    },
+    "TypeIndex": {
+     "offset": 24,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "InfoMask": {
+     "offset": 26,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "Body": {
+     "offset": 48,
+     "type": {
+      "kind": "struct",
+      "name": "_QUAD"
+     }
+    }
+   }
+  },
+  "_OBJECT_HEADER_CREATOR_INFO": {
+   "kind": "struct",
+   "size": 32,
+   "fields": {}
+  },
+  "_OBJECT_HEADER_NAME_INFO": {
+   "kind": "struct",
+   "size": 32,
+   "fields": {
+    "Name": {
+     "offset": 8,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    },
+    "ReferenceCount": {
+     "offset": 24,
+     "type": {
+      "kind": "base",
+      "name": "long"
+     }
+    }
+   }
+  },
+  "_OBJECT_HEADER_HANDLE_INFO": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {}
+  },
+  "_OBJECT_HEADER_QUOTA_INFO": {
+   "kind": "struct",
+   "size": 32,
+   "fields": {
+    "PagedPoolCharge": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "NonPagedPoolCharge": {
+     "offset": 4,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    }
+   }
+  },
+  "_OBJECT_HEADER_PROCESS_INFO": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {}
+  },
+  "_OBJECT_HEADER_AUDIT_INFO": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {}
+  },
+  "_OBJECT_HEADER_EXTENDED_INFO": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {}
+  },
+  "_OBJECT_HEADER_PADDING_INFO": {
+   "kind": "struct",
+   "size": 4,
+   "fields": {}
+  },
+  "_OBJECT_TYPE": {
+   "kind": "struct",
+   "size": 216,
+   "fields": {
+    "TypeList": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "Name": {
+     "offset": 16,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    },
+    "Index": {
+     "offset": 40,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    }
+   }
+  },
+  "_OBJECT_NAME_INFORMATION": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {
+    "Name": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    }
+   }
+  },
+  "_KPROCESS": {
+   "kind": "struct",
+   "size": 1080,
+   "fields": {
+    "DirectoryTableBase": {
+     "offset": 40,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    }
+   }
+  },
+  "_SE_AUDIT_PROCESS_CREATION_INFO": {
+   "kind": "struct",
+   "size": 8,
+   "fields": {
+    "ImageFileName": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_OBJECT_NAME_INFORMATION"
+      }
+     }
+    }
+   }
+  },
+  "_RTL_AVL_TREE": {
+   "kind": "struct",
+   "size": 8,
+   "fields": {
+    "Root": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_RTL_BALANCED_NODE"
+      }
+     }
+    }
+   }
+  },
+  "_EPROCESS": {
+   "kind": "struct",
+   "size": 2624,
+   "fields": {
+    "Pcb": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_KPROCESS"
+     }
+    },
+    "UniqueProcessId": {
+     "offset": 1088,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "ActiveProcessLinks": {
+     "offset": 1096,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "CreateTime": {
+     "offset": 1128,
+     "type": {
+      "kind": "union",
+      "name": "_LARGE_INTEGER"
+     }
+    },
+    "Token": {
+     "offset": 1208,
+     "type": {
+      "kind": "union",
+      "name": "_EX_FAST_REF"
+     }
+    },
+    "InheritedFromUniqueProcessId": {
+     "offset": 1344,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "Peb": {
+     "offset": 1360,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_PEB"
+      }
+     }
+    },
+    "Session": {
+     "offset": 1368,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_MM_SESSION_SPACE"
+      }
+     }
+    },
+    "ObjectTable": {
+     "offset": 1392,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_HANDLE_TABLE"
+      }
+     }
+    },
+    "WoW64Process": {
+     "offset": 1408,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "ImageFileName": {
+     "offset": 1448,
+     "type": {
+      "kind": "array",
+      "count": 15,
+      "subtype": {
+       "kind": "base",
+       "name": "unsigned char"
+      }
+     }
+    },
+    "SeAuditProcessCreationInfo": {
+     "offset": 1472,
+     "type": {
+      "kind": "struct",
+      "name": "_SE_AUDIT_PROCESS_CREATION_INFO"
+     }
+    },
+    "ThreadListHead": {
+     "offset": 1504,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "ActiveThreads": {
+     "offset": 1520,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "VadRoot": {
+     "offset": 2008,
+     "type": {
+      "kind": "struct",
+      "name": "_RTL_AVL_TREE"
+     }
+    },
+    "VadCount": {
+     "offset": 2024,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    },
+    "ExitTime": {
+     "offset": 2112,
+     "type": {
+      "kind": "union",
+      "name": "_LARGE_INTEGER"
+     }
+    }
+   }
+  },
+  "_CLIENT_ID": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {
+    "UniqueProcess": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "UniqueThread": {
+     "offset": 8,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    }
+   }
+  },
+  "_KTHREAD": {
+   "kind": "struct",
+   "size": 1072,
+   "fields": {
+    "State": {
+     "offset": 388,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "Process": {
+     "offset": 544,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_KPROCESS"
+      }
+     }
+    }
+   }
+  },
+  "_ETHREAD": {
+   "kind": "struct",
+   "size": 2200,
+   "fields": {
+    "Tcb": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_KTHREAD"
+     }
+    },
+    "CreateTime": {
+     "offset": 1072,
+     "type": {
+      "kind": "union",
+      "name": "_LARGE_INTEGER"
+     }
+    },
+    "ExitTime": {
+     "offset": 1080,
+     "type": {
+      "kind": "union",
+      "name": "_LARGE_INTEGER"
+     }
+    },
+    "StartAddress": {
+     "offset": 1104,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "Cid": {
+     "offset": 1144,
+     "type": {
+      "kind": "struct",
+      "name": "_CLIENT_ID"
+     }
+    },
+    "Win32StartAddress": {
+     "offset": 1232,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "ThreadListEntry": {
+     "offset": 1256,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "CrossThreadFlags": {
+     "offset": 1296,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    }
+   }
+  },
+  "_MM_SESSION_SPACE": {
+   "kind": "struct",
+   "size": 64,
+   "fields": {
+    "SessionId": {
+     "offset": 8,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    }
+   }
+  },
+  "_SEP_TOKEN_PRIVILEGES": {
+   "kind": "struct",
+   "size": 24,
+   "fields": {
+    "Present": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    },
+    "Enabled": {
+     "offset": 8,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    },
+    "EnabledByDefault": {
+     "offset": 16,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    }
+   }
+  },
+  "_TOKEN": {
+   "kind": "struct",
+   "size": 1176,
+   "fields": {
+    "Privileges": {
+     "offset": 64,
+     "type": {
+      "kind": "struct",
+      "name": "_SEP_TOKEN_PRIVILEGES"
+     }
+    },
+    "SessionId": {
+     "offset": 120,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "UserAndGroupCount": {
+     "offset": 124,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "UserAndGroups": {
+     "offset": 152,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_SID_AND_ATTRIBUTES"
+      }
+     }
+    }
+   }
+  },
+  "_SID_AND_ATTRIBUTES": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {
+    "Sid": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "Attributes": {
+     "offset": 8,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    }
+   }
+  },
+  "_SID_IDENTIFIER_AUTHORITY": {
+   "kind": "struct",
+   "size": 6,
+   "fields": {
+    "Value": {
+     "offset": 0,
+     "type": {
+      "kind": "array",
+      "count": 6,
+      "subtype": {
+       "kind": "base",
+       "name": "unsigned char"
+      }
+     }
+    }
+   }
+  },
+  "_SID": {
+   "kind": "struct",
+   "size": 12,
+   "fields": {
+    "Revision": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "SubAuthorityCount": {
+     "offset": 1,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "IdentifierAuthority": {
+     "offset": 2,
+     "type": {
+      "kind": "struct",
+      "name": "_SID_IDENTIFIER_AUTHORITY"
+     }
+    },
+    "SubAuthority": {
+     "offset": 8,
+     "type": {
+      "kind": "array",
+      "count": 1,
+      "subtype": {
+       "kind": "base",
+       "name": "unsigned long"
+      }
+     }
+    }
+   }
+  },
+  "_HANDLE_TABLE": {
+   "kind": "struct",
+   "size": 128,
+   "fields": {
+    "NextHandleNeedingPool": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "TableCode": {
+     "offset": 8,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    },
+    "QuotaProcess": {
+     "offset": 16,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_EPROCESS"
+      }
+     }
+    },
+    "UniqueProcessId": {
+     "offset": 40,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    }
+   }
+  },
+  "_HANDLE_TABLE_ENTRY": {
+   "kind": "struct",
+   "size": 16,
+   "fields": {
+    "Unlocked": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 0,
+      "bit_length": 1,
+      "type": {
+       "kind": "base",
+       "name": "long long"
+      }
+     }
+    },
+    "ObjectPointerBits": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 20,
+      "bit_length": 44,
+      "type": {
+       "kind": "base",
+       "name": "unsigned long long"
+      }
+     }
+    },
+    "GrantedAccessBits": {
+     "offset": 8,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 0,
+      "bit_length": 25,
+      "type": {
+       "kind": "base",
+       "name": "unsigned long"
+      }
+     }
+    }
+   }
+  },
+  "_PEB": {
+   "kind": "struct",
+   "size": 1992,
+   "fields": {
+    "BeingDebugged": {
+     "offset": 2,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "ImageBaseAddress": {
+     "offset": 16,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "Ldr": {
+     "offset": 24,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_PEB_LDR_DATA"
+      }
+     }
+    },
+    "ProcessParameters": {
+     "offset": 32,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_RTL_USER_PROCESS_PARAMETERS"
+      }
+     }
+    },
+    "NumberOfProcessors": {
+     "offset": 184,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "OSMajorVersion": {
+     "offset": 280,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "OSMinorVersion": {
+     "offset": 284,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "OSBuildNumber": {
+     "offset": 288,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    },
+    "SessionId": {
+     "offset": 704,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    }
+   }
+  },
+  "_PEB_LDR_DATA": {
+   "kind": "struct",
+   "size": 88,
+   "fields": {
+    "Length": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "Initialized": {
+     "offset": 4,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "InLoadOrderModuleList": {
+     "offset": 16,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "InMemoryOrderModuleList": {
+     "offset": 32,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "InInitializationOrderModuleList": {
+     "offset": 48,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    }
+   }
+  },
+  "_LDR_DATA_TABLE_ENTRY": {
+   "kind": "struct",
+   "size": 288,
+   "fields": {
+    "InLoadOrderLinks": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "InMemoryOrderLinks": {
+     "offset": 16,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "InInitializationOrderLinks": {
+     "offset": 32,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "DllBase": {
+     "offset": 48,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "EntryPoint": {
+     "offset": 56,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "SizeOfImage": {
+     "offset": 64,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "FullDllName": {
+     "offset": 72,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    },
+    "BaseDllName": {
+     "offset": 88,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    },
+    "ObsoleteLoadCount": {
+     "offset": 108,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    },
+    "TimeDateStamp": {
+     "offset": 128,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "LoadTime": {
+     "offset": 256,
+     "type": {
+      "kind": "union",
+      "name": "_LARGE_INTEGER"
+     }
+    }
+   }
+  },
+  "_CURDIR": {
+   "kind": "struct",
+   "size": 24,
+   "fields": {
+    "DosPath": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    },
+    "Handle": {
+     "offset": 16,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    }
+   }
+  },
+  "_RTL_USER_PROCESS_PARAMETERS": {
+   "kind": "struct",
+   "size": 1088,
+   "fields": {
+    "MaximumLength": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "Length": {
+     "offset": 4,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "CurrentDirectory": {
+     "offset": 56,
+     "type": {
+      "kind": "struct",
+      "name": "_CURDIR"
+     }
+    },
+    "ImagePathName": {
+     "offset": 96,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    },
+    "CommandLine": {
+     "offset": 112,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    },
+    "Environment": {
+     "offset": 128,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "base",
+       "name": "void"
+      }
+     }
+    },
+    "WindowTitle": {
+     "offset": 176,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    },
+    "DesktopInfo": {
+     "offset": 192,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    },
+    "EnvironmentSize": {
+     "offset": 1008,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    }
+   }
+  },
+  "_RTL_BALANCED_NODE": {
+   "kind": "struct",
+   "size": 24,
+   "fields": {
+    "Left": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_RTL_BALANCED_NODE"
+      }
+     }
+    },
+    "Right": {
+     "offset": 8,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_RTL_BALANCED_NODE"
+      }
+     }
+    },
+    "ParentValue": {
+     "offset": 16,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    }
+   }
+  },
+  "_MMVAD_FLAGS": {
+   "kind": "struct",
+   "size": 4,
+   "fields": {
+    "VadType": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 4,
+      "bit_length": 3,
+      "type": {
+       "kind": "base",
+       "name": "unsigned long"
+      }
+     }
+    },
+    "Protection": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 7,
+      "bit_length": 5,
+      "type": {
+       "kind": "base",
+       "name": "unsigned long"
+      }
+     }
+    },
+    "PrivateMemory": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 21,
+      "bit_length": 1,
+      "type": {
+       "kind": "base",
+       "name": "unsigned long"
+      }
+     }
+    }
+   }
+  },
+  "_MMVAD_FLAGS1": {
+   "kind": "struct",
+   "size": 4,
+   "fields": {
+    "CommitCharge": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 0,
+      "bit_length": 31,
+      "type": {
+       "kind": "base",
+       "name": "unsigned long"
+      }
+     }
+    },
+    "MemCommit": {
+     "offset": 0,
+     "type": {
+      "kind": "bitfield",
+      "bit_position": 31,
+      "bit_length": 1,
+      "type": {
+       "kind": "base",
+       "name": "unsigned long"
+      }
+     }
+    }
+   }
+  },
+  "__unnamed_vad_u": {
+   "kind": "union",
+   "size": 4,
+   "fields": {
+    "LongFlags": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "VadFlags": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_MMVAD_FLAGS"
+     }
+    }
+   }
+  },
+  "__unnamed_vad_u1": {
+   "kind": "union",
+   "size": 4,
+   "fields": {
+    "LongFlags1": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "VadFlags1": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_MMVAD_FLAGS1"
+     }
+    }
+   }
+  },
+  "_MMVAD_SHORT": {
+   "kind": "struct",
+   "size": 64,
+   "fields": {
+    "VadNode": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_RTL_BALANCED_NODE"
+     }
+    },
+    "StartingVpn": {
+     "offset": 24,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "EndingVpn": {
+     "offset": 28,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "StartingVpnHigh": {
+     "offset": 32,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "EndingVpnHigh": {
+     "offset": 33,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "u": {
+     "offset": 48,
+     "type": {
+      "kind": "union",
+      "name": "__unnamed_vad_u"
+     }
+    },
+    "u1": {
+     "offset": 52,
+     "type": {
+      "kind": "union",
+      "name": "__unnamed_vad_u1"
+     }
+    }
+   }
+  },
+  "_MMVAD": {
+   "kind": "struct",
+   "size": 136,
+   "fields": {
+    "Core": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_MMVAD_SHORT"
+     }
+    },
+    "Subsection": {
+     "offset": 72,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_SUBSECTION"
+      }
+     }
+    }
+   }
+  },
+  "_SUBSECTION": {
+   "kind": "struct",
+   "size": 56,
+   "fields": {
+    "ControlArea": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_CONTROL_AREA"
+      }
+     }
+    }
+   }
+  },
+  "_CONTROL_AREA": {
+   "kind": "struct",
+   "size": 128,
+   "fields": {
+    "FilePointer": {
+     "offset": 64,
+     "type": {
+      "kind": "union",
+      "name": "_EX_FAST_REF"
+     }
+    }
+   }
+  },
+  "_FILE_OBJECT": {
+   "kind": "struct",
+   "size": 216,
+   "fields": {
+    "Type": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "short"
+     }
+    },
+    "Size": {
+     "offset": 2,
+     "type": {
+      "kind": "base",
+      "name": "short"
+     }
+    },
+    "DeviceObject": {
+     "offset": 8,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_DEVICE_OBJECT"
+      }
+     }
+    },
+    "ReadAccess": {
+     "offset": 74,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "WriteAccess": {
+     "offset": 75,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "DeleteAccess": {
+     "offset": 76,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "SharedRead": {
+     "offset": 77,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "SharedWrite": {
+     "offset": 78,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "SharedDelete": {
+     "offset": 79,
+     "type": {
+      "kind": "base",
+      "name": "unsigned char"
+     }
+    },
+    "FileName": {
+     "offset": 88,
+     "type": {
+      "kind": "struct",
+      "name": "_UNICODE_STRING"
+     }
+    }
+   }
+  },
+  "_DEVICE_OBJECT": {
+   "kind": "struct",
+   "size": 336,
+   "fields": {
+    "Type": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "short"
+     }
+    },
+    "Size": {
+     "offset": 2,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    },
+    "NextDevice": {
+     "offset": 16,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_DEVICE_OBJECT"
+      }
+     }
+    },
+    "AttachedDevice": {
+     "offset": 24,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_DEVICE_OBJECT"
+      }
+     }
+    }
+   }
+  },
+  "_CM_KEY_BODY": {
+   "kind": "struct",
+   "size": 96,
+   "fields": {
+    "Type": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "KeyControlBlock": {
+     "offset": 8,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_CM_KEY_CONTROL_BLOCK"
+      }
+     }
+    }
+   }
+  },
+  "_CM_KEY_CONTROL_BLOCK": {
+   "kind": "struct",
+   "size": 312,
+   "fields": {
+    "ParentKcb": {
+     "offset": 72,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_CM_KEY_CONTROL_BLOCK"
+      }
+     }
+    },
+    "NameBlock": {
+     "offset": 80,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_CM_NAME_CONTROL_BLOCK"
+      }
+     }
+    },
+    "Flags": {
+     "offset": 184,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    }
+   }
+  },
+  "_CM_NAME_CONTROL_BLOCK": {
+   "kind": "struct",
+   "size": 32,
+   "fields": {
+    "NameLength": {
+     "offset": 24,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    },
+    "Name": {
+     "offset": 26,
+     "type": {
+      "kind": "array",
+      "count": 1,
+      "subtype": {
+       "kind": "base",
+       "name": "wchar"
+      }
+     }
+    }
+   }
+  },
+  "_HHIVE": {
+   "kind": "struct",
+   "size": 1536,
+   "fields": {
+    "Signature": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    }
+   }
+  },
+  "_CMHIVE": {
+   "kind": "struct",
+   "size": 4856,
+   "fields": {
+    "Hive": {
+     "offset": 0,
+     "type": {
+      "kind": "struct",
+      "name": "_HHIVE"
+     }
+    },
+    "HiveList": {
+     "offset": 1536,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    }
+   }
+  },
+  "_INETAF": {
+   "kind": "struct",
+   "size": 26,
+   "fields": {
+    "AddressFamily": {
+     "offset": 24,
+     "type": {
+      "kind": "base",
+      "name": "unsigned short"
+     }
+    }
+   }
+  },
+  "_IN_ADDR": {
+   "kind": "union",
+   "size": 16,
+   "fields": {
+    "addr4": {
+     "offset": 0,
+     "type": {
+      "kind": "array",
+      "count": 4,
+      "subtype": {
+       "kind": "base",
+       "name": "unsigned char"
+      }
+     }
+    },
+    "addr6": {
+     "offset": 0,
+     "type": {
+      "kind": "array",
+      "count": 16,
+      "subtype": {
+       "kind": "base",
+       "name": "unsigned char"
+      }
+     }
+    }
+   }
+  },
+  "_LOCAL_ADDRESS": {
+   "kind": "struct",
+   "size": 24,
+   "fields": {
+    "pData": {
+     "offset": 16,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "pointer",
+       "subtype": {
+        "kind": "union",
+        "name": "_IN_ADDR"
+       }
+      }
+     }
+    }
+   }
+  },
+  "_LOCAL_ADDRESS_WIN10_UDP": {
+   "kind": "struct",
+   "size": 8,
+   "fields": {
+    "pData": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "union",
+       "name": "_IN_ADDR"
+      }
+     }
+    }
+   }
+  },
+  "_ADDRINFO": {
+   "kind": "struct",
+   "size": 24,
+   "fields": {
+    "Local": {
+     "offset": 0,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_LOCAL_ADDRESS"
+      }
+     }
+    },
+    "Remote": {
+     "offset": 16,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "union",
+       "name": "_IN_ADDR"
+      }
+     }
+    }
+   }
+  },
+  "_TCP_ENDPOINT": {
+   "kind": "struct",
+   "size": 768,
+   "fields": {
+    "InetAF": {
+     "offset": 16,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_INETAF"
+      }
+     }
+    },
+    "AddrInfo": {
+     "offset": 24,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_ADDRINFO"
+      }
+     }
+    },
+    "ListEntry": {
+     "offset": 40,
+     "type": {
+      "kind": "struct",
+      "name": "_LIST_ENTRY"
+     }
+    },
+    "State": {
+     "offset": 108,
+     "type": {
+      "kind": "enum",
+      "name": "TCPStateEnum"
+     }
+    },
+    "LocalPort": {
+     "offset": 112,
+     "type": {
+      "kind": "base",
+      "name": "unsigned be short"
+     }
+    },
+    "RemotePort": {
+     "offset": 114,
+     "type": {
+      "kind": "base",
+      "name": "unsigned be short"
+     }
+    },
+    "Owner": {
+     "offset": 728,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_EPROCESS"
+      }
+     }
+    },
+    "CreateTime": {
+     "offset": 744,
+     "type": {
+      "kind": "union",
+      "name": "_LARGE_INTEGER"
+     }
+    }
+   }
+  },
+  "_TCP_LISTENER": {
+   "kind": "struct",
+   "size": 128,
+   "fields": {
+    "InetAF": {
+     "offset": 40,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_INETAF"
+      }
+     }
+    },
+    "Owner": {
+     "offset": 48,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_EPROCESS"
+      }
+     }
+    },
+    "CreateTime": {
+     "offset": 64,
+     "type": {
+      "kind": "union",
+      "name": "_LARGE_INTEGER"
+     }
+    },
+    "LocalAddr": {
+     "offset": 96,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_LOCAL_ADDRESS"
+      }
+     }
+    },
+    "Port": {
+     "offset": 114,
+     "type": {
+      "kind": "base",
+      "name": "unsigned be short"
+     }
+    },
+    "Next": {
+     "offset": 120,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_TCP_LISTENER"
+      }
+     }
+    }
+   }
+  },
+  "_UDP_ENDPOINT": {
+   "kind": "struct",
+   "size": 176,
+   "fields": {
+    "InetAF": {
+     "offset": 32,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_INETAF"
+      }
+     }
+    },
+    "Owner": {
+     "offset": 40,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_EPROCESS"
+      }
+     }
+    },
+    "CreateTime": {
+     "offset": 88,
+     "type": {
+      "kind": "union",
+      "name": "_LARGE_INTEGER"
+     }
+    },
+    "Next": {
+     "offset": 112,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_UDP_ENDPOINT"
+      }
+     }
+    },
+    "Port": {
+     "offset": 160,
+     "type": {
+      "kind": "base",
+      "name": "unsigned be short"
+     }
+    },
+    "LocalAddr": {
+     "offset": 168,
+     "type": {
+      "kind": "pointer",
+      "subtype": {
+       "kind": "struct",
+       "name": "_LOCAL_ADDRESS_WIN10_UDP"
+      }
+     }
+    }
+   }
+  },
+  "_POOL_TRACKER_BIG_PAGES": {
+   "kind": "struct",
+   "size": 24,
+   "fields": {
+    "Va": {
+     "offset": 0,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    },
+    "Key": {
+     "offset": 8,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "PoolType": {
+     "offset": 12,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long"
+     }
+    },
+    "NumberOfBytes": {
+     "offset": 16,
+     "type": {
+      "kind": "base",
+      "name": "unsigned long long"
+     }
+    }
+   }
+  },
+  "_KMUTANT": {
+   "kind": "struct",
+   "size": 56,
+   "fields": {}
+  },
+  "_DRIVER_OBJECT": {
+   "kind": "struct",
+   "size": 336,
+   "fields": {}
+  },
+  "_ERESOURCE": {
+   "kind": "struct",
+   "size": 104,
+   "fields": {}
+  },
+  "_CM_KEY_NODE": {
+   "kind": "struct",
+   "size": 80,
+   "fields": {}
+  },
+  "_CM_KEY_VALUE": {
+   "kind": "struct",
+   "size": 24,
+   "fields": {}
+  },
+  "_HMAP_ENTRY": {
+   "kind": "struct",
+   "size": 24,
+   "fields": {}
+  },
+  "_OBJECT_SYMBOLIC_LINK": {
+   "kind": "struct",
+   "size": 40,
+   "fields": {}
+  },
+  "_SHARED_CACHE_MAP": {
+   "kind": "struct",
+   "size": 552,
+   "fields": {}
+  },
+  "_VACB": {
+   "kind": "struct",
+   "size": 40,
+   "fields": {}
+  },
+  "_KTIMER": {
+   "kind": "struct",
+   "size": 64,
+   "fields": {}
+  },
+  "_IMAGE_DOS_HEADER": {
+   "kind": "struct",
+   "size": 64,
+   "fields": {}
+  }
+ },
+ "enums": {
+  "_NT_PRODUCT_TYPE": {
+   "base": "long",
+   "size": 4,
+   "constants": {
+    "NtProductWinNt": 1,
+    "NtProductLanManNt": 2,
+    "NtProductServer": 3
+   }
+  },
+  "_MI_VAD_TYPE": {
+   "base": "long",
+   "size": 4,
+   "constants": {
+    "VadNone": 0,
+    "VadDevicePhysicalMemory": 1,
+    "VadImageMap": 2,
+    "VadAwe": 3,
+    "VadWriteWatch": 4,
+    "VadLargePages": 5,
+    "VadRotatePhysical": 6,
+    "VadLargePageSection": 7
+   }
+  },
+  "TCPStateEnum": {
+   "base": "long",
+   "size": 4,
+   "constants": {
+    "CLOSED": 0,
+    "LISTENING": 1,
+    "SYN_SENT": 2,
+    "SYN_RCVD": 3,
+    "ESTABLISHED": 4,
+    "FIN_WAIT1": 5,
+    "FIN_WAIT2": 6,
+    "CLOSE_WAIT": 7,
+    "CLOSING": 8,
+    "LAST_ACK": 9,
+    "TIME_WAIT": 12,
+    "DELETE_TCB": 13
+   }
+  }
+ },
+ "symbols": {
+  "KdDebuggerDataBlock": {
+   "address": 1048576
+  },
+  "KdVersionBlock": {
+   "address": 1049600,
+   "type": {
+    "kind": "struct",
+    "name": "_DBGKD_GET_VERSION64"
+   }
+  },
+  "KeNumberProcessors": {
+   "address": 1049664,
+   "type": {
+    "kind": "base",
+    "name": "unsigned int"
+   }
+  },
+  "ObHeaderCookie": {
+   "address": 1049668,
+   "type": {
+    "kind": "base",
+    "name": "unsigned char"
+   }
+  },
+  "CmNtCSDVersion": {
+   "address": 1049672,
+   "type": {
+    "kind": "base",
+    "name": "unsigned long"
+   }
+  },
+  "PsInitialSystemProcess": {
+   "address": 1049680,
+   "type": {
+    "kind": "pointer",
+    "subtype": {
+     "kind": "struct",
+     "name": "_EPROCESS"
+    }
+   }
+  },
+  "PsActiveProcessHead": {
+   "address": 1049696,
+   "type": {
+    "kind": "struct",
+    "name": "_LIST_ENTRY"
+   }
+  },
+  "PsLoadedModuleList": {
+   "address": 1049712,
+   "type": {
+    "kind": "struct",
+    "name": "_LIST_ENTRY"
+   }
+  },
+  "CmpHiveListHead": {
+   "address": 1049728,
+   "type": {
+    "kind": "struct",
+    "name": "_LIST_ENTRY"
+   }
+  },
+  "MmProtectToValue": {
+   "address": 1049856,
+   "type": {
+    "kind": "array",
+    "count": 32,
+    "subtype": {
+     "kind": "base",
+     "name": "unsigned long"
+    }
+   }
+  },
+  "ObpInfoMaskToOffset": {
+   "address": 1050112,
+   "type": {
+    "kind": "array",
+    "count": 256,
+    "subtype": {
+     "kind": "base",
+     "name": "unsigned char"
+    }
+   }
+  },
+  "ObTypeIndexTable": {
+   "address": 1050624,
+   "type": {
+    "kind": "array",
+    "count": 256,
+    "subtype": {
+     "kind": "pointer",
+     "subtype": {
+      "kind": "struct",
+      "name": "_OBJECT_TYPE"
+     }
+    }
+   }
+  },
+  "NtBuildLab": {
+   "address": 1052672,
+   "type": {
+    "kind": "array",
+    "count": 32,
+    "subtype": {
+     "kind": "base",
+     "name": "char"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,797 @@
+{
+ "id": "lab-cloud",
+ "version": 1,
+ "answers": {
+  "308-twice": {
+   "kind": "text",
+   "accept": [
+    "aab85101-5ae9-5b62-856a-b9ef2731d49d"
+   ],
+   "why": "Both rows are the creation of one access key. Without this check the report would claim two new keys."
+  },
+  "308-attach": {
+   "kind": "time",
+   "accept": [
+    "2026-09-03T02:03:10Z"
+   ],
+   "why": "09:03:10 WIB fits the first comment in the ticket. IAM is a global service, so the record comes from us-east-1.",
+   "toleranceSeconds": 1
+  },
+  "308-failed": {
+   "kind": "text",
+   "accept": [
+    "PowerUserAccess",
+    "arn:aws:iam::aws:policy/PowerUserAccess",
+    "policy/PowerUserAccess"
+   ],
+   "why": "The request asked for a policy that was not attached. AWS answered with NoSuchEntityException and changed nothing. The ticket was closed all the same."
+  },
+  "308-azure": {
+   "kind": "number",
+   "accept": [
+    "2"
+   ],
+   "why": "Azure writes one entry when an operation starts and one when it ends. Both carry the same correlationId. One operation gave the role, the other one removed it."
+  },
+  "308-gcp": {
+   "kind": "text",
+   "accept": [
+    "roles/editor",
+    "editor"
+   ],
+   "why": "SetIamPolicy always sends a whole policy, so the method name alone does not say whether a right was given or taken. The list of changes and the resulting policy do."
+  },
+  "308-stayed": {
+   "kind": "choice",
+   "accept": [
+    "aws"
+   ],
+   "why": "Azure reports Success and Google Cloud lists the removed role. The request in AWS failed. A closed ticket is a statement by a person, and the audit log is the record of the change."
+  },
+  "308-key": {
+   "kind": "text",
+   "accept": [
+    "AKIAI44QH8DHBEXAMPLE"
+   ],
+   "why": "The response holds the key ID and never the secret part. This value connects the creation with every later request that the key signs."
+  },
+  "308-effect": {
+   "kind": "text",
+   "accept": [
+    "PutUserPolicy",
+    "iam:PutUserPolicy"
+   ],
+   "why": "The inline policy allows sts:AssumeRole on exactly this role. Its record carries the addendum DELIVERY_DELAY and stands behind the success in the file, although it is 97 seconds older."
+  },
+  "308-gone": {
+   "kind": "time",
+   "accept": [
+    "2026-09-09T02:11:05Z"
+   ],
+   "why": "The right was planned for one day and stayed for six. The night of 8 September lies inside this time.",
+   "toleranceSeconds": 1
+  },
+  "308-objects": {
+   "kind": "choice",
+   "accept": [
+    "off"
+   ],
+   "why": "Reading an object is a data event, and the list of selected data resources is empty. The honest sentence is: no source recorded reads in this period."
+  },
+  "308-preserve": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "verified",
+     "ref": "EV-002"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-002"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-003"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-003"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-004"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-004"
+    }
+   ],
+   "why": "Three exports from three providers need the same first step as a disk image."
+  },
+  "308-timeline": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "event",
+     "ref": "EV-002#L3",
+     "utc": "2026-09-03T02:03:10Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-002#L14",
+     "utc": "2026-09-04T09:02:17Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-002#L29",
+     "utc": "2026-09-08T19:41:26Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-002#L31",
+     "utc": "2026-09-08T19:47:12Z",
+     "also": [
+      "EV-002#L35"
+     ]
+    }
+   ],
+   "why": "The four rows show the gap between the plan and the state of the account, and the first use that fell into it."
+  },
+  "308-finding": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "finding",
+     "ref": "EV-002#L14",
+     "classification": [
+      "confirmed",
+      "supported"
+     ]
+    }
+   ],
+   "why": "The record supports a statement about a request that failed. Whether it was a slip in a menu or something else is not in the log."
+  },
+  "406-silent": {
+   "kind": "text",
+   "accept": [
+    "777788889999",
+    "titian-audit",
+    "777788889999 (titian-audit)"
+   ],
+   "why": "The register expects a trail there, and the settings show that none exists. Of all accounts, it is the one that keeps the archive. No record shows who read or changed the archived files."
+  },
+  "406-user": {
+   "kind": "text",
+   "accept": [
+    "label-printer",
+    "arn:aws:iam::111122223333:user/label-printer"
+   ],
+   "why": "Each account receives its own record of the request. Only the record of the calling account names the user. Without the logs of both accounts the trace ends at an account number. The refused request at 19:49:30 UTC has no record in the data account at all, because AWS does not log refused role requests in the target account."
+  },
+  "406-role": {
+   "kind": "text",
+   "accept": [
+    "OrganizationAccountAccessRole",
+    "arn:aws:iam::444455556666:role/OrganizationAccountAccessRole"
+   ],
+   "why": "The session is called nightly-billing, exactly like the session of the billing job. The billing job uses the role parcel-export and another key. OrganizationAccountAccessRole is the administrator role that AWS Organizations creates in a member account. A name that the caller chooses does not identify the caller."
+  },
+  "406-class": {
+   "kind": "choice",
+   "accept": [
+    "issued"
+   ],
+   "why": "AWS issued the temporary key and writes its ID into every request that it signs. This is the strongest link in the chain. The session name would be the weakest."
+  },
+  "406-stop": {
+   "kind": "time",
+   "accept": [
+    "2026-09-08T19:55:20Z"
+   ],
+   "why": "The time in the file name is the time of delivery. The gap starts at the eventTime of the request.",
+   "toleranceSeconds": 1
+  },
+  "406-start": {
+   "kind": "time",
+   "accept": [
+    "2026-09-08T20:37:41Z"
+   ],
+   "why": "The gap lasts 42 minutes and 21 seconds. The hourly run of the catalog crawler supports it: it leaves a record at 17:30, 18:30, 19:30 and 21:30, and none at 20:30.",
+   "toleranceSeconds": 1
+  },
+  "406-missing": {
+   "kind": "text",
+   "accept": [
+    "444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_fzqe123BDFFHz9or.json.gz",
+    "444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_fzqe123BDFFHz9or.json",
+    "AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_fzqe123BDFFHz9or.json.gz",
+    "/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_fzqe123BDFFHz9or.json.gz",
+    "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_fzqe123BDFFHz9or.json.gz",
+    "s3://titian-trail-archive/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_fzqe123BDFFHz9or.json.gz"
+   ],
+   "why": "The digest proves that CloudTrail delivered the file, and its hash will show whether a second copy is genuine. The file covers 19:54:12 to 19:54:58 UTC, the minute before the stop. The sync warning in the acquisition notes is an ordinary explanation."
+  },
+  "406-hash": {
+   "kind": "hash",
+   "accept": [
+    "2d34ba2975d438a92f03599cc4965dc78c891e39fda9ed69101c783193f9f8d9"
+   ],
+   "why": "Equal values show that the content is what CloudTrail delivered. The signature that protects the digest itself is object metadata, and the copy does not contain it."
+  },
+  "406-chain": {
+   "kind": "choice",
+   "accept": [
+    "starting"
+   ],
+   "why": "CloudTrail writes null here when validation starts, and also after logging was stopped and started. An hour without events gives a digest with an empty list that still names its predecessor. A deleted digest would leave a name that points to nothing."
+  },
+  "406-directory": {
+   "kind": "choice",
+   "accept": [
+    "key"
+   ],
+   "why": "An IAM user with a long-term key lives in one AWS account and is unknown to the directory. A block of a person in the directory would not have stopped this key."
+  },
+  "406-fill": {
+   "kind": "choice",
+   "accept": [
+    "history"
+   ],
+   "why": "The event history works without a trail, for one account and one Region at a time. It has no data events. Whether an object was read during the gap stays unknown, because no trail selected data events before or after it."
+  },
+  "406-archive": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "verified",
+     "ref": "EV-007"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-007"
+    },
+    {
+     "type": "used",
+     "ops": [
+      "fs.hashAll",
+      "fs.hash"
+     ],
+     "ref": "EV-007"
+    }
+   ],
+   "why": "The hash of the ZIP protects your copy. The hashes in the digests protect what CloudTrail delivered."
+  },
+  "406-gap": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "event",
+     "ref": "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json.gz:/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json#L1",
+     "utc": "2026-09-08T19:55:20Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2040Z_TgxKAAFH33KTDFii.json.gz:/444455556666_CloudTrail_ap-southeast-3_20260908T2040Z_TgxKAAFH33KTDFii.json#L1",
+     "utc": "2026-09-08T20:37:41Z"
+    }
+   ],
+   "why": "The two rows are the start and the end of the gap. Everything in between is outside the reach of this archive."
+  },
+  "406-register": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "notes",
+     "count": 2
+    }
+   ],
+   "why": "With this register you can say later whether silence in the logs has a meaning."
+  }
+ },
+ "claims": {},
+ "keyEvidence": [],
+ "acceptable": [],
+ "timeline": [],
+ "procedures": [],
+ "clocks": [
+  {
+   "evidence": "EV-007",
+   "offsetMinutes": 420,
+   "skewSeconds": 0
+  }
+ ],
+ "proofs": [
+  {
+   "label": "task 308-twice",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-002",
+    "field": "eventID"
+   },
+   "select": [
+    0,
+    "value"
+   ],
+   "equals": "aab85101-5ae9-5b62-856a-b9ef2731d49d"
+  },
+  {
+   "label": "only one eventID occurs twice",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-002",
+    "field": "eventID"
+   },
+   "select": [
+    1,
+    "count"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "the repeated record occurs twice",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-002",
+    "field": "eventID"
+   },
+   "select": [
+    0,
+    "count"
+   ],
+   "equals": 2
+  },
+  {
+   "label": "task 308-attach",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "eventName=AttachUserPolicy"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-09-03T02:03:10Z"
+  },
+  {
+   "label": "one AttachUserPolicy",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "eventName=AttachUserPolicy"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "task 308-failed",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "eventName=DetachUserPolicy errorCode=NoSuchEntityException"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "requestParameters.policyArn"
+   ],
+   "equals": "arn:aws:iam::aws:policy/PowerUserAccess"
+  },
+  {
+   "label": "task 308-azure",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-003",
+    "field": "correlationId",
+    "query": "roleAssignments"
+   },
+   "select": [
+    "length"
+   ],
+   "equals": 2
+  },
+  {
+   "label": "task 308-gcp",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "action=SetIamPolicy REMOVE"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "protoPayload.serviceData.policyDelta.bindingDeltas.0.role"
+   ],
+   "equals": "roles/editor"
+  },
+  {
+   "label": "task 308-stayed",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "eventName=DetachUserPolicy errorCode=NoSuchEntityException"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "task 308-key",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "eventName=CreateAccessKey"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "responseElements.accessKey.accessKeyId"
+   ],
+   "equals": "AKIAI44QH8DHBEXAMPLE"
+  },
+  {
+   "label": "task 308-effect",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "userName=label-printer policyName=nightly-export"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "eventName"
+   ],
+   "equals": "PutUserPolicy"
+  },
+  {
+   "label": "the policy lies between the two requests",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "eventName=PutUserPolicy"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-09-08T19:52:08Z"
+  },
+  {
+   "label": "the refused request",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "eventName=AssumeRole errorCode=AccessDenied"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-09-08T19:49:30Z"
+  },
+  {
+   "label": "task 308-gone",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "eventName=DetachUserPolicy result=Success"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-09-09T02:11:05Z"
+  },
+  {
+   "label": "task 308-objects",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "accountId=111122223333"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "eventSelectors.0.DataResources"
+   ],
+   "equals": ""
+  },
+  {
+   "label": "no GetObject record",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "eventName=GetObject"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 0
+  },
+  {
+   "label": "task 406-silent",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "accountName=titian-audit"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "accountId"
+   ],
+   "equals": "777788889999"
+  },
+  {
+   "label": "the audit account has no trail",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "accountId=777788889999"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "trail"
+   ],
+   "equals": ""
+  },
+  {
+   "label": "task 406-user",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "sharedEventID=54c25a9a-008b-5e8a-9001-bd28f20a184c"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.userName"
+   ],
+   "equals": "label-printer"
+  },
+  {
+   "label": "the record in the data account has the same sharedEventID",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T1955Z_G7AklzGeseduWrw7.json.gz:/444455556666_CloudTrail_ap-southeast-3_20260908T1955Z_G7AklzGeseduWrw7.json"
+   },
+   "select": [
+    "rows",
+    "id=L1",
+    "cells",
+    "sharedEventID"
+   ],
+   "equals": "54c25a9a-008b-5e8a-9001-bd28f20a184c"
+  },
+  {
+   "label": "task 406-role",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json.gz:/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json",
+    "query": "eventName=StopLogging"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.sessionContext.sessionIssuer.userName"
+   ],
+   "equals": "OrganizationAccountAccessRole"
+  },
+  {
+   "label": "the billing session has another key",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T1805Z_yy5DoK0XlFJE3NNE.json.gz:/444455556666_CloudTrail_ap-southeast-3_20260908T1805Z_yy5DoK0XlFJE3NNE.json",
+    "query": "eventName=StartQueryExecution"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.accessKeyId"
+   ],
+   "equals": "ASIAI44QH8DHBEXAMPLE"
+  },
+  {
+   "label": "task 406-class",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json.gz:/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json",
+    "query": "eventName=StopLogging"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.accessKeyId"
+   ],
+   "equals": "ASIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "label": "the same key in the response of AssumeRole",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "sharedEventID=54c25a9a-008b-5e8a-9001-bd28f20a184c"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "responseElements.credentials.accessKeyId"
+   ],
+   "equals": "ASIAIOSFODNN7EXAMPLE"
+  },
+  {
+   "label": "task 406-stop",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json.gz:/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json",
+    "query": "eventName=StopLogging"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-09-08T19:55:20Z"
+  },
+  {
+   "label": "task 406-start",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2040Z_TgxKAAFH33KTDFii.json.gz:/444455556666_CloudTrail_ap-southeast-3_20260908T2040Z_TgxKAAFH33KTDFii.json",
+    "query": "eventName=StartLogging"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-09-08T20:37:41Z"
+  },
+  {
+   "label": "task 406-missing",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail-Digest/ap-southeast-3/2026/09/08/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json.gz:/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json",
+    "query": "hashValue=21064e8b0ac24b93745f4d844647ae1bd2949e7aed64160eb5101025e27c8b75"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "s3Object"
+   ],
+   "equals": "AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_fzqe123BDFFHz9or.json.gz"
+  },
+  {
+   "label": "the digest lists four files",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail-Digest/ap-southeast-3/2026/09/08/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json.gz:/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json"
+   },
+   "select": [
+    "total"
+   ],
+   "equals": 4
+  },
+  {
+   "label": "first event in the missing file",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail-Digest/ap-southeast-3/2026/09/08/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json.gz:/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json",
+    "query": "AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_fzqe123BDFFHz9or.json.gz"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "oldestEventTime"
+   ],
+   "equals": "2026-09-08T19:54:12Z"
+  },
+  {
+   "label": "last event in the missing file",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail-Digest/ap-southeast-3/2026/09/08/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json.gz:/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json",
+    "query": "AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_fzqe123BDFFHz9or.json.gz"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "newestEventTime"
+   ],
+   "equals": "2026-09-08T19:54:58Z"
+  },
+  {
+   "label": "task 406-hash",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json.gz:/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "2d34ba2975d438a92f03599cc4965dc78c891e39fda9ed69101c783193f9f8d9"
+  },
+  {
+   "label": "the digest holds the same value",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail-Digest/ap-southeast-3/2026/09/08/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json.gz:/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json",
+    "query": "AWSLogs/444455556666/CloudTrail/ap-southeast-3/2026/09/08/444455556666_CloudTrail_ap-southeast-3_20260908T2000Z_kUchBtBpIC51bpFM.json.gz"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "hashValue"
+   ],
+   "equals": "2d34ba2975d438a92f03599cc4965dc78c891e39fda9ed69101c783193f9f8d9"
+  },
+  {
+   "label": "task 406-chain",
+   "op": "decode.run",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail-Digest/ap-southeast-3/2026/09/08/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T213741Z.json.gz:/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T213741Z.json",
+    "offset": 594,
+    "length": 30,
+    "steps": []
+   },
+   "select": [],
+   "equals": "\"previousDigestS3Object\": null"
+  },
+  {
+   "label": "task 406-directory",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "sourceIPAddress=198.51.100.77 eventName=GetCallerIdentity"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "userIdentity.type"
+   ],
+   "equals": "IAMUser"
+  },
+  {
+   "label": "task 406-fill",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007:/AWSLogs/444455556666/CloudTrail-Digest/ap-southeast-3/2026/09/08/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json.gz:/444455556666_CloudTrail-Digest_ap-southeast-3_data-trail_ap-southeast-3_20260908T200031Z.json"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "hashAlgorithm"
+   ],
+   "equals": "SHA-256"
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": ""
+}

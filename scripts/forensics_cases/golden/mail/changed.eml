@@ -1,0 +1,95 @@
+Authentication-Results: mx1.northwind.example;
+	spf=pass (sender IP is 203.0.113.25) smtp.mailfrom=mailer.bayleaf-billing.test;
+	dkim=pass (2048-bit key) header.d=bayleaf-billing.test header.s=s1;
+	dmarc=fail (p=none) header.from=bayleaf.example
+Received: from mx1.northwind.example (mx1.northwind.example [192.0.2.10])
+	by mail.northwind.example with ESMTP id 4Tq1Xy0ZzR for <ana@northwind.example>;
+	Mon, 02 Mar 2026 02:42:07 +0000
+Received: from out7.bayleaf-billing.test (vps25.hosting.example [203.0.113.25])
+	by mx1.northwind.example with ESMTPS (TLS1.3 cipher=TLS_AES_256_GCM_SHA384) id k22AgxYz1;
+	Mon, 02 Mar 2026 02:42:05 +0000
+Received: from [198.51.100.77] ([198.51.100.77])
+	by out7.bayleaf-billing.test with ESMTPSA id x9-20;
+	Mon, 02 Mar 2026 09:41:59 +0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bayleaf-billing.test; s=s1;
+	t=1772419317; h=from:to:subject:date:message-id:mime-version;
+	bh=LDN0jvlnycpaxxCz0Vct8MjhHe5H21iH4dNEtwbd2z0=;
+	b=wMfvHkRwcbCfvJd46P4dyq/HwaKRgXuwQry8+Wsd1ofbHQN4+WK7QliQJ5bUnrQwsSdHYc3c
+	 y1gxyH+jbhdzCO74lxFpaVM1DyBKx0Kk7hVB8sIBuis1HG8N3OlxuJq0tLfeBBTEeUB2YduP
+	 E4zVbFEZ0MuRyFifnYckGSog3PrqfYI70d+HK4vvPaDi3GLjGmEf0rDsh2bjSBuBDslheesb
+	 HqsRiJCvArgtAPcRSjxBjkPMpNQBrzaUkvLLi+BlsKqwObMfERbLVMOpSjx+ml1zVVrnsyyQ
+	 WKgYAzDMX7t6A5J2sBPONtdfGSk6S5+kAHgjUdbDy6o8bS70kiAfdQ==
+Return-Path: <bounce@mailer.bayleaf-billing.test>
+From: "Bayleaf Accounts" <accounts@bayleaf.example>
+Reply-To: accounts@bayleaf-billing.test
+To: =?UTF-8?B?QW5hIFPDuHJlbnNlbg==?= <ana@northwind.example>
+Subject: =?UTF-8?B?SW52b2ljZSA4ODQxIOKAkyBvdmVyZHVl?=
+Date: Mon, 02 Mar 2026 09:41:57 +0700
+Message-ID: <20260302.8841@bayleaf-billing.test>
+X-Mailer: PHPMailer 6.9.1
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_mixed"
+
+This is a multi-part message in MIME format.
+--=_mixed
+Content-Type: multipart/alternative; boundary="=_alt"
+
+--=_alt
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Dear Ana,
+
+please verify the invoice. It costs =E2=82=AC 1.250,00.
+From now on we use a new account.
+
+--=_alt
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><p>Dear Ana,</p><p>please open <a href=3D"https://bayleaf-billi=
+ng.test/login?id=3D8841">https://www.bayleaf.example/invoices</a> or <a hre=
+f=3D'https://www.bayleaf.example/help'>our help page</a>.</p></body></html>
+--=_alt--
+
+--=_mixed
+Content-Type: application/pdf; name="invoice-8841.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice-8841.pdf"; modification-date="Mon, 02 Mar 2026 02:41:57 +0000"
+
+JVBERi0xLjQKAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4v
+MDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdo
+aWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6Ch
+oqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna
+29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/wABAgMEBQYHCAkKCwwNDg8QERIT
+FBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktM
+TU5PUFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ent8fX5/gIGCg4SF
+hoeIiYqLjI2Oj5CRkpOUlZaXmJmam5ydnp+goaKjpKWmp6ipqqusra6vsLGys7S1tre4ubq7vL2+
+v8DBwsPExcbHyMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5ufo6err7O3u7/Dx8vP09fb3
++Pn6+/z9/v8AAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8w
+MTIzNDU2Nzg5Ojs8PT4/QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl9gYWJjZGVmZ2hp
+amtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGi
+o6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb
+3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/
+--=_mixed
+Content-Type: application/octet-stream; name="=?UTF-8?B?UmVjaG51bmcgTcOkcnouYmlu?="
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename*=UTF-8''Rechnung%20M%C3%A4rz.bin
+
+AAECZGF0YQ==
+--=_mixed
+Content-Type: message/rfc822; name="original.eml"
+Content-Disposition: attachment; filename="original.eml"
+
+From: ana@northwind.example
+To: it@northwind.example
+Subject: =?UTF-8?Q?Re=3A_Gr=C3=B6=C3=9Fe_der_Datei?=
+Date: Mon, 02 Mar 2026 09:41:57 +0700
+Message-ID: <in-1@northwind.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Inner text.
+
+--=_mixed--

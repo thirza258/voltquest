@@ -9,7 +9,7 @@ progress to a task notebook capstone. The browser provides lessons and assessmen
 native WinUI execution requires Windows. Shared rewards and certificates apply.
 See [WINUI.md](WINUI.md) for build steps and verification limits.
 
-**PDF certificates** are available for each of the 329 courses across all paths. The shared exam
+**PDF certificates** are available for each of the 429 courses across all paths. The shared exam
 form accepts a learner name and consent after an 80% pass; the server independently checks the
 submitted answers and issues one immutable certificate per player/course/version. `/certificates`
 recovers certificates and looks up public verification codes. PDFs include a QR/link, and the
@@ -93,13 +93,14 @@ Language switching preserves choices and lesson checks. Content and assessments 
 Indonesian; identifiers and technical source titles retain their canonical form.
 
 **Learning paths** at `/paths` (`content/paths.json`, CONTRACTS §35) order existing courses into
-modules for eight roles: embedded systems, networking, machine learning, cloud and distributed
-systems, robotics and vision, application and network security, HPC, and data analysis. Each path has
+modules for nineteen roles: embedded systems, networking, machine learning, cloud and distributed
+systems, robotics and vision, application and network security, HPC, data analysis, cryptography, and ten
+roles in digital forensics (generated from `scripts/forensics_courses/paths.py`). Each path has
 an introduction, objectives, required and optional modules, a capstone module and recommended next
 paths. Modules unlock in order on the server; course pages, exams and certificates stay open, and a pass
 in a locked module counts once it unlocks. A pass imported from browser history unlocks modules but is
 marked self-reported: a path is *verified*, and a competency *mastered*, only by exams graded on the
-server. Twenty-eight competencies (network fundamentals to numerical computing) each name their
+server. Forty-six competencies (network fundamentals to evidence reporting) each name their
 courses, assessment criteria and an 80% mastery threshold. To add a path or competency, edit
 `content/paths.json` and run `pytest tests/test_paths.py`: every course id, module order, prerequisite
 and reference is checked, and an invalid file serves no paths.

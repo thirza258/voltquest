@@ -12,9 +12,10 @@ Includes HTTP GET/POST, JSON, cancellation and a local API with a JavaScript `fe
 Native labs require Windows and Visual Studio; the browser provides lessons and assessments.
 See [docs/WINUI.md](docs/WINUI.md) for build instructions and verification limits.
 
-**Learning paths:** open `/paths` for eight guided routes (embedded systems, networking, machine
-learning, cloud, robotics and vision, security, HPC, data analysis) through the existing courses, with
-modules that unlock in order on the server, a capstone module and 28 competencies. Course pages stay
+**Learning paths:** open `/paths` for nineteen guided routes (embedded systems, networking, machine
+learning, cloud, robotics and vision, security, HPC, data analysis, cryptography and ten for digital
+forensics) through the existing courses, with modules that unlock in order on the server, a capstone
+module and 46 competencies. Course pages stay
 open; a path decides the order and what counts as done. See [CONTRACTS §35](docs/CONTRACTS.md).
 
 **Search:** `/search` (the magnifier in the header, or "Search" in the section menu on phones) finds
@@ -22,7 +23,7 @@ learning paths, competencies, courses, tutorials, campaign levels, published pro
 discussions in one place, with type, difficulty and category filters. Course text is English, so
 English words work best. See [CONTRACTS §36](docs/CONTRACTS.md).
 
-**Verifiable PDF certificates:** pass any course exam (all 377 courses in the catalogue) with at least 80%, then issue
+**Verifiable PDF certificates:** pass any course exam (all 429 courses in the catalogue) with at least 80%, then issue
 a certificate with your name, course, score, date, QR code and verification link. `/certificates`
 recovers your certificates and checks public records or PDF fingerprints. These are unproctored
 self-study certificates. Set `PUBLIC_APP_URL` to your public frontend origin before issuing them;
@@ -70,6 +71,13 @@ Topics cover HTTP, authorization, session trust, SQL injection, HTML/XSS, path t
 SSRF and mass assignment, ending in a multi-issue capstone. `/sandbox?bench=cybersecurity` adds
 saved notebooks, confirmed JSON import and evidence reports. Requests stay local; files/services
 are fictional and HTML remains inert. See [the cybersecurity guide](docs/CYBERSECURITY.md).
+
+**Digital forensics (incomplete):** open `/digital-forensics` for 52 courses with 208 lessons in four levels,
+and `/forensics-lab` for the investigation workbench. It checks SHA-256 values, keeps originals unchanged and
+reads disk images, logs, SQLite, registry, email, packet captures, memory, mobile backups, firmware and programs
+in the browser. All evidence is synthetic and is never executed. So far 6 of 20 guided labs and 6 of 26
+investigations have their evidence, and the academy is in English only. See
+[the specification and its status](docs/DIGITAL_FORENSICS.md).
 
 **MATLAB:** open `/matlab` for eighteen courses covering arrays, programming, plots, linear algebra,
 data analysis, fitting, calculus, ODE simulation, signals, control, Monte Carlo, optimization,

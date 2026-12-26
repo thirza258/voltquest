@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="user_name">Dina &amp; Raka &lt;night&gt;</string>
+    <int name="launch_count" value="17" />
+    <long name="last_sync" value="1772440215123" />
+    <float name="volume" value="0.5" />
+    <boolean name="notifications" value="true" />
+    <set name="muted">
+        <string>thread-2</string>
+        <string>thread-9</string>
+    </set>
+</map>

@@ -1,0 +1,1048 @@
+{
+ "id": "suspicious-email",
+ "version": 1,
+ "answers": {
+  "t-entry": {
+   "kind": "text",
+   "accept": [
+    "203.0.113.77",
+    "[203.0.113.77]"
+   ],
+   "why": "The gateway mx1 saw this address on the connection. Everything below this field is a statement of the sending side."
+  },
+  "t-time": {
+   "kind": "time",
+   "accept": [
+    "2026-09-16T07:03:11Z"
+   ],
+   "why": "14:03:11 in Asia/Jakarta is 07:03:11 UTC. The Date field shows an earlier time, but the sender's program wrote it.",
+   "toleranceSeconds": 1
+  },
+  "t-domain": {
+   "kind": "text",
+   "accept": [
+    "corvane-fitting.example",
+    "@corvane-fitting.example"
+   ],
+   "why": "The supplier uses corvane-fittings.example with an s before the dot. The owner of the other domain published records for it, so the checks pass for that domain and say nothing about the supplier."
+  },
+  "t-copied": {
+   "kind": "text",
+   "accept": [
+    "4hfGtm1lPrz1cTp"
+   ],
+   "why": "The supplier's server gave this id to the invoice message of 8 September. It gives every message a new one. The line was copied from the old message and got a new time. Long identifiers of this type even begin with the time: this one stands for 08:14:24 UTC on 8 September."
+  },
+  "t-quoted": {
+   "kind": "ref",
+   "accept": [
+    "EV-001#message/5",
+    "EV-001:/message-0005.eml",
+    "EV-001:/message-0005.eml:/body.txt"
+   ],
+   "why": "Only the copy that came through the shipment list ends with the note of the list. The direct copy does not have it."
+  },
+  "t-list-check": {
+   "kind": "choice",
+   "accept": [
+    "body"
+   ],
+   "why": "The list added its note to the text, so the body hash no longer fits. The signature over the header is still valid. The direct copy with the same Message-ID passes both tests."
+  },
+  "t-format": {
+   "kind": "choice",
+   "accept": [
+    "docx"
+   ],
+   "why": "The file begins with 50 4B 03 04 and contains word/document.xml. A PDF program cannot open it, which explains the error message."
+  },
+  "t-origin": {
+   "kind": "text",
+   "accept": [
+    "Packing-list-417.docx",
+    "EV-001:/message-0005.eml:/attachments/Packing-list-417.docx",
+    "EV-001:/message-0004.eml:/attachments/Packing-list-417.docx"
+   ],
+   "why": "Creation date, author and title are the same. The letter started as the supplier's packing list. The names in its properties are therefore the names of the old document and not of the person who wrote the letter."
+  },
+  "t-second": {
+   "kind": "text",
+   "accept": [
+    "export@kayumanda.example",
+    "<export@kayumanda.example>"
+   ],
+   "why": "This message is not part of the evidence. Somebody has to find it, keep it and warn the people who read this mailbox."
+  }
+ },
+ "claims": {
+  "c-domain": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-002#header/3",
+    "EV-002#header/4",
+    "EV-003#L39",
+    "EV-004#L5"
+   ],
+   "why": "The gateway checked the message for corvane-fitting.example, and the records of this domain allow the address 203.0.113.77. All older messages of the supplier use corvane-fittings.example.",
+   "confidence": [
+    "high"
+   ]
+  },
+  "c-file": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-005",
+    "EV-002:/attachments/New-account-CF-2291.pdf"
+   ],
+   "why": "The SHA-256 value of EV-005 and the value of the decoded part of the message are equal.",
+   "confidence": [
+    "high"
+   ]
+  },
+  "c-sent": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-002#header/4",
+    "EV-002#header/6",
+    "EV-002#header/3",
+    "EV-003#L39",
+    "EV-004#L2"
+   ],
+   "why": "The message came from 203.0.113.77, which the supplier's record does not allow, and it has no signature of the supplier. The only trace of the supplier's server is a line with the identifier of an older message.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-checks": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-002#header/3",
+    "EV-004#L5",
+    "EV-004#L2"
+   ],
+   "why": "A pass belongs to the domain that was checked. Here it is a domain that anybody could register, and its owner published the records.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-forged-list": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-001#message/5",
+    "EV-001:/message-0005.eml",
+    "EV-001#message/4",
+    "EV-001:/message-0004.eml"
+   ],
+   "why": "The direct copy has the same Message-ID and a valid signature. The list copy differs only in the note at the end, and the list breaks the signature of every message in the same way.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-leak": {
+   "classification": "supported",
+   "refs": [
+    "EV-002:/body.txt",
+    "EV-001#message/5",
+    "EV-001:/message-0005.eml",
+    "EV-001#message/6",
+    "EV-001:/message-0006.eml"
+   ],
+   "why": "The quotation ends with the note of the list, and the sender asks for the payment date that Nadia had already sent to the supplier directly. But members also keep list copies in their mailboxes, so another source is possible.",
+   "confidence": [
+    "medium",
+    "low"
+   ]
+  },
+  "c-break-in": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-001#message/5",
+    "EV-001:/message-0005.eml",
+    "EV-002:/body.txt",
+    "EV-001#message/6",
+    "EV-001:/message-0006.eml"
+   ],
+   "why": "Nothing in the evidence shows such an access, and nothing excludes it. The login records of the supplier's mail server can answer this question.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "c-zone": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-002#header/10",
+    "EV-002#header/4"
+   ],
+   "why": "The sender's program writes the Date field, and the offset is a setting that anybody can choose. The gateway saw an address of a hosting company, which does not show where the person was.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ },
+ "keyEvidence": [
+  {
+   "ref": "EV-002#header/4",
+   "label": "Received field of the gateway",
+   "why": "The last field that the company's own servers wrote. It shows the connecting address.",
+   "also": [
+    "EV-003#L39",
+    "EV-003#L40",
+    "EV-003#L41",
+    "EV-003#L42",
+    "EV-003#L43",
+    "EV-003#L44",
+    "EV-003#L45",
+    "EV-003#L46"
+   ]
+  },
+  {
+   "ref": "EV-002#header/3",
+   "label": "Results of SPF, DKIM and DMARC",
+   "why": "Names the domain for which the checks passed.",
+   "also": [
+    "EV-004#L5",
+    "EV-004#L7"
+   ]
+  },
+  {
+   "ref": "EV-002#header/6",
+   "label": "Lowest Received field",
+   "why": "A statement of the sender with the identifier of an older message.",
+   "also": [
+    "EV-001:/message-0004.eml#header/5",
+    "EV-001:/message-0005.eml#header/8"
+   ]
+  },
+  {
+   "ref": "EV-001#message/5",
+   "label": "Copy of the invoice message from the shipment list",
+   "why": "Explains the failed signature and the last lines of the quotation.",
+   "also": [
+    "EV-001:/message-0005.eml"
+   ]
+  },
+  {
+   "ref": "EV-002:/attachments/New-account-CF-2291.pdf",
+   "label": "The attached letter",
+   "why": "A Word document with a PDF name, made from the supplier's packing list.",
+   "also": [
+    "EV-005"
+   ]
+  },
+  {
+   "ref": "EV-003#L56",
+   "label": "Gateway log: second message",
+   "why": "Shows another recipient who has to be warned.",
+   "also": [
+    "EV-003#L50",
+    "EV-003#L51",
+    "EV-003#L52",
+    "EV-003#L53",
+    "EV-003#L54",
+    "EV-003#L55",
+    "EV-003#L57"
+   ]
+  }
+ ],
+ "acceptable": [
+  "EV-001",
+  "EV-002",
+  "EV-004",
+  "EV-005",
+  "EV-003#L37",
+  "EV-003#L38",
+  "EV-003#L39",
+  "EV-003#L40",
+  "EV-003#L41",
+  "EV-003#L42",
+  "EV-003#L43",
+  "EV-003#L44",
+  "EV-003#L45",
+  "EV-003#L46",
+  "EV-003#L47",
+  "EV-003#L48",
+  "EV-003#L49",
+  "EV-003#L50",
+  "EV-003#L51",
+  "EV-003#L52",
+  "EV-003#L53",
+  "EV-003#L54",
+  "EV-003#L55",
+  "EV-003#L56",
+  "EV-003#L57",
+  "EV-003#L58",
+  "EV-003#L92",
+  "EV-003#L93",
+  "EV-003#L94",
+  "EV-003#L95",
+  "EV-003#L96",
+  "EV-003#L97",
+  "EV-003#L98",
+  "EV-003#L99",
+  "EV-003#L100",
+  "EV-003#L101",
+  "EV-003#L102",
+  "EV-003#L103"
+ ],
+ "timeline": [
+  {
+   "ref": "EV-001#message/4",
+   "utc": "2026-09-08T08:14:22Z",
+   "label": "The supplier sends the invoice",
+   "why": "Both copies carry the same Date field.",
+   "toleranceSeconds": 30,
+   "also": [
+    "EV-001#message/5",
+    "EV-001:/message-0004.eml",
+    "EV-001:/message-0005.eml"
+   ]
+  },
+  {
+   "ref": "EV-001#message/6",
+   "utc": "2026-09-09T03:05:33Z",
+   "label": "Nadia tells the supplier the payment date",
+   "why": "",
+   "toleranceSeconds": 1,
+   "also": [
+    "EV-001:/message-0006.eml"
+   ]
+  },
+  {
+   "ref": "EV-003#L39",
+   "utc": "2026-09-16T07:03:11Z",
+   "label": "The gateway accepts the suspicious message",
+   "why": "",
+   "toleranceSeconds": 2,
+   "also": [
+    "EV-002#header/4",
+    "EV-003#L40",
+    "EV-003#L41",
+    "EV-003#L42",
+    "EV-003#L43",
+    "EV-003#L44",
+    "EV-003#L46"
+   ]
+  },
+  {
+   "ref": "EV-003#L45",
+   "utc": "2026-09-16T07:03:13Z",
+   "label": "The message reaches the mailbox",
+   "why": "",
+   "toleranceSeconds": 2,
+   "also": [
+    "EV-002#header/2"
+   ]
+  },
+  {
+   "ref": "EV-003#L50",
+   "utc": "2026-09-16T07:04:52Z",
+   "label": "The same server delivers a second message",
+   "why": "",
+   "toleranceSeconds": 3,
+   "also": [
+    "EV-003#L51",
+    "EV-003#L52",
+    "EV-003#L53",
+    "EV-003#L54",
+    "EV-003#L55",
+    "EV-003#L56",
+    "EV-003#L57"
+   ]
+  }
+ ],
+ "procedures": [
+  {
+   "label": "Suspicious message read field by field",
+   "ops": [
+    "mail.message",
+    "records.open"
+   ],
+   "ref": "EV-002"
+  },
+  {
+   "label": "Older messages examined",
+   "ops": [
+    "mail.message",
+    "records.open",
+    "fs.list"
+   ],
+   "ref": "EV-001"
+  },
+  {
+   "label": "Gateway log examined",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-003"
+  },
+  {
+   "label": "Signature of an older message checked",
+   "ops": [
+    "mail.dkim"
+   ],
+   "ref": "EV-001"
+  },
+  {
+   "label": "Saved DNS records read",
+   "ops": [
+    "records.open",
+    "fs.text"
+   ],
+   "ref": "EV-004"
+  },
+  {
+   "label": "Sources merged on one timeline",
+   "ops": [
+    "timeline.collect"
+   ]
+  }
+ ],
+ "clocks": [
+  {
+   "evidence": "EV-003",
+   "offsetMinutes": 420,
+   "skewSeconds": 0,
+   "year": 2026
+  }
+ ],
+ "proofs": [
+  {
+   "label": "task t-entry",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "route",
+    1,
+    "ip"
+   ],
+   "equals": "203.0.113.77"
+  },
+  {
+   "label": "task t-time",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "rows",
+    "id=L39",
+    "utc"
+   ],
+   "equals": "2026-09-16T07:03:11Z"
+  },
+  {
+   "label": "task t-domain",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "authentication",
+    0,
+    "results",
+    "method=dmarc",
+    "properties",
+    "header.from"
+   ],
+   "equals": "corvane-fitting.example"
+  },
+  {
+   "label": "task t-copied",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "route",
+    0,
+    "id"
+   ],
+   "equals": "4hfGtm1lPrz1cTp"
+  },
+  {
+   "label": "task t-quoted",
+   "op": "fs.find",
+   "args": {
+    "ref": "EV-001:/message-0005.eml:/body.txt",
+    "query": "Shipment 417 list"
+   },
+   "select": [
+    "offsets",
+    0
+   ],
+   "equals": 282
+  },
+  {
+   "label": "task t-list-check",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0005.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": false
+  },
+  {
+   "label": "task t-format",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-002:/attachments/New-account-CF-2291.pdf"
+   },
+   "select": [
+    "kind",
+    "type"
+   ],
+   "equals": "docx"
+  },
+  {
+   "label": "task t-origin",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/message-0005.eml:/attachments/Packing-list-417.docx"
+   },
+   "select": [
+    "metadata",
+    "label=Created",
+    "value"
+   ],
+   "equals": "2024-02-19T07:12:40Z"
+  },
+  {
+   "label": "task t-second",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "rows",
+    "id=L56",
+    "cells",
+    "to"
+   ],
+   "equals": "<export@kayumanda.example>"
+  },
+  {
+   "label": "supplier's SPF record",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    "id=L2",
+    "cells",
+    "message"
+   ],
+   "equals": "corvane-fittings.example. 3600 IN TXT \"v=spf1 ip4:198.51.100.20 -all\""
+  },
+  {
+   "label": "look-alike's SPF record",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    "id=L5",
+    "cells",
+    "message"
+   ],
+   "equals": "corvane-fitting.example. 300 IN TXT \"v=spf1 ip4:203.0.113.77 -all\""
+  },
+  {
+   "label": "SPF passed for the look-alike",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "authentication",
+    0,
+    "results",
+    "method=spf",
+    "properties",
+    "smtp.mailfrom"
+   ],
+   "equals": "corvane-fitting.example"
+  },
+  {
+   "label": "DKIM passed for the look-alike",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "authentication",
+    0,
+    "results",
+    "method=dkim",
+    "properties",
+    "header.d"
+   ],
+   "equals": "corvane-fitting.example"
+  },
+  {
+   "label": "suspicious message is signed with the look-alike's key",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-002",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "suspicious message has one signature",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "length"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "id of the genuine message",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-001:/message-0004.eml"
+   },
+   "select": [
+    "route",
+    0,
+    "id"
+   ],
+   "equals": "4hfGtm1lPrz1cTp"
+  },
+  {
+   "label": "id of another genuine message",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-001:/message-0008.eml"
+   },
+   "select": [
+    "route",
+    0,
+    "id"
+   ],
+   "equals": "4hlC5x1ylCz1mQf"
+  },
+  {
+   "label": "genuine message came from the supplier's server",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-001:/message-0004.eml"
+   },
+   "select": [
+    "route",
+    1,
+    "ip"
+   ],
+   "equals": "198.51.100.20"
+  },
+  {
+   "label": "signature of message 1",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0001.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of message 1",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0001.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signature of message 2",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0002.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of message 2",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0002.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signature of message 3",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0003.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of message 3",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0003.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signature of message 4",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0004.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of message 4",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0004.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "signature of message 8",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0008.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "body of message 8",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0008.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": true
+  },
+  {
+   "label": "header signature of the list copy",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0005.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "signature"
+   ],
+   "equals": "valid"
+  },
+  {
+   "label": "list breaks the forwarder's own signature as well",
+   "op": "mail.dkim",
+   "args": {
+    "ref": "EV-001:/message-0007.eml",
+    "recordRef": "EV-004"
+   },
+   "select": [
+    0,
+    "bodyHash",
+    "ok"
+   ],
+   "equals": false
+  },
+  {
+   "label": "gateway result for the list copy",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-001:/message-0005.eml"
+   },
+   "select": [
+    "authentication",
+    0,
+    "results",
+    "method=dkim",
+    "result"
+   ],
+   "equals": "fail"
+  },
+  {
+   "label": "Message-ID of message 4",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "id=message/4",
+    "cells",
+    "messageId"
+   ],
+   "equals": "<a7c91e04.0908@corvane-fittings.example>"
+  },
+  {
+   "label": "Message-ID of message 5",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "id=message/5",
+    "cells",
+    "messageId"
+   ],
+   "equals": "<a7c91e04.0908@corvane-fittings.example>"
+  },
+  {
+   "label": "payment date in the direct answer",
+   "op": "fs.find",
+   "args": {
+    "ref": "EV-001:/message-0006.eml",
+    "query": "We will pay on Friday 18 September"
+   },
+   "select": [
+    "offsets",
+    0
+   ],
+   "equals": 556
+  },
+  {
+   "label": "answer went to the supplier only",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-001:/message-0006.eml"
+   },
+   "select": [
+    "summary",
+    "to"
+   ],
+   "equals": "\"Elodie Marchetti\" <elodie.marchetti@corvane-fittings.example>"
+  },
+  {
+   "label": "sender asks for the payment date",
+   "op": "fs.find",
+   "args": {
+    "ref": "EV-002:/body.txt",
+    "query": "Please tell me on which day you plan to pay."
+   },
+   "select": [
+    "offsets",
+    0
+   ],
+   "equals": 173
+  },
+  {
+   "label": "quotation includes the note of the list",
+   "op": "fs.find",
+   "args": {
+    "ref": "EV-002:/body.txt",
+    "query": "> Shipment 417 list"
+   },
+   "select": [
+    "offsets",
+    0
+   ],
+   "equals": 624
+  },
+  {
+   "label": "attachment in the message",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-002:/attachments/New-account-CF-2291.pdf"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "0617cfd73782e066408eeb0744310248f94baabdd340e5a7c774bf525b1c07db"
+  },
+  {
+   "label": "saved attachment is the same file",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-005"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "0617cfd73782e066408eeb0744310248f94baabdd340e5a7c774bf525b1c07db"
+  },
+  {
+   "label": "creation date of the letter",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-005"
+   },
+   "select": [
+    "metadata",
+    "label=Created",
+    "value"
+   ],
+   "equals": "2024-02-19T07:12:40Z"
+  },
+  {
+   "label": "letter saved on the same day",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-005"
+   },
+   "select": [
+    "metadata",
+    "label=Modified",
+    "value"
+   ],
+   "equals": "2026-09-16T05:38:20Z"
+  },
+  {
+   "label": "second message came from the same address",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003"
+   },
+   "select": [
+    "rows",
+    "id=L50",
+    "cells",
+    "client"
+   ],
+   "equals": "vps-77.hostbarn.example[203.0.113.77]"
+  },
+  {
+   "label": "offset in the Date field",
+   "op": "mail.message",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "summary",
+    "date"
+   ],
+   "equals": "Wed, 16 Sep 2026 09:02:47 +0200"
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": "The gateway accepted the message at 07:03:11 UTC from 203.0.113.77. This address may send for corvane-fitting.example, a domain without the s of the supplier's name, so SPF, DKIM and DMARC passed for that domain. The lowest Received field names the supplier's server, but its identifier belongs to the invoice message of 8 September. The supplier was imitated, and its mailbox was not used to send the message. The quotation contains the note of the shipment list, so the sender had the text of a list copy. The letter is a Word document that was made from the packing list of the same message. A second message went to the export desk. Whether somebody also read the supplier's mailbox stays open.",
+ "timelineAcceptable": [
+  "EV-001",
+  "EV-004",
+  "EV-005",
+  "EV-003#L37",
+  "EV-003#L38",
+  "EV-003#L39",
+  "EV-003#L40",
+  "EV-003#L41",
+  "EV-003#L42",
+  "EV-003#L43",
+  "EV-003#L44",
+  "EV-003#L45",
+  "EV-003#L46",
+  "EV-003#L47",
+  "EV-003#L48",
+  "EV-003#L49",
+  "EV-003#L50",
+  "EV-003#L51",
+  "EV-003#L52",
+  "EV-003#L53",
+  "EV-003#L54",
+  "EV-003#L55",
+  "EV-003#L56",
+  "EV-003#L57",
+  "EV-003#L58",
+  "EV-003#L92",
+  "EV-003#L93",
+  "EV-003#L94",
+  "EV-003#L95",
+  "EV-003#L96",
+  "EV-003#L97",
+  "EV-003#L98",
+  "EV-003#L99",
+  "EV-003#L100",
+  "EV-003#L101",
+  "EV-003#L102",
+  "EV-003#L103",
+  "EV-002#header/1",
+  "EV-002#header/2",
+  "EV-002#header/3",
+  "EV-002#header/4",
+  "EV-002#header/5",
+  "EV-002#header/7",
+  "EV-002#header/8",
+  "EV-002#header/9",
+  "EV-002#header/10",
+  "EV-002#header/11",
+  "EV-002#header/12",
+  "EV-002#header/13",
+  "EV-002#header/14",
+  "EV-002#header/15",
+  "EV-002#header/16"
+ ]
+}

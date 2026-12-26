@@ -1,0 +1,35 @@
+/* Additions to the shared workbench theme (features/sandbox/ide/workbench.css) for evidence views. */
+.wb-ide .is-ok { color: var(--wb-success); }
+.wb-ide .is-warn { color: var(--wb-warning); }
+.wb-ide .is-danger { color: var(--wb-danger); }
+.fx-ref { border: 0; padding: 0; background: transparent; color: var(--wb-accent); font-family: var(--code-font, "JetBrains Mono", ui-monospace, monospace); font-size: 11.5px; text-align: left; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.fx-unknown { color: var(--wb-warning); }
+.fx-star { fill: currentColor; color: var(--wb-warning); }
+.fx-facts { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: 4px 14px; font-size: 12px; line-height: 1.55; }
+.fx-facts dt { color: var(--wb-muted); }
+.fx-facts dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.fx-event { padding: 8px 10px; border: 1px solid var(--wb-border); border-radius: 8px; background: var(--wb-window); }
+.fx-wrap { max-width: 34rem; overflow-wrap: break-word; }
+td.fx-wrap { min-width: 4.5rem; }
+.fx-hit td { background: var(--wb-accent-soft); }
+.fx-bar { cursor: pointer; fill: var(--wb-accent-fill); }
+.fx-bar:hover { fill: var(--wb-accent); }
+.fx-axis { stroke: var(--wb-border-strong); stroke-width: 1; }
+.fx-label { fill: var(--wb-muted); font-size: 11px; }
+.fx-hex { overflow-x: auto; border: 1px solid var(--wb-border); border-radius: 8px; background: var(--wb-window); font-family: var(--code-font, "JetBrains Mono", ui-monospace, monospace); font-size: 12px; }
+.fx-hex table { border-collapse: collapse; }
+.fx-hex th { padding: 2px 6px; color: var(--wb-muted); font-weight: 500; text-align: center; }
+.fx-hex th[scope="row"] { padding-right: 12px; }
+.fx-hex td { padding: 0; }
+.fx-hex td button { min-width: 24px; height: 22px; padding: 0 3px; border: 0; background: transparent; color: var(--wb-text); font: inherit; }
+.fx-hex td button.is-zero { color: var(--wb-faint); }
+.fx-hex td button.is-selected { background: var(--wb-accent-fill); color: #ffffff; }
+.fx-hex td button:hover:not(.is-selected) { background: var(--wb-active); }
+.fx-hex .fx-ascii { padding: 0 12px; color: var(--wb-muted); white-space: pre; }
+.fx-resizer { flex-shrink: 0; width: 6px; cursor: col-resize; background: var(--wb-border); touch-action: none; }
+.fx-resizer:hover, .fx-resizer:focus-visible { background: var(--wb-accent-fill); }
+.wb-ide .wb-side .wb-tree-row { min-width: 0; }
+.wb-ide .wb-crumbs { font-size: 12px; }
+/* Visually hidden labels are absolutely positioned: without this, one in a wide table widens the whole page. */
+.wb-ide .overflow-x-auto { position: relative; }
+.wb-ide ul.wb-banner { padding-left: 1.75rem; }

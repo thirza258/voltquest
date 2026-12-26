@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react'
 import CourseRewards from './CourseRewards.jsx'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, BookOpen, CheckCircle2, Clock } from 'lucide-react'
@@ -16,7 +17,16 @@ import { topicForTrack } from './learningMap.js'
 const fieldClass = 'h-10 w-full rounded-md border border-line-strong bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500'
 export const courseLinkClass = 'inline-flex items-center gap-2 rounded-md font-medium text-brand-700 underline-offset-4 hover:underline focus:outline-none focus:ring-2 focus:ring-brand-500'
 
+// Tracks with their own hub are not in courses.json. The forensics academy asks for its catalogue on this page.
+const ForensicsCatalogPage = lazy(() => import('../forensics/ForensicsCatalogPage.jsx'))
+export const FORENSICS_TRACK = 'digital-forensics'
+
 export default function CoursesPage() {
+  const [params] = useSearchParams()
+  return params.get('track') === FORENSICS_TRACK ? <Suspense fallback={null}><ForensicsCatalogPage /></Suspense> : <ProgrammingCourses />
+}
+
+function ProgrammingCourses() {
   const { t } = useI18n()
   const [params, setParams] = useSearchParams()
   const track = params.get('track') ?? ''
@@ -55,7 +65,7 @@ export default function CoursesPage() {
       <FundamentalsExplorer />
       <div className="mb-7 grid gap-4 rounded-lg border border-line bg-white p-4 md:grid-cols-3">
         <label className="space-y-1 text-sm text-ink-secondary"><span>{t('Search courses')}</span><input type="search" value={query} onChange={event => filter('q', event.target.value)} className={fieldClass} /></label>
-        <label className="space-y-1 text-sm text-ink-secondary"><span>{t('Learning track')}</span><select value={track} onChange={event => filter('track', event.target.value)} className={fieldClass}><option value="">{t('All tracks')}</option>{COURSE_TRACKS.map(item => <option key={item.id} value={item.id}>{t(item.title)}</option>)}</select></label>
+        <label className="space-y-1 text-sm text-ink-secondary"><span>{t('Learning track')}</span><select value={track} onChange={event => filter('track', event.target.value)} className={fieldClass}><option value="">{t('All tracks')}</option>{COURSE_TRACKS.map(item => <option key={item.id} value={item.id}>{t(item.title)}</option>)}<option value={FORENSICS_TRACK}>{t('Digital Forensics & Cyber Investigation Academy')}</option></select></label>
         <label className="space-y-1 text-sm text-ink-secondary"><span>{t('Course level')}</span><select value={difficulty} onChange={event => filter('difficulty', event.target.value)} className={fieldClass}><option value="">{t('All levels')}</option>{['Fundamental', 'Intermediate'].map(level => <option key={level} value={level}>{t(level)}</option>)}</select></label>
       </div>
       <p role="status" className="mb-5 text-sm text-slate-600">{t('{count} courses found', { count: matches.length })}</p>

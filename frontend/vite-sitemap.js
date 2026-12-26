@@ -76,6 +76,7 @@ export function collectRoutes(contentDir) {
     'ai-agents': ['/ai-agents?view=tutorials'],
     'computer-architecture': ['/computer-architecture?stage=assembly'],
     cryptography: (readJsonIfExists(path.join(contentDir, 'cryptography.json'))?.levels ?? []).map(level => `/cryptography/${level.id}`),
+    'digital-forensics': [...(readJsonIfExists(path.join(contentDir, 'digital-forensics.json'))?.levels ?? []).map(level => `/digital-forensics/${level.id}`), '/digital-forensics/tools', '/digital-forensics/python', '/courses?track=digital-forensics', '/forensics-lab'],
   }
   const extraCourseRoutes = { 'ai-agents': id => [`/ai-agents/${id}/tutorial`] }
   const trackRoutes = catalog.tracks.filter(track => track.courses.length).flatMap(track => [

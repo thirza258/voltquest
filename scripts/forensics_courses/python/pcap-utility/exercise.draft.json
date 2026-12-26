@@ -1,0 +1,23 @@
+{
+ "title": "Build a PCAP analysis utility",
+ "brief": [
+  "Wireshark decodes the protocols that it knows. For a protocol that nobody has described you need a tool of your own. It reads the capture, rebuilds each direction of a TCP connection and cuts the bytes into messages. Then you can test an idea about the format against every message.",
+  "Write three functions. read_pcap receives the bytes of a classic PCAP file and returns a dictionary with two lists, packets and problems. One packet is, for example, {\"number\": 1, \"time\": 1767225600123456000, \"length\": 74, \"frame\": b\"...\"}, with the time in nanoseconds since 1970. rebuild receives the list of packets and returns one dictionary for each flow: addresses, ports, packet numbers, the bytes without a gap as pieces, and the packets that contradict an earlier one.",
+  "split_messages receives bytes and a rule: the magic bytes, the offset of the length field, the size of everything except the payload, and optionally a function that tests the checksum. It returns the messages and a list of the bytes that fit no message. The rule is an argument because you have to find out the format of the protocol in the evidence yourself. If the rule is right, only damaged messages are left over.",
+  "capture.pcap is the material to work with. validation.pcap was kept back, as the course recommends, and only the hidden checks use it. They also use captures that are damaged, cut or contradictory. The docstrings in the editor state the exact form of every argument and result."
+ ],
+ "level": "expert",
+ "minutes": 90,
+ "courses": ["network-protocol-forensic-research"],
+ "mounts": [
+  { "pack": "lab-packets", "path": "TODO", "as": "capture.pcap" },
+  { "pack": "lab-packets", "path": "TODO", "as": "validation.pcap" }
+ ],
+ "hints": [
+  "struct.unpack_from(\"<IIII\", data, offset) reads the header of a record in a file with the low byte first. Compare the claimed size with the number of bytes that are left before you cut out the frame.",
+  "The IP header starts at offset 14 of the frame. Its size is four times the lower half of its first byte, and the TCP header follows. The data ends at 14 plus the total length from the IP header, which can be before the end of the frame.",
+  "(sequence - first) % 2**32 gives the position of a segment. Sort the segments of a flow by position and packet number and join them from the left. A new piece starts when the next position lies behind the end of the last piece.",
+  "In split_messages, every turn of the loop has to move forward: by the size of a message, or to the next place that stream.find(magic, offset + 1) returns."
+ ],
+ "limits": "The utility reads IPv4 over Ethernet only. It tests no checksum of IP or TCP, so a frame that was damaged on its way counts as data. When two packets contradict each other, the capture does not show which copy the receiver used. After a damaged place, magic bytes inside a payload can look like the start of a message. A rule that leaves no byte over describes the borders of the messages. It says nothing about the meaning of the fields or about messages that the capture does not contain."
+}

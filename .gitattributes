@@ -1,0 +1,3 @@
+# Evidence packs and golden tool output are compared byte for byte (docs/DIGITAL_FORENSICS.md): no line-ending conversion, no text diff.
+content/digital-forensics/packs/*.zip binary
+scripts/forensics_cases/golden/** -text

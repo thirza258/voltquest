@@ -1,0 +1,545 @@
+{
+ "id": "suspicious-login",
+ "version": 1,
+ "answers": {
+  "t-failed": {
+   "kind": "number",
+   "accept": [
+    "1947"
+   ],
+   "why": "Each line is one rejected password. One connection can cause several lines, and other programs add lines of their own, so count one message and name it."
+  },
+  "t-source": {
+   "kind": "text",
+   "accept": [
+    "203.0.113.9"
+   ],
+   "why": "This address tried only the account root, six times in each connection."
+  },
+  "t-outside": {
+   "kind": "number",
+   "accept": [
+    "0"
+   ],
+   "why": "All 17 accepted logins came from the public address of the clinic. None came from an address that guessed passwords."
+  },
+  "t-night": {
+   "kind": "ref",
+   "accept": [
+    "EV-001#L2587"
+   ],
+   "why": "It is the only accepted login between the copy job at 22:00 and the first login of the morning."
+  },
+  "t-key": {
+   "kind": "text",
+   "accept": [
+    "maya@lt-07"
+   ],
+   "why": "The account maya has two authorised keys. This one was made for the laptop that was replaced in April. A comment is only a label that anyone can write."
+  },
+  "t-time": {
+   "kind": "time",
+   "accept": [
+    "2026-06-08T18:21:40Z"
+   ],
+   "why": "The log prints 02:17:40. The server clock was four minutes slow, so the login happened at 02:21:40 WITA. Eight hours earlier is 18:21:40 UTC on 8 June.",
+   "toleranceSeconds": 2
+  },
+  "t-vpn": {
+   "kind": "text",
+   "accept": [
+    "lt-07"
+   ],
+   "why": "The profile lt-07 connected at 18:20:05 UTC and disconnected at 18:41:52 UTC. The session of lt-04 had ended at 18:19:30 UTC."
+  },
+  "t-morning": {
+   "kind": "text",
+   "accept": [
+    "192.0.2.45"
+   ],
+   "why": "The rejected password came from 198.51.100.211, which tried many names once. The successful login came from the clinic at the start of the shift."
+  },
+  "t-files": {
+   "kind": "choice",
+   "accept": [
+    "nothing"
+   ],
+   "why": "The log has the login, the session messages and the disconnect. A silent log does not show that nothing was copied: this program was never asked to record files."
+  }
+ },
+ "claims": {
+  "c-key": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-001#L2587",
+    "EV-004#L23",
+    "EV-005#L16"
+   ],
+   "why": "The login line says publickey and prints a fingerprint. The list of authorised keys has the same fingerprint with the comment maya@lt-07, and the device list says that LT-07 was replaced on 14 April 2026.",
+   "confidence": [
+    "high"
+   ]
+  },
+  "c-guessed": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-001#L4487",
+    "EV-001#L4502",
+    "EV-005#L6"
+   ],
+   "why": "The two lines have different addresses. The rejected password came from the address that tried a list of names. The login came from the clinic when the shift had started. No address that guessed passwords has an accepted login.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-oncall": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-001#L2587",
+    "EV-002#L25",
+    "EV-005#L23",
+    "EV-005#L24"
+   ],
+   "why": "The printed time 02:17:40 seems to fit this session. The server clock was four minutes slow on Monday evening and on Tuesday morning, so the login happened at 18:21:40 UTC. The session of the doctor on call had ended at 18:19:30 UTC.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-building": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-001#L2587",
+    "EV-005#L8",
+    "EV-002#L26"
+   ],
+   "why": "The server sees this address for the building and for every VPN user. A VPN session was open at the time of the login, so the address cannot separate the two.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-profile": {
+   "classification": "supported",
+   "refs": [
+    "EV-001#L2587",
+    "EV-002#L26",
+    "EV-002#L27"
+   ],
+   "why": "The VPN session began 95 seconds before the login and ended 100 seconds after its end, and no other profile was connected. The server log does not name a VPN profile, so this rests on the times.",
+   "confidence": [
+    "medium",
+    "low"
+   ]
+  },
+  "c-person": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-001#L2587",
+    "EV-004#L23",
+    "EV-005#L16"
+   ],
+   "why": "The evidence names an account, a key and a VPN profile. All three were stored on a laptop whose place is unknown, and all three can be copied. Nothing here shows a person.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "c-copied": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-001#L2587",
+    "EV-001#L2784"
+   ],
+   "why": "The session lasted 18 minutes and 32 seconds. The log records its start and its end, but no files. Copying is possible and not shown.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ },
+ "keyEvidence": [
+  {
+   "ref": "EV-001#L2587",
+   "label": "The accepted login in the night",
+   "why": "It shows the account, the method, the address and the fingerprint of the key."
+  },
+  {
+   "ref": "EV-004#L23",
+   "label": "The key in the list of authorised keys",
+   "why": "It connects the fingerprint with the comment maya@lt-07."
+  },
+  {
+   "ref": "EV-002#L26",
+   "label": "VPN session of the profile lt-07",
+   "why": "It is the only VPN session that is open at the corrected time.",
+   "also": [
+    "EV-002#L27"
+   ]
+  },
+  {
+   "ref": "EV-005#L24",
+   "label": "Clock comparison of the server",
+   "why": "Without it the login falls into the wrong VPN session.",
+   "also": [
+    "EV-005#L23"
+   ]
+  },
+  {
+   "ref": "EV-005#L8",
+   "label": "One address for the building and the VPN",
+   "why": "It explains why the address alone does not show the place.",
+   "also": [
+    "EV-005#L6"
+   ]
+  }
+ ],
+ "acceptable": [
+  "EV-001#L4487",
+  "EV-001#L4502",
+  "EV-001#L326",
+  "EV-001#L2784",
+  "EV-002#L24",
+  "EV-002#L25",
+  "EV-004#L24",
+  "EV-005#L16",
+  "EV-003#L6",
+  "EV-005#L23",
+  "EV-005#L6",
+  "EV-002#L27",
+  "EV-004#L10",
+  "EV-004#L11",
+  "EV-004#L26",
+  "EV-005#L7",
+  "EV-005#L17",
+  "EV-005#L22",
+  "EV-005#L26"
+ ],
+ "timeline": [
+  {
+   "ref": "EV-001#L326",
+   "utc": "2026-06-08T14:46:13Z",
+   "label": "The password guessing for root begins",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-002#L25",
+   "utc": "2026-06-08T18:19:30Z",
+   "label": "VPN session of the doctor on call ends",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-002#L26",
+   "utc": "2026-06-08T18:20:05Z",
+   "label": "VPN profile lt-07 connects",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-001#L2587",
+   "utc": "2026-06-08T18:21:40Z",
+   "label": "Login of maya with the key of LT-07",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-001#L2784",
+   "utc": "2026-06-08T18:40:12Z",
+   "label": "The night session ends",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-002#L27",
+   "utc": "2026-06-08T18:41:52Z",
+   "label": "VPN profile lt-07 disconnects",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-001#L4487",
+   "utc": "2026-06-08T23:44:26Z",
+   "label": "One guessed password for dewi is rejected",
+   "why": "",
+   "toleranceSeconds": 1
+  },
+  {
+   "ref": "EV-001#L4502",
+   "utc": "2026-06-08T23:53:15Z",
+   "label": "Dewi's account logs in from the clinic",
+   "why": "",
+   "toleranceSeconds": 1
+  }
+ ],
+ "procedures": [
+  {
+   "label": "Rejected logins counted by a field",
+   "ops": [
+    "records.count"
+   ],
+   "ref": "EV-001"
+  },
+  {
+   "label": "Accepted logins listed",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-001"
+  },
+  {
+   "label": "VPN sessions examined",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-002"
+  },
+  {
+   "label": "List of authorised keys read",
+   "ops": [
+    "records.open",
+    "fs.text"
+   ],
+   "ref": "EV-004"
+  },
+  {
+   "label": "Network note read",
+   "ops": [
+    "records.open",
+    "fs.text"
+   ],
+   "ref": "EV-005"
+  },
+  {
+   "label": "Sources merged on one timeline",
+   "ops": [
+    "timeline.collect"
+   ]
+  }
+ ],
+ "clocks": [
+  {
+   "evidence": "EV-001",
+   "offsetMinutes": 480,
+   "skewSeconds": -240,
+   "year": 2026
+  }
+ ],
+ "proofs": [
+  {
+   "label": "task t-failed",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "\"Failed password\""
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": "1947"
+  },
+  {
+   "label": "task t-source",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-001",
+    "field": "ip",
+    "query": "event=login-failed"
+   },
+   "select": [
+    0,
+    "value"
+   ],
+   "equals": "203.0.113.9"
+  },
+  {
+   "label": "task t-outside",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "event=login-accepted ip!=192.0.2.45"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": "0"
+  },
+  {
+   "label": "control search for the zero",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "event=login-accepted"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 17
+  },
+  {
+   "label": "task t-night",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "event=login-accepted \"SHA256:8Lo5+K79DO5BsjQTMQgtjF7j8KL6K8N70/4YsbrJlb8\""
+   },
+   "select": [
+    "rows",
+    0,
+    "ref"
+   ],
+   "equals": "EV-001#L2587"
+  },
+  {
+   "label": "task t-key",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004",
+    "query": "\"SHA256:8Lo5+K79DO5BsjQTMQgtjF7j8KL6K8N70/4YsbrJlb8\""
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "2048 SHA256:8Lo5+K79DO5BsjQTMQgtjF7j8KL6K8N70/4YsbrJlb8 maya@lt-07 (RSA)"
+  },
+  {
+   "label": "task t-time",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "event=login-accepted \"SHA256:8Lo5+K79DO5BsjQTMQgtjF7j8KL6K8N70/4YsbrJlb8\""
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-06-08T18:21:40Z"
+  },
+  {
+   "label": "printed time of the night login",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "event=login-accepted \"SHA256:8Lo5+K79DO5BsjQTMQgtjF7j8KL6K8N70/4YsbrJlb8\""
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "time"
+   ],
+   "equals": "Jun  9 02:17:40"
+  },
+  {
+   "label": "clock check on Tuesday",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "\"gateway 10:05:00\""
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "Tuesday 9 June   gateway 10:05:00    files01 10:01:00"
+  },
+  {
+   "label": "task t-vpn",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "event=connected time:\"2026-06-08T18:2\""
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "profile"
+   ],
+   "equals": "lt-07"
+  },
+  {
+   "label": "end of the VPN session with lt-07",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "event=disconnected profile=lt-07"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-06-08T18:41:52Z"
+  },
+  {
+   "label": "end of the VPN session of the doctor on call",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "event=disconnected profile=lt-04"
+   },
+   "select": [
+    "rows",
+    -1,
+    "utc"
+   ],
+   "equals": "2026-06-08T18:19:30Z"
+  },
+  {
+   "label": "task t-morning",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "event=login-accepted user=dewi"
+   },
+   "select": [
+    "rows",
+    -1,
+    "cells",
+    "ip"
+   ],
+   "equals": "192.0.2.45"
+  },
+  {
+   "label": "address of the rejected password for dewi",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "event=login-failed user=dewi"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "ip"
+   ],
+   "equals": "198.51.100.211"
+  },
+  {
+   "label": "task t-files",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-001",
+    "query": "\"port 62306\""
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 3
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": "Three addresses guessed passwords in the night, and none of them has an accepted login. The one login of the night came at 18:21:40 UTC on 8 June (02:21:40 WITA; the server printed 02:17:40 because its clock was four minutes slow). It used the account maya and the old key of the laptop LT-07, which was replaced on 14 April 2026. The VPN profile lt-07 was connected from 18:20:05 to 18:41:52 UTC, from an address that appears nowhere else. The key and the profile were never removed. Where the laptop is and who used it is a question for people and for the device itself. Next steps are to remove the old key and the profile, to look for LT-07 and to ask the internet provider of 203.0.113.172 through the proper legal way."
+}

@@ -1,0 +1,1113 @@
+{
+ "id": "lab-memory",
+ "version": 1,
+ "answers": {
+  "301-copies": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "verified",
+     "ref": "EV-001"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-001"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-002"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-002"
+    }
+   ],
+   "why": "The hash shows that you examine the file that was exported. It says nothing about the time before the export; for that you need the log."
+  },
+  "301-moment": {
+   "kind": "time",
+   "accept": [
+    "2026-04-14T04:36:40Z"
+   ],
+   "why": "It agrees with the pause in EV-003. The export began twelve seconds later, but a paused machine does not change. All structures in the image belong to one moment, so a contradiction between them was not caused by the copying.",
+   "toleranceSeconds": 1
+  },
+  "301-path": {
+   "kind": "text",
+   "accept": [
+    "C:\\ProgramData\\PrintQueue\\svchost.exe",
+    "\\Device\\HarddiskVolume3\\ProgramData\\PrintQueue\\svchost.exe",
+    "\\ProgramData\\PrintQueue\\svchost.exe",
+    "C:\\ProgramData\\PrintQueue",
+    "C:\\ProgramData\\PrintQueue\\"
+   ],
+   "why": "The other four lie in C:\\Windows\\System32, are children of services.exe and name a service group with -k. This process differs in all three points and runs in the session of the user. The name is the same in all five cases, so the name alone could not show the difference."
+  },
+  "301-created": {
+   "kind": "time",
+   "accept": [
+    "2026-04-14T03:41:12Z"
+   ],
+   "why": "The bytes 80 0D 2D 8A C0 CB DC 01 form one number with the lowest byte first. It counts steps of 100 nanoseconds since 1601. The Memory tab reads the same field, so you have now checked the tool at a place that matters for the case.",
+   "toleranceSeconds": 1
+  },
+  "301-walk": {
+   "kind": "number",
+   "accept": [
+    "0x5bd000"
+   ],
+   "why": "The letters MZ at the target show that all four steps were right. In another process the same address can lead to another place, so a note always names address and process together."
+  },
+  "301-ended": {
+   "kind": "text",
+   "accept": [
+    "MapDeskUpdate.exe",
+    "C:\\Program Files\\MapDesk\\MapDeskUpdate.exe",
+    "\\Device\\HarddiskVolume3\\Program Files\\MapDesk\\MapDeskUpdate.exe",
+    "\\Program Files\\MapDesk\\MapDeskUpdate.exe"
+   ],
+   "why": "MapDeskUpdate.exe ended at 04:33:19 UTC. MapDesk.exe still holds a handle to it, so Windows keeps the process object and its entry on the list. The active list is not the same as the list of running programs."
+  },
+  "301-parent": {
+   "kind": "choice",
+   "accept": [
+    "reused"
+   ],
+   "why": "WINWORD.EXE was created at 04:20:33 UTC, 39 minutes after the svchost.exe (03:41:12). Windows gives a free number to a new process. The first owner of 6248 has ended, and its structure is not in the image any more. Who started the program stays open. Tools that join rows by number alone draw it under WINWORD.EXE."
+  },
+  "301-order": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "event",
+     "ref": "EV-001#process/7312",
+     "utc": "2026-04-14T03:41:12Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-001#process/6248",
+     "utc": "2026-04-14T04:20:33Z"
+    }
+   ],
+   "why": "Two lines show the order without further words. The tree alone does not show it."
+  },
+  "301-name": {
+   "kind": "choice",
+   "accept": [
+    "helper"
+   ],
+   "why": "Its parent is MapDeskUpdate.exe, it ran from 04:33:11 to 04:33:17 UTC, and a message in the memory of MapDesk.exe names it as a helper of the update. Installers often unpack such helpers into the Temp folder. This is the best supported explanation; the file on the disk and its signature could confirm it. The strange name has an explanation, and the familiar name svchost.exe has none. A name is a reason to look and never the finding."
+  },
+  "301-finding": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "finding",
+     "ref": "EV-001#process/7312",
+     "classification": [
+      "confirmed",
+      "supported"
+     ]
+    }
+   ],
+   "why": "A careful wording is: this process has the name of the Windows service host, but its path, parent and command line are not those of the service host. That is a reason for further examination and not yet a statement about malware."
+  },
+  "302-note": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "notes",
+     "count": 1
+    }
+   ],
+   "why": "The Memory tab uses EV-002 because GUID and age are the same in the kernel and in the symbol table. With the table of another build the tool reads the wrong bytes, and the result can still look like a result. Your note lets another person explain why a second analysis shows the same or something else."
+  },
+  "302-ended": {
+   "kind": "time",
+   "accept": [
+    "2026-04-14T04:33:17Z"
+   ],
+   "why": "qz81kd.exe (PID 5916) ended at 04:33:17 UTC. Windows took it off the list and released its process object. The scan still finds the object, because nothing has been written over it. This is the ordinary reason for a difference between list and scan.",
+   "toleranceSeconds": 1
+  },
+  "302-missing": {
+   "kind": "number",
+   "accept": [
+    "7460"
+   ],
+   "why": "prnsync.exe has four threads, no exit time and an open connection, but its neighbours on the list point past it. The machine was paused, so a change during the copy is excluded: the entry was taken out of the list. The image does not show by which program. No kernel module is missing from the list of modules."
+  },
+  "302-handle": {
+   "kind": "number",
+   "accept": [
+    "6104"
+   ],
+   "why": "The handle leads to mspaint.exe (6104). Its access value 0x43A contains the rights to create a thread (0x2), to change, read and write memory (0x8, 0x10, 0x20) and to query information (0x400). A handle shows what a process may do, not what it did."
+  },
+  "302-oldest": {
+   "kind": "time",
+   "accept": [
+    "2026-04-14T04:12:08Z"
+   ],
+   "why": "All three connections belong to prnsync.exe. They are ten minutes apart, as its command line says (--every 600). The process started at 03:41 UTC, so there were probably earlier connections whose structures are overwritten. You found the oldest one that is left, not necessarily the first.",
+   "toleranceSeconds": 1
+  },
+  "302-runtime": {
+   "kind": "choice",
+   "accept": [
+    "runtime"
+   ],
+   "why": "malfind reports a property: private memory that can be written and executed. clr.dll and clrjit.dll are loaded, the region begins with ordinary function code and no thread starts in it. On the clean test machine the same version shows the same region. This explains the hit well. It does not prove that every byte is harmless, so the sentence names an explanation and no verdict."
+  },
+  "302-region": {
+   "kind": "hash",
+   "accept": [
+    "256f2ba793d87715be3e897966601da0cb51f1d18f2935ec8ffe18f91c87b353"
+   ],
+   "why": "The new item names its parent and has a hash of its own, so another person can check your copy. Three of its five pages are not in the image and were filled with zeros; write that down as well. The region begins with MZ, no file explains it, a thread starts in it, and nothing in mspaint.exe compiles code. On the reference machine mspaint.exe has no such region."
+  },
+  "302-negative": {
+   "kind": "choice",
+   "accept": [
+    "paged"
+   ],
+   "why": "The region has three pages, and two are in the image. The page table entry of the third points to the page file, which was not collected (EV-003). The result says something about the image and nothing about the list. Write what you searched, where, and which part you could not read."
+  },
+  "302-finding": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "finding",
+     "ref": "EV-001#process/7460",
+     "classification": [
+      "supported"
+     ]
+    }
+   ],
+   "why": "Supported is the right word. The process had the right to write into mspaint.exe and to start a thread there, and the thread in the region started 42 seconds after the process. No record shows the writing itself, and another process could have held such a handle and closed it."
+  },
+  "403-head": {
+   "kind": "number",
+   "accept": [
+    "0x300460"
+   ],
+   "why": "The kernel lies in a large page, so the walk ends on the third level. The first eight bytes at the target lead to the links of the System process, the next eight to those of the last process on the list. A target that makes sense is the check of your own walk."
+  },
+  "403-entry": {
+   "kind": "number",
+   "accept": [
+    "0x6c884"
+   ],
+   "why": "Bit 0 is clear, bit 11 is set and bit 10 is clear, so the page is in transition. Its content is still at 0x6c000: the text begins with \"PrintQueue list, part 2 of 3\". A tool that tests only bit 0 calls this page missing. The entry of the third page has none of these bits and points to the page file."
+  },
+  "403-header": {
+   "kind": "number",
+   "accept": [
+    "3"
+   ],
+   "why": "Something still refers to the object. For qz81kd.exe, which has ended, the value is 0: Windows may use this memory again at any time. The object header separates the two differences without the list and without the exit time. Real systems show larger numbers for a running process."
+  },
+  "403-third": {
+   "kind": "number",
+   "accept": [
+    "520"
+   ],
+   "why": "csrss.exe of session 1 received this handle when the process was created. Its handle table does not depend on the active list. Pool scan, threads, handle table and an open connection agree, and only the list says something else. A mistake in one method does not explain this."
+  },
+  "403-precision": {
+   "kind": "text",
+   "accept": [
+    "3/4",
+    "3 / 4",
+    "3 of 4",
+    "6/8",
+    "0.75",
+    "0,75",
+    ".75",
+    "75%",
+    "75 %"
+   ],
+   "why": "Four rows have this finding, and three of them are right. The fourth is Registry (PID 92). Its parent is the System process, which is running and only shows a later creation time. The PID 4 always belongs to System, so this row is a known error of the rule. Explain it in the report and keep it visible."
+  },
+  "403-recall": {
+   "kind": "text",
+   "accept": [
+    "3/5",
+    "3 / 5",
+    "3 of 5",
+    "6/10",
+    "0.6",
+    "0,6",
+    "0.60",
+    "0,60",
+    ".6",
+    "60%",
+    "60 %"
+   ],
+   "why": "Five cases were prepared, and three were reported. The other two processes (5380 and 6012) had been taken off the active list, from which the plugin starts. A check cannot report what its source does not contain. A report on the check names the rule, both numbers and this limit."
+  },
+  "403-before": {
+   "kind": "choice",
+   "accept": [
+    "false"
+   ],
+   "why": "An image without the wanted property shows what the rule reports when there is nothing to find. Here it is one row, Registry again. A recall cannot be calculated from this image, because there is no recorded case that could be found or missed."
+  },
+  "403-counts": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "notes",
+     "count": 1
+    }
+   ],
+   "why": "A percentage without its counts hides how small the test was. Four rows and five cases can show a weakness of the rule. They do not give a reliable rate for other machines."
+  },
+  "403-finding": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "finding",
+     "ref": "EV-001#process/7460",
+     "classification": [
+      "confirmed"
+     ]
+    }
+   ],
+   "why": "Independent structures show the running process directly, so confirmed is justified. The finding says that the process was running and that the list did not contain it. Who removed the entry, how, and for what reason are other questions, and the image does not answer them."
+  }
+ },
+ "claims": {},
+ "keyEvidence": [],
+ "acceptable": [],
+ "timeline": [],
+ "procedures": [],
+ "clocks": [],
+ "proofs": [
+  {
+   "label": "task 301-moment",
+   "op": "memory.info",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "system",
+    "time",
+    "iso"
+   ],
+   "equals": "2026-04-14T04:36:40Z"
+  },
+  {
+   "label": "task 301-path",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 7312
+   },
+   "select": [
+    "path"
+   ],
+   "equals": "C:\\ProgramData\\PrintQueue\\svchost.exe"
+  },
+  {
+   "label": "task 301-created",
+   "op": "decode.run",
+   "args": {
+    "ref": "EV-001",
+    "offset": 6882504,
+    "length": 8,
+    "steps": [
+     "reverse"
+    ]
+   },
+   "select": [],
+   "equals": "01 dc cb c0 8a 2d 0d 80"
+  },
+  {
+   "label": "301-created read by the memory parser",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 7312
+   },
+   "select": [
+    "created",
+    "iso"
+   ],
+   "equals": "2026-04-14T03:41:12Z"
+  },
+  {
+   "label": "task 301-walk",
+   "op": "memory.translate",
+   "args": {
+    "ref": "EV-001",
+    "address": "0x7ff79bd00000",
+    "pid": 7312
+   },
+   "select": [
+    "physical"
+   ],
+   "equals": "0x5bd000"
+  },
+  {
+   "label": "301-walk ends at a program file",
+   "op": "fs.read",
+   "args": {
+    "ref": "EV-001",
+    "offset": 6017024,
+    "length": 2
+   },
+   "select": [
+    "rows",
+    0,
+    "hex"
+   ],
+   "equals": [
+    "4d",
+    "5a"
+   ]
+  },
+  {
+   "label": "task 301-ended",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 5804
+   },
+   "select": [
+    "file"
+   ],
+   "equals": "\\Device\\HarddiskVolume3\\Program Files\\MapDesk\\MapDeskUpdate.exe"
+  },
+  {
+   "label": "301-ended is on the list",
+   "op": "memory.processes",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "pid=5804",
+    "listed"
+   ],
+   "equals": true
+  },
+  {
+   "label": "301-ended is held by a handle",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 5532
+   },
+   "select": [
+    "handles",
+    "kind=Process",
+    "name"
+   ],
+   "equals": "MapDeskUpdate. Pid 5804"
+  },
+  {
+   "label": "task 301-parent",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 7312
+   },
+   "select": [
+    "orphan"
+   ],
+   "equals": "reused"
+  },
+  {
+   "label": "301-parent: the owner of the number is younger",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 6248
+   },
+   "select": [
+    "created",
+    "iso"
+   ],
+   "equals": "2026-04-14T04:20:33Z"
+  },
+  {
+   "label": "task 301-name",
+   "op": "memory.strings",
+   "args": {
+    "ref": "EV-001",
+    "pid": 5532,
+    "query": "qz81kd.exe"
+   },
+   "select": [
+    "strings",
+    0,
+    "value"
+   ],
+   "equals": "2026-04-14T04:33:17Z update 6.2.1 unpacked, helper qz81kd.exe finished with code 0"
+  },
+  {
+   "label": "301-name: parent of the helper",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 5916
+   },
+   "select": [
+    "parent",
+    "pid"
+   ],
+   "equals": 5804
+  },
+  {
+   "label": "302-note: GUID of the kernel",
+   "op": "memory.info",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "kernel",
+    "guid"
+   ],
+   "equals": "564F4C54-5155-4553-944D-454D00000001"
+  },
+  {
+   "label": "302-note: GUID of the symbol table",
+   "op": "memory.info",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "symbols",
+    "guid"
+   ],
+   "equals": "564F4C54-5155-4553-944D-454D00000001"
+  },
+  {
+   "label": "task 302-ended",
+   "op": "memory.processes",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "pid=5916",
+    "exited",
+    "iso"
+   ],
+   "equals": "2026-04-14T04:33:17Z"
+  },
+  {
+   "label": "task 302-missing",
+   "op": "memory.processes",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "hidden=true",
+    "pid"
+   ],
+   "equals": 7460
+  },
+  {
+   "label": "302-missing: no module is missing from the module list",
+   "op": "memory.info",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "counts",
+    "unlistedModules"
+   ],
+   "equals": 0
+  },
+  {
+   "label": "task 302-handle",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 7460
+   },
+   "select": [
+    "handles",
+    "kind=Process",
+    "name"
+   ],
+   "equals": "mspaint.exe Pid 6104"
+  },
+  {
+   "label": "302-handle: access rights",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 7460
+   },
+   "select": [
+    "handles",
+    "kind=Process",
+    "access"
+   ],
+   "equals": 1082
+  },
+  {
+   "label": "task 302-oldest",
+   "op": "memory.connections",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "remote=203.0.113.58",
+    "created",
+    "iso"
+   ],
+   "equals": "2026-04-14T04:12:08Z"
+  },
+  {
+   "label": "302-oldest: owner",
+   "op": "memory.connections",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "remote=203.0.113.58",
+    "pid"
+   ],
+   "equals": 7460
+  },
+  {
+   "label": "302-oldest: command line",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 7460
+   },
+   "select": [
+    "command"
+   ],
+   "equals": "C:\\ProgramData\\PrintQueue\\prnsync.exe --server 203.0.113.58:8443 --every 600"
+  },
+  {
+   "label": "task 302-runtime",
+   "op": "memory.malfind",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    0,
+    "name"
+   ],
+   "equals": "MapDesk.exe"
+  },
+  {
+   "label": "302-runtime: only MapDesk.exe has such a region on the reference machine",
+   "op": "memory.malfind",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    "length"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "302-runtime: the runtime is loaded",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 5532
+   },
+   "select": [
+    "modules",
+    "name=clrjit.dll",
+    "listed"
+   ],
+   "equals": true
+  },
+  {
+   "label": "302-runtime: first bytes",
+   "op": "memory.malfind",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "pid=5532",
+    "reasons",
+    "id=prologue",
+    "id"
+   ],
+   "equals": "prologue"
+  },
+  {
+   "label": "302-runtime: first bytes on the reference machine",
+   "op": "memory.malfind",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    0,
+    "hex",
+    0,
+    "hex"
+   ],
+   "equals": [
+    "55",
+    "48",
+    "8b",
+    "ec",
+    "b8",
+    "2a",
+    "00",
+    "00",
+    "00",
+    "5d",
+    "c3",
+    "cc",
+    "cc",
+    "cc",
+    "cc",
+    "cc"
+   ]
+  },
+  {
+   "label": "302-runtime: thread 1 starts in the program file",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 5532
+   },
+   "select": [
+    "threadList",
+    0,
+    "unbacked"
+   ],
+   "equals": false
+  },
+  {
+   "label": "302-runtime: thread 2 starts in the program file",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 5532
+   },
+   "select": [
+    "threadList",
+    1,
+    "unbacked"
+   ],
+   "equals": false
+  },
+  {
+   "label": "302-runtime: thread 3 starts in the program file",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 5532
+   },
+   "select": [
+    "threadList",
+    2,
+    "unbacked"
+   ],
+   "equals": false
+  },
+  {
+   "label": "302-runtime: thread 4 starts in the program file",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 5532
+   },
+   "select": [
+    "threadList",
+    3,
+    "unbacked"
+   ],
+   "equals": false
+  },
+  {
+   "label": "task 302-region",
+   "op": "memory.dump",
+   "args": {
+    "ref": "EV-001",
+    "pid": 6104,
+    "address": "0x24d71e50000"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "256f2ba793d87715be3e897966601da0cb51f1d18f2935ec8ffe18f91c87b353"
+  },
+  {
+   "label": "302-region: the region begins with MZ",
+   "op": "memory.malfind",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "pid=6104",
+    "reasons",
+    "id=mz",
+    "id"
+   ],
+   "equals": "mz"
+  },
+  {
+   "label": "302-region: a thread starts in it",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 6104
+   },
+   "select": [
+    "threadList",
+    "unbacked=true",
+    "start"
+   ],
+   "equals": "0x24d71e51000"
+  },
+  {
+   "label": "task 302-negative",
+   "op": "memory.translate",
+   "args": {
+    "ref": "EV-001",
+    "address": "0x1f24a6c2000",
+    "pid": 7312
+   },
+   "select": [
+    "state"
+   ],
+   "equals": "paged-out"
+  },
+  {
+   "label": "302-negative: pages in the image",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 7312
+   },
+   "select": [
+    "regions",
+    "start=0x1f24a6c0000",
+    "pages"
+   ],
+   "equals": 2
+  },
+  {
+   "label": "302-negative: the search finds nothing",
+   "op": "memory.strings",
+   "args": {
+    "ref": "EV-001",
+    "pid": 7312,
+    "address": "0x1f24a6c0000",
+    "query": "part 3 of 3"
+   },
+   "select": [
+    "total"
+   ],
+   "equals": 0
+  },
+  {
+   "label": "task 403-head",
+   "op": "memory.translate",
+   "args": {
+    "ref": "EV-001",
+    "address": "0xfffff8000ad00460"
+   },
+   "select": [
+    "physical"
+   ],
+   "equals": "0x300460"
+  },
+  {
+   "label": "403-head: the first link leads to the System process",
+   "op": "decode.run",
+   "args": {
+    "ref": "EV-001",
+    "offset": 3146848,
+    "length": 8,
+    "steps": [
+     "reverse"
+    ]
+   },
+   "select": [],
+   "equals": "ff ff a5 de 80 52 04 a8"
+  },
+  {
+   "label": "403-head: place of the System process",
+   "op": "memory.processes",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "pid=4",
+    "offset"
+   ],
+   "equals": "0xffffa5de80520060"
+  },
+  {
+   "label": "task 403-entry",
+   "op": "decode.run",
+   "args": {
+    "ref": "EV-001",
+    "offset": 1168904,
+    "length": 8,
+    "steps": [
+     "reverse"
+    ]
+   },
+   "select": [],
+   "equals": "00 00 00 00 00 06 c8 84"
+  },
+  {
+   "label": "403-entry: state of the page",
+   "op": "memory.translate",
+   "args": {
+    "ref": "EV-001",
+    "address": "0x1f24a6c1000",
+    "pid": 7312
+   },
+   "select": [
+    "state"
+   ],
+   "equals": "transition"
+  },
+  {
+   "label": "403-entry: the content is still there",
+   "op": "memory.strings",
+   "args": {
+    "ref": "EV-001",
+    "pid": 7312,
+    "address": "0x1f24a6c0000",
+    "query": "part 2 of 3"
+   },
+   "select": [
+    "strings",
+    0,
+    "physical"
+   ],
+   "equals": "0x6c000"
+  },
+  {
+   "label": "task 403-header",
+   "op": "decode.run",
+   "args": {
+    "ref": "EV-001",
+    "offset": 4562992,
+    "length": 8,
+    "steps": [
+     "reverse"
+    ]
+   },
+   "select": [],
+   "equals": "00 00 00 00 00 00 00 03"
+  },
+  {
+   "label": "403-header: the process that has ended",
+   "op": "decode.run",
+   "args": {
+    "ref": "EV-001",
+    "offset": 294960,
+    "length": 8,
+    "steps": [
+     "reverse"
+    ]
+   },
+   "select": [],
+   "equals": "00 00 00 00 00 00 00 00"
+  },
+  {
+   "label": "task 403-third",
+   "op": "memory.process",
+   "args": {
+    "ref": "EV-001",
+    "pid": 520
+   },
+   "select": [
+    "handles",
+    "name=prnsync.exe Pid 7460",
+    "kind"
+   ],
+   "equals": "Process"
+  },
+  {
+   "label": "403-third: name of the holder",
+   "op": "memory.processes",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "rows",
+    "pid=520",
+    "name"
+   ],
+   "equals": "csrss.exe"
+  },
+  {
+   "label": "task 403-precision",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-008",
+    "query": "Finding:younger"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 4
+  },
+  {
+   "label": "403-precision: the false row",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-008",
+    "query": "Finding:younger"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "PID"
+   ],
+   "equals": "92"
+  },
+  {
+   "label": "403-precision: right row 1",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-008",
+    "query": "Finding:younger"
+   },
+   "select": [
+    "rows",
+    1,
+    "cells",
+    "PID"
+   ],
+   "equals": "5264"
+  },
+  {
+   "label": "403-precision: right row 2",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-008",
+    "query": "Finding:younger"
+   },
+   "select": [
+    "rows",
+    2,
+    "cells",
+    "PID"
+   ],
+   "equals": "5312"
+  },
+  {
+   "label": "403-precision: right row 3",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-008",
+    "query": "Finding:younger"
+   },
+   "select": [
+    "rows",
+    3,
+    "cells",
+    "PID"
+   ],
+   "equals": "5964"
+  },
+  {
+   "label": "task 403-recall",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "prepared_case:reused"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 5
+  },
+  {
+   "label": "403-recall: missed case 1",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "action=unlink"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "pid"
+   ],
+   "equals": "5380"
+  },
+  {
+   "label": "403-recall: missed case 2",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "action=unlink"
+   },
+   "select": [
+    "rows",
+    1,
+    "cells",
+    "pid"
+   ],
+   "equals": "6012"
+  },
+  {
+   "label": "task 403-before",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007",
+    "query": "Finding:younger"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "403-before: the row is Registry",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007",
+    "query": "Finding:younger"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "Process"
+   ],
+   "equals": "Registry"
+  },
+  {
+   "label": "403-before: nothing was prepared before the first pause",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "action"
+   ],
+   "equals": "pause (image before)"
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": "At 03:41 UTC a process with the PID 6248 started svchost.exe (7312) and prnsync.exe (7460) from C:\\ProgramData\\PrintQueue. prnsync.exe was taken off the active list, opened mspaint.exe with write access and connected to 203.0.113.58 every ten minutes. The first owner of 6248 ended; WINWORD.EXE received the number at 04:20 UTC. Independently of this, the updater of MapDesk ran at 04:33 UTC with a helper that has a random name. Who started the two programs cannot be seen in the memory."
+}

@@ -1,0 +1,683 @@
+{
+ "id": "lab-containers",
+ "version": 1,
+ "answers": {
+  "309-digest": {
+   "kind": "hash",
+   "accept": [
+    "358f988306642784afef2ded02202f0a5707e08d7f7e124d4d9cdf8abb63fcf1",
+    "sha256:358f988306642784afef2ded02202f0a5707e08d7f7e124d4d9cdf8abb63fcf1"
+   ],
+   "why": "The digest is the SHA-256 of the manifest. It names exactly this image, while the tag kebun-orders:3.8 named two different images within two days."
+  },
+  "309-pod": {
+   "kind": "text",
+   "accept": [
+    "orders-6d8f7c9b54-k2xqv",
+    "shop/orders-6d8f7c9b54-k2xqv"
+   ],
+   "why": "The pod on app-1 was created on 12 October and kept the first build. The tag was pushed again on 13 October, and the pod on app-2 pulled the second build. The pull policy IfNotPresent does not look for a newer image under the same tag."
+  },
+  "309-diffid": {
+   "kind": "hash",
+   "accept": [
+    "12239be99be1f5e76a1f07b1bc92f6700dda90719411c826343e898eecd34dee",
+    "sha256:12239be99be1f5e76a1f07b1bc92f6700dda90719411c826343e898eecd34dee"
+   ],
+   "why": "The DiffID is the SHA-256 of the uncompressed layer. Deleting a file in a later step does not change an older layer, so everybody with the image can read the file."
+  },
+  "309-marker": {
+   "kind": "text",
+   "accept": [
+    ".wh.deploy.env",
+    "app/.wh.deploy.env",
+    "/app/.wh.deploy.env"
+   ],
+   "why": "This empty file is a whiteout. The build step RUN rm /app/deploy.env created it. A file that must never be in the image has to stay out of the COPY step."
+  },
+  "309-account": {
+   "kind": "text",
+   "accept": [
+    "kebun-orders",
+    "SUPPLIER_USER=kebun-orders"
+   ],
+   "why": "It is the account that the supplier reported. The file proves that the value was in the image. It does not prove that anybody took it from there."
+  },
+  "309-save": {
+   "kind": "time",
+   "accept": [
+    "2026-10-13T03:12:40Z"
+   ],
+   "why": "The first save event, on 12 October, belongs to another digest. An engine event names the object and the action, and it does not name the person.",
+   "toleranceSeconds": 1
+  },
+  "309-start": {
+   "kind": "time",
+   "accept": [
+    "2026-10-14T06:40:12Z"
+   ],
+   "why": "The runtime writes the first time, in UTC. The second time comes from start.sh, which uses the time zone of the image (Asia/Jakarta). The file name 1.log and restartCount in EV-003 agree: the container was restarted once.",
+   "toleranceSeconds": 1
+  },
+  "309-secret": {
+   "kind": "text",
+   "accept": [
+    "bagas.nugraha"
+   ],
+   "why": "The requests of report-job were refused with code 403. The kubelet of app-2 watches the secret because a pod on this node needs it. The level Metadata records who asked, when, and with which result. The content that was returned is not recorded."
+  },
+  "309-exec": {
+   "kind": "number",
+   "accept": [
+    "2"
+   ],
+   "why": "Four events are two requests of intan.maharani. For ls the audit log shows the whole command. For sh it shows only that a shell was open from 06:44:30 to 06:49:02 UTC. What was typed there is not recorded."
+  },
+  "309-conclude": {
+   "kind": "choice",
+   "accept": [
+    "could"
+   ],
+   "why": "Opportunity is not use. The supplier can say which address logged in, and only that log can connect the login with somebody. The password has to be changed in any case."
+  },
+  "309-preserve": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "verified",
+     "ref": "EV-001"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-001"
+    }
+   ],
+   "why": "The hash of the archive protects the export. The digests inside protect each part of the image."
+  },
+  "309-layers": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "used",
+     "ops": [
+      "cloud.layers"
+     ],
+     "ref": "EV-001"
+    },
+    {
+     "type": "bookmark",
+     "ref": "EV-001:/layer-2.tar.gz:/app/deploy.env"
+    }
+   ],
+   "why": "The bookmark names the archive, the layer and the path. Another examiner can find the file with these three facts."
+  },
+  "309-timeline": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "event",
+     "ref": "EV-002#L17",
+     "utc": "2026-10-13T03:12:40Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-004#L1",
+     "utc": "2026-10-14T06:40:12Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-005#L4",
+     "utc": "2026-10-14T04:12:33Z"
+    }
+   ],
+   "why": "All three times come from the clock of a server and not from the program inside the container."
+  },
+  "313-requests": {
+   "kind": "number",
+   "accept": [
+    "1"
+   ],
+   "why": "One request arrived and got one answer. The statement of the payment team, that the customer tapped twice, has no support in this log."
+  },
+  "313-trace": {
+   "kind": "text",
+   "accept": [
+    "9e75f5f8985bddfa150ba2d7e2346994"
+   ],
+   "why": "With this value you find the lines of the same request in all four logs. It connects them without any time."
+  },
+  "313-skew": {
+   "kind": "number",
+   "accept": [
+    "93.988"
+   ],
+   "why": "The clock of app-1 was at least 93.988 seconds behind the clock of gw-1. EV-010 gives the cause: chronyd was stopped, the virtual machine stood still for 94 seconds during a snapshot, and the clock was corrected at 12:06:41 UTC.",
+   "tolerance": 0.02
+  },
+  "313-lamport": {
+   "kind": "number",
+   "accept": [
+    "6"
+   ],
+   "why": "Gateway 1 and 2, orders 3, attempt 1 is 4, attempt 2 is 5. The first arrival at payments gets 5 and the second one 6. Attempt 2 in orders and the first arrival at payments share the number 5. No message connects these two, so they are concurrent."
+  },
+  "313-keys": {
+   "kind": "number",
+   "accept": [
+    "2"
+   ],
+   "why": "A repeated request with the same key would have received the stored answer. Payments had never seen the second key, so it worked as designed and charged again."
+  },
+  "313-first": {
+   "kind": "text",
+   "accept": [
+    "ch_7317"
+   ],
+   "why": "The second attempt was captured 0.8 seconds before the first one, because the card processor was slow with the first. A lower charge number shows only that the number was given out earlier."
+  },
+  "313-cause": {
+   "kind": "choice",
+   "accept": [
+    "key"
+   ],
+   "why": "A timeout says that no answer came in time. It does not say that nothing happened. The exported image in EV-001 supports this: payments_client.py makes a new key inside its loop. The pod on app-1 runs the earlier build, so the file is support and no proof."
+  },
+  "313-message": {
+   "kind": "text",
+   "accept": [
+    "msg-560a84"
+   ],
+   "why": "The confirmation of the first delivery got lost, so the queue delivered the same message again after 30 seconds. The warehouse knew the ID and changed nothing. One box was reserved."
+  },
+  "313-bound": {
+   "kind": "number",
+   "accept": [
+    "22"
+   ],
+   "why": "0.9 ms + 6.1 ms + 15 ms = 22 ms. The formula assumes that the time source at the top of the chain is right.",
+   "tolerance": 0.05
+  },
+  "313-order": {
+   "kind": "choice",
+   "accept": [
+    "open"
+   ],
+   "why": "The bounds are 11 ms for pay-1 and 22 ms for wh-1, together 33 ms. The difference is smaller, and no identifier connects the two events. They are concurrent for you: this means that the order is unknown, and it does not mean that they happened at the same moment."
+  },
+  "313-preserve": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "verified",
+     "ref": "EV-006"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-006"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-007"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-007"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-008"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-008"
+    },
+    {
+     "type": "verified",
+     "ref": "EV-009"
+    },
+    {
+     "type": "copied",
+     "ref": "EV-009"
+    }
+   ],
+   "why": "The logs come from a store that others can still change. Your copies are the fixed state."
+  },
+  "313-clock": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "clock",
+     "ref": "EV-007"
+    }
+   ],
+   "why": "The setting belongs to one log and one period. After 12:06:41 UTC the clock of app-1 was right again."
+  },
+  "313-timeline": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "event",
+     "ref": "EV-006#L10",
+     "utc": "2026-10-14T11:42:07Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-007#L12",
+     "utc": "2026-10-14T11:42:07Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-007#L19",
+     "utc": "2026-10-14T11:42:09Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-008#L21",
+     "utc": "2026-10-14T11:42:09Z"
+    },
+    {
+     "type": "event",
+     "ref": "EV-008#L23",
+     "utc": "2026-10-14T11:42:10Z"
+    }
+   ],
+   "why": "With the corrected clock the request comes first, and the capture of the first attempt comes last."
+  },
+  "313-finding": {
+   "kind": "action",
+   "conditions": [
+    {
+     "type": "finding",
+     "ref": "EV-007#L19",
+     "classification": [
+      "confirmed",
+      "supported"
+     ]
+    }
+   ],
+   "why": "A good finding gives the order through spans and keys, and it says that the times of app-1 were corrected."
+  }
+ },
+ "claims": {},
+ "keyEvidence": [],
+ "acceptable": [],
+ "timeline": [],
+ "procedures": [],
+ "clocks": [
+  {
+   "evidence": "EV-007",
+   "offsetMinutes": 0,
+   "skewSeconds": -94
+  }
+ ],
+ "proofs": [
+  {
+   "label": "task 309-digest",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-001:/image-manifest.json"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "358f988306642784afef2ded02202f0a5707e08d7f7e124d4d9cdf8abb63fcf1"
+  },
+  {
+   "label": "task 309-pod",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "imageID:sha256:358f988306642784afef2ded02202f0a5707e08d7f7e124d4d9cdf8abb63fcf1"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "metadata.name"
+   ],
+   "equals": "orders-6d8f7c9b54-k2xqv"
+  },
+  {
+   "label": "one pod runs the exported image",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "imageID:sha256:358f988306642784afef2ded02202f0a5707e08d7f7e124d4d9cdf8abb63fcf1"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "task 309-diffid",
+   "op": "cloud.layers",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "layers",
+    1,
+    "diffId"
+   ],
+   "equals": "sha256:12239be99be1f5e76a1f07b1bc92f6700dda90719411c826343e898eecd34dee"
+  },
+  {
+   "label": "task 309-marker",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-001:/layer-4.tar.gz:/app/.wh.deploy.env"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "task 309-account",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-001:/layer-2.tar.gz:/app/deploy.env"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "c0239dcd8fe8c5822f6161fb76a7581cf89109735d0c14380dd4ed40ca06dab2"
+  },
+  {
+   "label": "task 309-save",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "Action=save ID=sha256:358f988306642784afef2ded02202f0a5707e08d7f7e124d4d9cdf8abb63fcf1"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-10-13T03:12:40Z"
+  },
+  {
+   "label": "two save events in total",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-002",
+    "query": "Action=save"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 2
+  },
+  {
+   "label": "task 309-start",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-10-14T06:40:12Z"
+  },
+  {
+   "label": "restart count of this pod",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "name=orders-6d8f7c9b54-k2xqv"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "status.containerStatuses.0.restartCount"
+   ],
+   "equals": "1"
+  },
+  {
+   "label": "task 309-secret",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "resource=secrets userAgent:kubectl"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "user.username"
+   ],
+   "equals": "bagas.nugraha"
+  },
+  {
+   "label": "one kubectl request for a secret",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "resource=secrets userAgent:kubectl"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 1
+  },
+  {
+   "label": "all other reads by the job were refused",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005",
+    "query": "resource=secrets user:report-job code!=403"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": 0
+  },
+  {
+   "label": "task 309-exec",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-005",
+    "field": "auditID",
+    "query": "subresource=exec"
+   },
+   "select": [
+    "length"
+   ],
+   "equals": "2"
+  },
+  {
+   "label": "task 309-conclude",
+   "op": "cloud.layers",
+   "args": {
+    "ref": "EV-001"
+   },
+   "select": [
+    "hidden",
+    1,
+    "reason"
+   ],
+   "equals": "deleted"
+  },
+  {
+   "label": "task 313-requests",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "event=request.in order=48213"
+   },
+   "select": [
+    "matched"
+   ],
+   "equals": "1"
+  },
+  {
+   "label": "task 313-trace",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "event=request.in order=48213"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "trace_id"
+   ],
+   "equals": "9e75f5f8985bddfa150ba2d7e2346994"
+  },
+  {
+   "label": "task 313-skew",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007",
+    "query": "event=request.in order=48213"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "time"
+   ],
+   "equals": "2026-10-14T11:40:33.330Z"
+  },
+  {
+   "label": "time of the call in the gateway log",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-006",
+    "query": "event=call.out order=48213"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "time"
+   ],
+   "equals": "2026-10-14T11:42:07.318Z"
+  },
+  {
+   "label": "the arrival names the call as its parent",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007",
+    "query": "event=request.in order=48213"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "parent_id"
+   ],
+   "equals": "239a8852088fc057"
+  },
+  {
+   "label": "task 313-lamport",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-008",
+    "query": "event=request.in order=48213"
+   },
+   "select": [
+    "rows",
+    1,
+    "cells",
+    "parent_id"
+   ],
+   "equals": "75df70ec0caa0f76"
+  },
+  {
+   "label": "task 313-keys",
+   "op": "records.count",
+   "args": {
+    "ref": "EV-008",
+    "field": "idempotency_key",
+    "query": "event=request.in order=48213"
+   },
+   "select": [
+    "length"
+   ],
+   "equals": "2"
+  },
+  {
+   "label": "task 313-first",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-008",
+    "query": "event=charge.captured order=48213"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "charge_id"
+   ],
+   "equals": "ch_7317"
+  },
+  {
+   "label": "task 313-cause",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-007",
+    "query": "event=call.out attempt=2 order=48213"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "idempotency_key"
+   ],
+   "equals": "877b3b99-ae9b-4893-b594-42ccae0353e8"
+  },
+  {
+   "label": "task 313-message",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-009",
+    "query": "event=message.in delivery=2"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message_id"
+   ],
+   "equals": "msg-560a84"
+  },
+  {
+   "label": "task 313-bound",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-010"
+   },
+   "select": [
+    "rows",
+    "id=L51",
+    "cells",
+    "root_delay_ms"
+   ],
+   "equals": "30"
+  },
+  {
+   "label": "task 313-order",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-009",
+    "query": "event=stock.count.start"
+   },
+   "select": [
+    "rows",
+    0,
+    "utc"
+   ],
+   "equals": "2026-10-14T11:42:10Z"
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": ""
+}

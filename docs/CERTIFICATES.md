@@ -1,10 +1,10 @@
 # Course completion certificates
 
-All 377 self-study courses can issue a PDF after an 80% exam pass: 44 core, 5 robotics,
+All 429 self-study courses can issue a PDF after an 80% exam pass: 44 core, 5 robotics,
 12 vision, 10 HPC, 10 cybersecurity, 18 MATLAB, 20 AI agents, 18 computer/assembly, 13 C++/WinUI,
 16 Qt/C++, 8 AVR, 10 CUDA, 10 PyTorch, 8 kernel, 8 load balancing, 10 distributed systems,
 19 Label Studio, 10 Kubernetes, 10 game modding, 10 embedded IoT in C, 10 Excel, 10 networking,
-36 PCB engineering, 20 drone engineering and 32 cryptography.
+36 PCB engineering, 20 drone engineering, 32 cryptography and 52 digital forensics.
 The shared exam presents the certificate form after a passing result. Existing records recover
 on course load and at `/certificates`; `/certificates/:certificateId` is the public verifier.
 

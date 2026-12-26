@@ -99,6 +99,16 @@ export const ALL_SANDBOXES = [
     saving: 'manual',
   },
   {
+    id: 'forensics',
+    name: 'Forensics lab',
+    title: 'Digital forensics workbench',
+    description: 'Synthetic evidence in real file formats: verify hashes, work on copies, read disks, logs, packets, databases and memory, build a timeline and write a scored report.',
+    path: '/forensics-lab',
+    bench: 'forensics',
+    icon: 'Fingerprint',
+    saving: 'draft',
+  },
+  {
     id: 'hpc',
     name: 'HPC (C/C++)',
     title: 'HPC sandbox',

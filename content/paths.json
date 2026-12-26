@@ -452,6 +452,254 @@
         "matlab-data",
         "matlab-fitting"
       ]
+    },
+    {
+      "id": "evidence-preservation",
+      "title": "Evidence preservation",
+      "description": "Acquire and protect digital evidence so that later analysis works on verified copies.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "introduction-to-digital-forensics",
+        "evidence-and-chain-of-custody",
+        "disk-imaging-and-acquisition"
+      ]
+    },
+    {
+      "id": "chain-of-custody",
+      "title": "Chain of custody",
+      "description": "Record who held which item, when and why, without gaps.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "evidence-and-chain-of-custody",
+        "forensic-documentation-and-reporting"
+      ]
+    },
+    {
+      "id": "forensic-hashing",
+      "title": "Cryptographic hashing for evidence",
+      "description": "Use hash values to establish content identity, and know what they do not establish.",
+      "difficulty": "Fundamental",
+      "requiredSkills": [
+        "evidence-preservation"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "file-metadata-and-hashing",
+        "evidence-and-chain-of-custody"
+      ]
+    },
+    {
+      "id": "filesystem-interpretation",
+      "title": "Filesystem interpretation",
+      "description": "Read FAT, NTFS and ext4 structures and explain what a deletion leaves behind.",
+      "difficulty": "Advanced",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "filesystem-fundamentals",
+        "deleted-file-and-data-recovery",
+        "advanced-filesystem-forensics"
+      ]
+    },
+    {
+      "id": "metadata-analysis",
+      "title": "Metadata analysis",
+      "description": "Extract embedded and filesystem metadata and judge how far it can be trusted.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "file-metadata-and-hashing",
+        "browser-forensics",
+        "email-forensics"
+      ]
+    },
+    {
+      "id": "windows-artifact-analysis",
+      "title": "Windows artifact analysis",
+      "description": "Interpret event logs, registry hives, Prefetch, shortcuts, jump lists and the Recycle Bin.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "windows-forensics-1",
+        "windows-forensics-2"
+      ]
+    },
+    {
+      "id": "linux-artifact-analysis",
+      "title": "Linux artifact analysis",
+      "description": "Reconstruct activity on Linux systems from logs, sessions and scheduled work.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "linux-forensics",
+        "log-forensics-and-siem"
+      ]
+    },
+    {
+      "id": "network-packet-analysis",
+      "title": "Network packet analysis",
+      "description": "Reconstruct communication from packet captures and flow records.",
+      "difficulty": "Advanced",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "introduction-to-network-forensics",
+        "network-packet-forensics",
+        "advanced-network-forensics"
+      ]
+    },
+    {
+      "id": "memory-forensics",
+      "title": "Memory analysis",
+      "description": "Examine processes, modules and memory regions in a memory image.",
+      "difficulty": "Advanced",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "memory-forensics-1",
+        "memory-forensics-2"
+      ]
+    },
+    {
+      "id": "malware-forensics",
+      "title": "Malware analysis",
+      "description": "Assess suspicious programs by static analysis and recorded behaviour, without running them.",
+      "difficulty": "Advanced",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "malware-forensics-1",
+        "malware-forensics-2",
+        "reverse-engineering-fundamentals"
+      ]
+    },
+    {
+      "id": "mobile-artifact-analysis",
+      "title": "Mobile artifact analysis",
+      "description": "Interpret Android and iOS backups and application data.",
+      "difficulty": "Advanced",
+      "requiredSkills": [
+        "sqlite-forensics"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "android-forensics",
+        "ios-forensics"
+      ]
+    },
+    {
+      "id": "cloud-audit-investigation",
+      "title": "Cloud audit investigation",
+      "description": "Investigate identity, API and container activity from audit records.",
+      "difficulty": "Advanced",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "cloud-forensics",
+        "container-and-kubernetes-forensics"
+      ]
+    },
+    {
+      "id": "forensic-timelines",
+      "title": "Timeline reconstruction",
+      "description": "Normalise times from several sources and reconstruct a sequence of events.",
+      "difficulty": "Advanced",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "timeline-reconstruction",
+        "advanced-incident-reconstruction"
+      ]
+    },
+    {
+      "id": "sqlite-forensics",
+      "title": "SQLite analysis",
+      "description": "Examine application databases including write-ahead logs and deleted rows.",
+      "difficulty": "Intermediate",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "database-forensics",
+        "application-and-messaging-forensics"
+      ]
+    },
+    {
+      "id": "firmware-analysis",
+      "title": "Firmware analysis",
+      "description": "Examine flash images, firmware versions, stored settings and serial logs of embedded devices.",
+      "difficulty": "Expert",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "iot-and-embedded-forensics",
+        "embedded-and-firmware-forensic-research"
+      ]
+    },
+    {
+      "id": "forensic-scripting",
+      "title": "Forensic scripting",
+      "description": "Write scripts and parsers that are bounded, tested and reproducible.",
+      "difficulty": "Expert",
+      "requiredSkills": [],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "command-line-investigation",
+        "forensic-tool-development"
+      ]
+    },
+    {
+      "id": "evidence-validation",
+      "title": "Evidence validation",
+      "description": "Judge how reliable an artifact, a tool or a method is, and detect manipulation.",
+      "difficulty": "Expert",
+      "requiredSkills": [
+        "filesystem-interpretation"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "anti-forensics-detection",
+        "forensic-acquisition-engineering",
+        "evidence-reliability-research"
+      ]
+    },
+    {
+      "id": "forensic-reporting",
+      "title": "Technical reporting",
+      "description": "Write reports that another examiner can reproduce and that hold up under questions.",
+      "difficulty": "Expert",
+      "requiredSkills": [
+        "chain-of-custody"
+      ],
+      "assessmentCriteria": "Pass the exam of every related course with at least the mastery threshold, graded on the server. The digital forensics academy page also asks for the practical laboratories of this competency.",
+      "masteryThreshold": 80,
+      "courses": [
+        "forensic-documentation-and-reporting",
+        "expert-witness-practice"
+      ]
     }
   ],
   "paths": [
@@ -1334,6 +1582,974 @@
       ],
       "nextSteps": [
         "security-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "digital-forensic-analyst",
+      "title": "Digital Forensic Analyst",
+      "category": "Digital Forensics",
+      "summary": "Examine computers and disk images from the first custody record to a report that another examiner can check.",
+      "introduction": "The general route through the academy. It starts with evidence handling and storage, moves to Windows systems, disk images, deleted files, browsers and databases, and ends with a reconstruction that uses several sources. Each course has a laboratory with synthetic evidence in the forensics workbench.",
+      "objectives": [
+        "Preserve an item, record its custody and prove that a copy is unchanged.",
+        "Examine disk images, filesystems, Windows artifacts, browsers and databases.",
+        "Merge several sources into one timeline in UTC and mark what is inferred.",
+        "Write a report that separates confirmed findings from open questions."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Evidence and storage",
+          "summary": "Evidence types, custody, storage devices, filesystems, metadata, hashing and operating system artifacts.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "storage-forensics",
+            "filesystem-fundamentals",
+            "file-metadata-and-hashing",
+            "operating-system-forensics"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "method",
+          "title": "Method and reporting",
+          "summary": "Command-line work, hypotheses, network basics and documentation.",
+          "courses": [
+            "command-line-investigation",
+            "digital-investigation-methodology",
+            "introduction-to-network-forensics",
+            "forensic-documentation-and-reporting"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "systems",
+          "title": "Computers and disk images",
+          "summary": "Windows artifacts, disk images, deleted data and browsers.",
+          "courses": [
+            "windows-forensics-1",
+            "windows-forensics-2",
+            "disk-imaging-and-acquisition",
+            "deleted-file-and-data-recovery",
+            "browser-forensics"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "reconstruction",
+          "title": "Logs, databases and timelines",
+          "summary": "SQLite databases, log correlation, timelines and a complete incident investigation.",
+          "courses": [
+            "timeline-reconstruction",
+            "log-forensics-and-siem",
+            "database-forensics",
+            "practical-incident-investigation"
+          ],
+          "requires": [
+            "foundations",
+            "method"
+          ],
+          "optional": false
+        },
+        {
+          "id": "advanced",
+          "title": "Filesystem internals",
+          "summary": "NTFS internals and journals.",
+          "courses": [
+            "advanced-filesystem-forensics"
+          ],
+          "requires": [
+            "systems",
+            "reconstruction"
+          ],
+          "optional": false
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "Reconstruct a complex incident with several sources and competing explanations.",
+          "courses": [
+            "advanced-incident-reconstruction"
+          ],
+          "requires": [
+            "advanced"
+          ],
+          "optional": false
+        },
+        {
+          "id": "other-systems",
+          "title": "Linux and macOS",
+          "summary": "The same method on two other operating systems.",
+          "courses": [
+            "linux-forensics",
+            "macos-forensics"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": true
+        }
+      ],
+      "nextSteps": [
+        "windows-forensic-investigator",
+        "linux-forensic-investigator",
+        "forensic-research-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "windows-forensic-investigator",
+      "title": "Windows Forensic Investigator",
+      "category": "Digital Forensics",
+      "summary": "Read event logs, registry hives, Prefetch, shortcuts, NTFS records and memory of Windows systems.",
+      "introduction": "Windows records a lot about its own use, in many formats and with different retention. This path teaches which artifact answers which question, how two artifacts support each other, and where each of them can mislead.",
+      "objectives": [
+        "Link an account, a session and a program execution with at least two artifacts.",
+        "Interpret registry hives, Prefetch, shortcuts, jump lists and the Recycle Bin.",
+        "Recover deleted files and explain NTFS records and journals.",
+        "Detect manipulated timestamps and list innocent explanations."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "summary": "Evidence handling, storage, filesystems, metadata, operating system artifacts and method.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "storage-forensics",
+            "filesystem-fundamentals",
+            "file-metadata-and-hashing",
+            "operating-system-forensics",
+            "digital-investigation-methodology"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "windows",
+          "title": "Windows artifacts",
+          "summary": "Events, registry, execution, user profiles, shortcuts and the Recycle Bin.",
+          "courses": [
+            "windows-forensics-1",
+            "windows-forensics-2"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "disk",
+          "title": "Disk and user data",
+          "summary": "Imaging, recovery of deleted files, and browsers.",
+          "courses": [
+            "disk-imaging-and-acquisition",
+            "deleted-file-and-data-recovery",
+            "browser-forensics"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "reconstruction",
+          "title": "Logs and timelines",
+          "summary": "Log correlation and timelines.",
+          "courses": [
+            "timeline-reconstruction",
+            "log-forensics-and-siem"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "advanced",
+          "title": "Memory and reliability",
+          "summary": "Memory images, NTFS internals and the detection of manipulated artifacts.",
+          "courses": [
+            "memory-forensics-1",
+            "memory-forensics-2",
+            "advanced-filesystem-forensics",
+            "anti-forensics-detection"
+          ],
+          "requires": [
+            "windows",
+            "disk",
+            "reconstruction"
+          ],
+          "optional": false
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "Investigate a complete incident and write the report.",
+          "courses": [
+            "practical-incident-investigation"
+          ],
+          "requires": [
+            "windows",
+            "disk",
+            "reconstruction",
+            "advanced"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "memory-forensic-analyst",
+        "malware-forensic-analyst"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "linux-forensic-investigator",
+      "title": "Linux Forensic Investigator",
+      "category": "Digital Forensics",
+      "summary": "Reconstruct activity on Linux servers and containers from logs, sessions, scheduled work and image layers.",
+      "introduction": "Linux evidence is mostly text, but the text comes from many programs with different clocks and rotation rules. This path covers authentication, the journal, persistence, log correlation and the evidence that containers leave behind.",
+      "objectives": [
+        "Read authentication logs, sudo records and the journal with the right clock.",
+        "Find persistence in cron, systemd units and shell start files.",
+        "Correlate logs of several hosts and explain gaps.",
+        "Examine container layers, runtime logs and Kubernetes audit records."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "summary": "Evidence handling, metadata, operating system artifacts, command-line work and method.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "file-metadata-and-hashing",
+            "operating-system-forensics",
+            "command-line-investigation",
+            "digital-investigation-methodology"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "linux",
+          "title": "Linux systems and logs",
+          "summary": "Authentication, journals, shell history, services and log correlation.",
+          "courses": [
+            "linux-forensics",
+            "log-forensics-and-siem"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "reconstruction",
+          "title": "Timelines and incidents",
+          "summary": "Timelines in UTC and a complete incident investigation.",
+          "courses": [
+            "timeline-reconstruction",
+            "practical-incident-investigation"
+          ],
+          "requires": [
+            "linux"
+          ],
+          "optional": false
+        },
+        {
+          "id": "containers",
+          "title": "Containers and Kubernetes",
+          "summary": "Image layers, runtime events and cluster audit records.",
+          "courses": [
+            "container-and-kubernetes-forensics"
+          ],
+          "requires": [
+            "linux"
+          ],
+          "optional": false
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "Reconstruct a complex incident with several sources and competing explanations.",
+          "courses": [
+            "advanced-incident-reconstruction"
+          ],
+          "requires": [
+            "reconstruction",
+            "containers"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "cloud-forensic-investigator",
+        "network-forensic-analyst"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "network-forensic-analyst",
+      "title": "Network Forensic Analyst",
+      "category": "Digital Forensics",
+      "summary": "Reconstruct communication from packet captures, flow records, DNS, email headers and logs.",
+      "introduction": "A capture shows what crossed one point of a network, and nothing else. This path teaches how to read protocols, rebuild streams and files, use metadata when content is encrypted, and combine traffic with logs.",
+      "objectives": [
+        "Read packets, follow TCP streams and extract transferred files with their hashes.",
+        "Interpret DNS, HTTP and TLS metadata without claiming to know encrypted content.",
+        "Analyse email headers and routing.",
+        "Correlate flows, captures and host logs in one timeline."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "summary": "Evidence handling, metadata, operating system artifacts, method and network basics.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "file-metadata-and-hashing",
+            "operating-system-forensics",
+            "digital-investigation-methodology",
+            "introduction-to-network-forensics"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "traffic",
+          "title": "Captures and email",
+          "summary": "Packet captures, protocol reconstruction, and email headers.",
+          "courses": [
+            "email-forensics",
+            "network-packet-forensics"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "reconstruction",
+          "title": "Logs and timelines",
+          "summary": "Timelines, log correlation and a complete incident investigation.",
+          "courses": [
+            "timeline-reconstruction",
+            "log-forensics-and-siem",
+            "practical-incident-investigation"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "advanced",
+          "title": "Flow analysis",
+          "summary": "Flow records, TLS metadata and DNS correlation.",
+          "courses": [
+            "advanced-network-forensics"
+          ],
+          "requires": [
+            "traffic",
+            "reconstruction"
+          ],
+          "optional": false
+        },
+        {
+          "id": "research",
+          "title": "Protocol research",
+          "summary": "Dissect an unknown protocol and write a parser for it.",
+          "courses": [
+            "network-protocol-forensic-research"
+          ],
+          "requires": [
+            "advanced"
+          ],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "Reconstruct a complex incident with several sources and competing explanations.",
+          "courses": [
+            "advanced-incident-reconstruction"
+          ],
+          "requires": [
+            "advanced"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "cloud-forensic-investigator",
+        "network-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "memory-forensic-analyst",
+      "title": "Memory Forensic Analyst",
+      "category": "Digital Forensics",
+      "summary": "Examine processes, modules, connections and memory regions in memory images.",
+      "introduction": "Memory holds what a disk never shows: running processes, open connections and code that was never written to a file. This path builds up from operating system artifacts to Volatility workflows and to research on the structures themselves.",
+      "objectives": [
+        "Explain what a memory image contains and what acquisition changes.",
+        "Compare linked and scanned process lists and explain the differences.",
+        "Judge executable private memory with innocent explanations in mind.",
+        "Write and validate a small analysis plugin."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "summary": "Evidence handling, metadata and operating system artifacts.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "file-metadata-and-hashing",
+            "operating-system-forensics"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "windows",
+          "title": "Windows execution",
+          "summary": "Events, registry and traces of program execution.",
+          "courses": [
+            "windows-forensics-1"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "memory",
+          "title": "Memory analysis",
+          "summary": "Acquisition, memory structures, processes, modules and Volatility 3 workflows.",
+          "courses": [
+            "memory-forensics-1",
+            "memory-forensics-2"
+          ],
+          "requires": [
+            "windows"
+          ],
+          "optional": false
+        },
+        {
+          "id": "malware",
+          "title": "Suspicious programs",
+          "summary": "Static analysis of executables and recorded behaviour.",
+          "courses": [
+            "malware-forensics-1",
+            "malware-forensics-2"
+          ],
+          "requires": [
+            "windows"
+          ],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone: memory research",
+          "summary": "Structures, custom plugins and their validation.",
+          "courses": [
+            "advanced-memory-research"
+          ],
+          "requires": [
+            "memory"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "malware-forensic-analyst",
+        "forensic-research-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "malware-forensic-analyst",
+      "title": "Malware Forensic Analyst",
+      "category": "Digital Forensics",
+      "summary": "Assess suspicious programs by static analysis, recorded behaviour and disassembly, without running them.",
+      "introduction": "The laboratories never execute an unknown program. You read headers, imports, strings and code, write detection rules and measure their errors, and compare prepared behaviour reports with what the file shows.",
+      "objectives": [
+        "Describe headers, sections, imports and strings of an executable.",
+        "Write YARA rules and measure their false positives.",
+        "Read control flow in disassembled code.",
+        "Separate observed behaviour from capability and from intent."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "summary": "Evidence handling, metadata, operating system artifacts and command-line work.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "file-metadata-and-hashing",
+            "operating-system-forensics",
+            "command-line-investigation"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "windows",
+          "title": "Windows execution",
+          "summary": "Events, registry and traces of program execution.",
+          "courses": [
+            "windows-forensics-1"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "analysis",
+          "title": "Program analysis",
+          "summary": "Static analysis, recorded behaviour, persistence and disassembly.",
+          "courses": [
+            "malware-forensics-1",
+            "malware-forensics-2",
+            "reverse-engineering-fundamentals"
+          ],
+          "requires": [
+            "windows"
+          ],
+          "optional": false
+        },
+        {
+          "id": "memory",
+          "title": "Memory images",
+          "summary": "Processes, modules and injected code in memory.",
+          "courses": [
+            "memory-forensics-1",
+            "memory-forensics-2"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone: reverse engineering research",
+          "summary": "Packing concepts, encoded configurations and code interpretation.",
+          "courses": [
+            "malware-reverse-engineering-research"
+          ],
+          "requires": [
+            "analysis"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "memory-forensic-analyst",
+        "security-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "mobile-forensic-analyst",
+      "title": "Mobile Forensic Analyst",
+      "category": "Digital Forensics",
+      "summary": "Interpret Android and iOS backups, application databases, messages and browser data.",
+      "introduction": "What a phone shows depends on how it was acquired. This path teaches SQLite and property lists first, then the structure of Android and iOS backups, and always asks what is missing from the acquisition at hand.",
+      "objectives": [
+        "State what a backup contains and what needs another acquisition method.",
+        "Read SQLite databases with write-ahead logs and deleted rows.",
+        "Decode property lists, preferences and message stores.",
+        "Merge artifacts of several apps into one timeline."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "summary": "Evidence handling, metadata, operating system artifacts and method.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "file-metadata-and-hashing",
+            "operating-system-forensics",
+            "digital-investigation-methodology"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "applications",
+          "title": "Databases and applications",
+          "summary": "Browsers, SQLite databases, application data and messaging.",
+          "courses": [
+            "browser-forensics",
+            "database-forensics",
+            "application-and-messaging-forensics"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "mobile",
+          "title": "Android and iOS",
+          "summary": "Backups, containers, preferences and application artifacts of both systems.",
+          "courses": [
+            "android-forensics",
+            "ios-forensics"
+          ],
+          "requires": [
+            "applications"
+          ],
+          "optional": false
+        },
+        {
+          "id": "timelines",
+          "title": "Timelines",
+          "summary": "Normalise times from several sources and mark what is inferred.",
+          "courses": [
+            "timeline-reconstruction"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone: application research",
+          "summary": "Artifacts across applications and reconstruction of databases.",
+          "courses": [
+            "mobile-and-application-research"
+          ],
+          "requires": [
+            "mobile"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "digital-forensic-analyst",
+        "forensic-research-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "cloud-forensic-investigator",
+      "title": "Cloud Forensic Investigator",
+      "category": "Digital Forensics",
+      "summary": "Investigate identity, API and container activity from audit records of cloud platforms.",
+      "introduction": "In the cloud the evidence is a record that somebody had to enable. This path covers log analysis, identity and API audit trails, containers and Kubernetes, and the design of an environment that keeps evidence.",
+      "objectives": [
+        "Follow a credential from its creation to its use.",
+        "Identify permission changes and their effect.",
+        "Examine container layers, runtime events and Kubernetes audit records.",
+        "Name the logs that were not enabled and what that hides."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "summary": "Evidence handling, metadata, operating system artifacts and method.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "file-metadata-and-hashing",
+            "operating-system-forensics",
+            "digital-investigation-methodology"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "logs",
+          "title": "Linux, logs and timelines",
+          "summary": "Linux artifacts, log correlation and timelines.",
+          "courses": [
+            "linux-forensics",
+            "timeline-reconstruction",
+            "log-forensics-and-siem"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "cloud",
+          "title": "Cloud and containers",
+          "summary": "Cloud audit trails, object storage, container layers and Kubernetes audit records.",
+          "courses": [
+            "cloud-forensics",
+            "container-and-kubernetes-forensics"
+          ],
+          "requires": [
+            "logs"
+          ],
+          "optional": false
+        },
+        {
+          "id": "incidents",
+          "title": "Incident investigation",
+          "summary": "A complete investigation with a report.",
+          "courses": [
+            "practical-incident-investigation"
+          ],
+          "requires": [
+            "logs"
+          ],
+          "optional": true
+        },
+        {
+          "id": "distributed",
+          "title": "Databases and distributed systems",
+          "summary": "Write-ahead logs, transaction records and the order of events across services.",
+          "courses": [
+            "database-forensics",
+            "distributed-systems-forensics"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone: enterprise architecture",
+          "summary": "Correlation across accounts and an environment that is ready for an investigation.",
+          "courses": [
+            "cloud-and-enterprise-forensic-architecture"
+          ],
+          "requires": [
+            "cloud"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "cloud-engineer",
+        "linux-forensic-investigator"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "iot-forensic-investigator",
+      "title": "IoT Forensic Investigator",
+      "category": "Digital Forensics",
+      "summary": "Examine flash images, firmware, stored settings and serial logs of embedded devices.",
+      "introduction": "Small devices keep little evidence and often have no reliable clock. This path goes from storage and filesystems to flash dumps, partition tables, configuration storage and UART logs, and fits well after the embedded systems path.",
+      "objectives": [
+        "Map a flash dump from its partition table.",
+        "Extract filesystems, strings and stored settings from firmware.",
+        "Compare firmware versions and settings.",
+        "Anchor device uptime to real time before building a timeline."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "summary": "Evidence handling, storage devices, filesystems and metadata.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "storage-forensics",
+            "filesystem-fundamentals",
+            "file-metadata-and-hashing"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "disk",
+          "title": "Imaging and recovery",
+          "summary": "Disk images, validation and recovery of deleted data.",
+          "courses": [
+            "disk-imaging-and-acquisition",
+            "deleted-file-and-data-recovery"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "embedded",
+          "title": "Embedded devices",
+          "summary": "Firmware structure, flash images, serial logs and device artifacts.",
+          "courses": [
+            "iot-and-embedded-forensics"
+          ],
+          "requires": [
+            "disk"
+          ],
+          "optional": false
+        },
+        {
+          "id": "network",
+          "title": "Device traffic",
+          "summary": "Network basics and packet captures.",
+          "courses": [
+            "introduction-to-network-forensics",
+            "network-packet-forensics"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": true
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone: firmware research",
+          "summary": "Extraction methods, filesystem reconstruction and serial evidence.",
+          "courses": [
+            "embedded-and-firmware-forensic-research"
+          ],
+          "requires": [
+            "embedded"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "embedded-systems",
+        "forensic-research-engineer"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "forensic-research-engineer",
+      "title": "Forensic Research Engineer",
+      "category": "Digital Forensics",
+      "summary": "Build and validate forensic tools, measure how reliable a method is and defend a conclusion under review.",
+      "introduction": "The longest path. It adds acquisition engineering, filesystem research, evidence reliability and parser development to the analyst skills, and ends with expert testimony practice and an independent research capstone.",
+      "objectives": [
+        "Write parsers that are bounded, tested and reproducible.",
+        "Validate a tool against ground truth and document its errors.",
+        "Test competing explanations and report conflicts in the evidence.",
+        "Defend a report in a simulated peer review session."
+      ],
+      "modules": [
+        {
+          "id": "foundations",
+          "title": "Foundations",
+          "summary": "Evidence, storage, filesystems, metadata, operating systems, command-line work and method.",
+          "courses": [
+            "introduction-to-digital-forensics",
+            "evidence-and-chain-of-custody",
+            "storage-forensics",
+            "filesystem-fundamentals",
+            "file-metadata-and-hashing",
+            "operating-system-forensics",
+            "command-line-investigation",
+            "digital-investigation-methodology"
+          ],
+          "requires": [],
+          "optional": false
+        },
+        {
+          "id": "acquisition",
+          "title": "Acquisition and recovery",
+          "summary": "Disk images, validation, deleted files and carving.",
+          "courses": [
+            "disk-imaging-and-acquisition",
+            "deleted-file-and-data-recovery"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "reconstruction",
+          "title": "Logs and timelines",
+          "summary": "Timelines, log correlation and a complete incident investigation.",
+          "courses": [
+            "timeline-reconstruction",
+            "log-forensics-and-siem",
+            "practical-incident-investigation"
+          ],
+          "requires": [
+            "foundations"
+          ],
+          "optional": false
+        },
+        {
+          "id": "advanced",
+          "title": "Internals and reliability",
+          "summary": "NTFS internals, detection of manipulation and complex incidents.",
+          "courses": [
+            "advanced-filesystem-forensics",
+            "anti-forensics-detection",
+            "advanced-incident-reconstruction"
+          ],
+          "requires": [
+            "acquisition",
+            "reconstruction"
+          ],
+          "optional": false
+        },
+        {
+          "id": "research",
+          "title": "Research methods",
+          "summary": "Acquisition engineering, artifact research, evidence reliability and tool development.",
+          "courses": [
+            "forensic-acquisition-engineering",
+            "filesystem-internals-research",
+            "evidence-reliability-research",
+            "forensic-tool-development"
+          ],
+          "requires": [
+            "advanced"
+          ],
+          "optional": false
+        },
+        {
+          "id": "testimony",
+          "title": "Expert testimony",
+          "summary": "Uncertainty, peer review and defensible reports.",
+          "courses": [
+            "expert-witness-practice"
+          ],
+          "requires": [
+            "advanced"
+          ],
+          "optional": false
+        },
+        {
+          "id": "capstone",
+          "title": "Capstone",
+          "summary": "An independent investigation with evidence from several environments.",
+          "courses": [
+            "digital-forensic-research-capstone"
+          ],
+          "requires": [
+            "research",
+            "testimony"
+          ],
+          "optional": false
+        }
+      ],
+      "nextSteps": [
+        "memory-forensic-analyst",
+        "iot-forensic-investigator"
       ]
     }
   ]

@@ -1,0 +1,579 @@
+{
+ "id": "altered-invoice",
+ "version": 1,
+ "answers": {
+  "t-archive": {
+   "kind": "hash",
+   "accept": [
+    "f209bec29e67b513506cede4c874390ebeaf931d0a4257e214078bae1f79f0a0"
+   ],
+   "why": "This value names the content that came in on 18 August. Every copy can be compared with it."
+  },
+  "t-equal": {
+   "kind": "choice",
+   "accept": [
+    "school"
+   ],
+   "why": "Equal SHA-256 values mean equal content. The file names, folders and file times play no part in this comparison."
+  },
+  "t-account": {
+   "kind": "text",
+   "accept": [
+    "TEST-9026-1158-BD",
+    "TEST-9026-1158-BD, Cowrie Trust (fictional bank)"
+   ],
+   "why": "The number stands only in the part that was added after the first version. The older number is still in the file before it."
+  },
+  "t-versions": {
+   "kind": "number",
+   "accept": [
+    "2"
+   ],
+   "why": "The marker %%EOF ends each saved version. Here it occurs twice: the August invoice and one later change."
+  },
+  "t-first": {
+   "kind": "time",
+   "accept": [
+    "2026-09-03T07:52:14Z"
+   ],
+   "why": "The hash in this line equals the hash of the supplier's copy. The version existed at this moment at the latest. The line does not show when it was made.",
+   "toleranceSeconds": 1
+  },
+  "t-portal": {
+   "kind": "choice",
+   "accept": [
+    "refused"
+   ],
+   "why": "The invoice number was already archived. The message went to the account brightdesk, so the log shows no notice to the school."
+  },
+  "t-digits": {
+   "kind": "number",
+   "accept": [
+    "2"
+   ],
+   "why": "Digits 38 and 39 have changed places. When content changes, nearly all digits of the value change. Two neighbouring digits in the wrong order fit a person who copied the value by hand."
+  }
+ },
+ "claims": {
+  "c-august": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-001:/Finance/Invoices/BD-0318.pdf",
+    "EV-004#L6",
+    "EV-005#L8"
+   ],
+   "why": "The SHA-256 value of the school's copy equals the value in the archive list and in the portal log of 18 August.",
+   "confidence": [
+    "high"
+   ]
+  },
+  "c-only": {
+   "classification": "confirmed",
+   "refs": [
+    "EV-001:/Finance/Invoices/BD-0318.pdf",
+    "EV-002:/Invoice-BD-0318.pdf"
+   ],
+   "why": "The supplier's file holds the complete August invoice and one added version of the page. Only the line with the account is different.",
+   "confidence": [
+    "high"
+   ]
+  },
+  "c-date": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-001:/Finance/Invoices/BD-0318.pdf",
+    "EV-004#L6",
+    "EV-005#L27"
+   ],
+   "why": "The content is unchanged since 18 August. The newer file time comes from the export on 7 September, which wrote a new copy into the folder.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-stick": {
+   "classification": "contradicted",
+   "refs": [
+    "EV-002:/Invoice-BD-0318.pdf",
+    "EV-005#L20",
+    "EV-003",
+    "EV-002"
+   ],
+   "why": "The portal had recorded the same SHA-256 value on 3 September, six days before the handover. The difference in the recorded value of EV-002 is a writing error on the form.",
+   "confidence": [
+    "high",
+    "medium"
+   ]
+  },
+  "c-side": {
+   "classification": "supported",
+   "refs": [
+    "EV-005#L20",
+    "EV-006",
+    "EV-002:/Invoice-BD-0318.pdf"
+   ],
+   "why": "The changed version came through the portal account of the supplier, and the supplier's template shows the same number. An account and a template do not exclude another person with access to them.",
+   "confidence": [
+    "medium",
+    "low"
+   ]
+  },
+  "c-right": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-004#L6",
+    "EV-001:/Finance/Invoices/BD-0318.pdf",
+    "EV-006"
+   ],
+   "why": "Equal hash values show equal content. They do not show which account belongs to the supplier. The bank and the contract can answer that.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "c-person": {
+   "classification": "inconclusive",
+   "refs": [
+    "EV-002:/Invoice-BD-0318.pdf",
+    "EV-005#L20"
+   ],
+   "why": "The author field was written by the program when the first version was made, and anybody can edit it. The log names an account. Neither identifies the person who made the change.",
+   "confidence": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ },
+ "keyEvidence": [
+  {
+   "ref": "EV-004#L6",
+   "label": "Archive list: row of the invoice",
+   "why": "Gives the SHA-256 value of the invoice as it arrived.",
+   "also": [
+    "EV-005#L8"
+   ]
+  },
+  {
+   "ref": "EV-001:/Finance/Invoices/BD-0318.pdf",
+   "label": "The school's copy of the invoice",
+   "why": "Has the archived content in spite of its newer file time."
+  },
+  {
+   "ref": "EV-002:/Invoice-BD-0318.pdf",
+   "label": "The supplier's copy of the invoice",
+   "why": "Contains the August invoice and an added version with another account."
+  },
+  {
+   "ref": "EV-005#L20",
+   "label": "Portal log: refused upload",
+   "why": "Earliest record of the changed version, with its SHA-256 value.",
+   "also": [
+    "EV-005#L21"
+   ]
+  },
+  {
+   "ref": "EV-003",
+   "label": "Custody form 07",
+   "why": "Explains where the wrong hash value of EV-002 comes from.",
+   "also": [
+    "EV-002"
+   ]
+  }
+ ],
+ "acceptable": [
+  "EV-006",
+  "EV-005#L27",
+  "EV-005#L8",
+  "EV-005#L17",
+  "EV-005#L19",
+  "EV-005#L22",
+  "EV-005#L7",
+  "EV-005#L9",
+  "EV-002:/Delivery-note-0318.pdf",
+  "EV-004#L7",
+  "EV-005#L11",
+  "EV-001:/Finance/payments-2026.csv",
+  "EV-001:/Finance/Invoices/BD-0297.pdf",
+  "EV-004#L2",
+  "EV-001",
+  "EV-004"
+ ],
+ "timeline": [
+  {
+   "ref": "EV-005#L8",
+   "utc": "2026-08-18T09:05:33Z",
+   "label": "Invoice uploaded and archived",
+   "why": "The archive list has the same document eight seconds later.",
+   "toleranceSeconds": 10,
+   "also": [
+    "EV-004#L6"
+   ]
+  },
+  {
+   "ref": "EV-002:/Invoice-BD-0318.pdf",
+   "utc": "2026-09-02T10:26:48Z",
+   "label": "File time of the supplier's copy",
+   "why": "The time comes from the supplier's stick. It can be set, so it supports a date and does not prove it.",
+   "toleranceSeconds": 2
+  },
+  {
+   "ref": "EV-005#L20",
+   "utc": "2026-09-03T07:52:14Z",
+   "label": "Changed version uploaded and refused",
+   "why": "",
+   "toleranceSeconds": 1,
+   "also": [
+    "EV-005#L21"
+   ]
+  },
+  {
+   "ref": "EV-005#L27",
+   "utc": "2026-09-07T08:15:28Z",
+   "label": "Archived invoice exported to the finance folder",
+   "why": "The ZIP entry of the school's copy shows the same moment two seconds later.",
+   "toleranceSeconds": 5,
+   "also": [
+    "EV-001:/Finance/Invoices/BD-0318.pdf"
+   ]
+  }
+ ],
+ "procedures": [
+  {
+   "label": "Copies compared by hash",
+   "ops": [
+    "fs.hash",
+    "fs.hashAll"
+   ]
+  },
+  {
+   "label": "Stored information of the supplier's copy read",
+   "ops": [
+    "fs.stat"
+   ],
+   "ref": "EV-002:/Invoice-BD-0318.pdf"
+  },
+  {
+   "label": "Content of the supplier's copy read",
+   "ops": [
+    "fs.text",
+    "fs.read",
+    "fs.find",
+    "fs.strings"
+   ],
+   "ref": "EV-002:/Invoice-BD-0318.pdf"
+  },
+  {
+   "label": "Portal log examined",
+   "ops": [
+    "records.open"
+   ],
+   "ref": "EV-005"
+  },
+  {
+   "label": "Sources merged on one timeline",
+   "ops": [
+    "timeline.collect"
+   ]
+  }
+ ],
+ "clocks": [
+  {
+   "evidence": "EV-001",
+   "offsetMinutes": 60,
+   "skewSeconds": 0
+  },
+  {
+   "evidence": "EV-002",
+   "offsetMinutes": 60,
+   "skewSeconds": 0
+  }
+ ],
+ "proofs": [
+  {
+   "label": "task t-archive",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-004"
+   },
+   "select": [
+    "rows",
+    "id=L6",
+    "cells",
+    "sha256"
+   ],
+   "equals": "f209bec29e67b513506cede4c874390ebeaf931d0a4257e214078bae1f79f0a0"
+  },
+  {
+   "label": "task t-equal",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-001:/Finance/Invoices/BD-0318.pdf"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "f209bec29e67b513506cede4c874390ebeaf931d0a4257e214078bae1f79f0a0"
+  },
+  {
+   "label": "task t-account",
+   "op": "fs.find",
+   "args": {
+    "ref": "EV-002:/Invoice-BD-0318.pdf",
+    "query": "TEST-9026-1158-BD"
+   },
+   "select": [
+    "offsets",
+    0
+   ],
+   "equals": 1631
+  },
+  {
+   "label": "task t-versions",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-002:/Invoice-BD-0318.pdf"
+   },
+   "select": [
+    "metadata",
+    "label=Saved revisions",
+    "value"
+   ],
+   "equals": "2"
+  },
+  {
+   "label": "task t-first",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005"
+   },
+   "select": [
+    "rows",
+    "id=L20",
+    "utc"
+   ],
+   "equals": "2026-09-03T07:52:14Z"
+  },
+  {
+   "label": "task t-portal",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005"
+   },
+   "select": [
+    "rows",
+    "id=L20",
+    "cells",
+    "result"
+   ],
+   "equals": "refused"
+  },
+  {
+   "label": "task t-digits",
+   "op": "evidence.verify",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "recorded"
+   ],
+   "equals": "23969c49c5cd2188317941bab3f36a065bbf25f6a8424761ad4dc77179fb80ca"
+  },
+  {
+   "label": "calculated value of EV-002",
+   "op": "evidence.verify",
+   "args": {
+    "ref": "EV-002"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "23969c49c5cd2188317941bab3f36a065bbf2f56a8424761ad4dc77179fb80ca"
+  },
+  {
+   "label": "supplier's copy has other content",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-002:/Invoice-BD-0318.pdf"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "e2451c5ebd25e62c693b07a60675f0f335596bfdc7e6388dc52fee036db5acfe"
+  },
+  {
+   "label": "second upload is the supplier's copy",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005"
+   },
+   "select": [
+    "rows",
+    "id=L20",
+    "cells",
+    "sha256"
+   ],
+   "equals": "e2451c5ebd25e62c693b07a60675f0f335596bfdc7e6388dc52fee036db5acfe"
+  },
+  {
+   "label": "first upload is the archived invoice",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005"
+   },
+   "select": [
+    "rows",
+    "id=L8",
+    "cells",
+    "sha256"
+   ],
+   "equals": "f209bec29e67b513506cede4c874390ebeaf931d0a4257e214078bae1f79f0a0"
+  },
+  {
+   "label": "message goes to the supplier's account",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-005"
+   },
+   "select": [
+    "rows",
+    "id=L21",
+    "cells",
+    "to"
+   ],
+   "equals": "brightdesk"
+  },
+  {
+   "label": "same total in the first version",
+   "op": "fs.find",
+   "args": {
+    "ref": "EV-002:/Invoice-BD-0318.pdf",
+    "query": "Total: 2,640,000 NGN"
+   },
+   "select": [
+    "offsets",
+    0
+   ],
+   "equals": 579
+  },
+  {
+   "label": "same total in the added version",
+   "op": "fs.find",
+   "args": {
+    "ref": "EV-002:/Invoice-BD-0318.pdf",
+    "query": "Total: 2,640,000 NGN"
+   },
+   "select": [
+    "offsets",
+    1
+   ],
+   "equals": 1542
+  },
+  {
+   "label": "old account stays in the file",
+   "op": "fs.find",
+   "args": {
+    "ref": "EV-002:/Invoice-BD-0318.pdf",
+    "query": "TEST-0417-2290-BD"
+   },
+   "select": [
+    "offsets",
+    0
+   ],
+   "equals": 668
+  },
+  {
+   "label": "dates inside both files are equal",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-002:/Invoice-BD-0318.pdf"
+   },
+   "select": [
+    "metadata",
+    "label=Modified",
+    "value"
+   ],
+   "equals": "D:20260818094107+01'00'"
+  },
+  {
+   "label": "dates inside the school's copy",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-001:/Finance/Invoices/BD-0318.pdf"
+   },
+   "select": [
+    "metadata",
+    "label=Modified",
+    "value"
+   ],
+   "equals": "D:20260818094107+01'00'"
+  },
+  {
+   "label": "author in the supplier's copy",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-002:/Invoice-BD-0318.pdf"
+   },
+   "select": [
+    "metadata",
+    "label=Author",
+    "value"
+   ],
+   "equals": "Emeka Obi"
+  },
+  {
+   "label": "size on the form is the size of the copy",
+   "op": "records.open",
+   "args": {
+    "ref": "EV-003",
+    "query": "Size"
+   },
+   "select": [
+    "rows",
+    0,
+    "cells",
+    "message"
+   ],
+   "equals": "Size of the copy: 1435 bytes"
+  },
+  {
+   "label": "template names the new account",
+   "op": "fs.text",
+   "args": {
+    "ref": "EV-006"
+   },
+   "select": [
+    "text"
+   ],
+   "equals": "Brightdesk School Supplies: invoice template\nInvoice number: BD-....   Date: ....\nCustomer: ....\nPlease pay within 14 days to this account:\nTEST-9026-1158-BD, Cowrie Trust (fictional bank)\nUse this account for all invoices from 1 September 2026."
+  },
+  {
+   "label": "template saved on 2 September",
+   "op": "fs.stat",
+   "args": {
+    "ref": "EV-006"
+   },
+   "select": [
+    "metadata",
+    "label=Modified",
+    "value"
+   ],
+   "equals": "2026-09-02T09:58:22Z"
+  },
+  {
+   "label": "delivery note equals the archive",
+   "op": "fs.hash",
+   "args": {
+    "ref": "EV-002:/Delivery-note-0318.pdf"
+   },
+   "select": [
+    "sha256"
+   ],
+   "equals": "a5db7683f1e13d2088bcfc9192a5e60e5a243b66dd938a348a76e73c5aad9a0d"
+  }
+ ],
+ "uncertainty": true,
+ "minimumNotes": 2,
+ "explanation": "The school's copy equals the invoice that was uploaded and archived on 18 August. Its newer file time comes from an export on 7 September. The supplier's copy holds the same invoice plus one added version with the account TEST-9026-1158-BD. The portal recorded this version for the first time on 3 September at 07:52:14 UTC and refused it, two days after the school had paid. The recorded SHA-256 value of EV-002 has two digits in the wrong order. This is a writing error on the form, and the portal log confirms the content of the invoice without it. The evidence does not decide which account belongs to the supplier, or who changed the file."
+}

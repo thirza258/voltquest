@@ -6,6 +6,21 @@ requirement by requirement in [PLATFORM_PRD_AUDIT.md](PLATFORM_PRD_AUDIT.md). Af
 implemented, 95 blocked, 5 not applicable (snapshot before them: 211 verified). The entries below
 record what each request delivered.
 
+### Digital Forensics Academy, incomplete (2026-12-26)
+
+| PRD section | Implementation | Evidence |
+| --- | --- | --- |
+| §4 Curriculum | 52 of 52 courses, 208 lessons, checkpoints, practice, exams of five questions | `scripts/generate_forensics_json.py`, `backend/tests/test_forensics_content.py`, `test_certificates.py` |
+| §6 Workbench and laboratories | all 12 panels; disk, memory, network, log, mobile and firmware views. 6 of 20 guided labs have evidence | `frontend/src/engine/forensics/**/*.test.js`, `frontend/src/features/forensics/lab/*.test.jsx` |
+| §7 Investigations and scoring | weighted score with penalties; 6 of 26 investigations | `score.test.js`, `cases.test.js` |
+| §9 External tools | 1 of 12 guides (ExifTool) | `scripts/forensics_courses/tools.py` |
+| §10.3 Integrity and custody | SHA-256 of the real bytes, protected originals, working copies, custody log, export | `evidence.test.js`, `core.test.js` |
+| §12 Paths and competencies | 10 paths, 18 competencies | `backend/tests/test_paths.py` |
+| §15 Phase 4 Python lab | Pyodide in a worker; 1 of 12 exercises | `content/digital-forensics-python.json` |
+| §16 Indonesian content | not started | `scripts/forensics_i18n.py --check` lists it |
+
+The acceptance criteria "all 26 scenarios", "English and Indonesian" and "`make check` passes" are not met. The full list is in [DIGITAL_FORENSICS.md §12](DIGITAL_FORENSICS.md).
+
 ### Language loading split and translation review (2026-12-23)
 
 | Area | Implementation | Evidence |

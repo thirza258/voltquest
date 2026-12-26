@@ -4,6 +4,7 @@ import { TRACKS } from '../content/tracks.js'
 import { useI18n } from '../i18n/index.jsx'
 import { OG_LOCALE, alternateLinks, localizePath, localizeTitle } from '../../localeRoutes.js'
 import { CRYPTO_LEVEL_PAGES } from '../features/cryptography/seo.js'
+import { FORENSICS_PAGES } from '../features/forensics/seo.js'
 
 export const SITE_ORIGIN = 'https://pcb.nevatal.id'
 
@@ -22,7 +23,7 @@ const HUB_TITLES = {
   '/leaderboard': 'Player Leaderboard — VoltQuest',
   '/privacy': 'Privacy Policy — VoltQuest',
   '/terms': 'Terms of Service — VoltQuest',
-  ...Object.fromEntries(Object.entries(CRYPTO_LEVEL_PAGES).map(([route, page]) => [route, page.title])),
+  ...Object.fromEntries(Object.entries({ ...CRYPTO_LEVEL_PAGES, ...FORENSICS_PAGES }).map(([route, page]) => [route, page.title])),
 }
 
 const SECTION_LABELS = {
