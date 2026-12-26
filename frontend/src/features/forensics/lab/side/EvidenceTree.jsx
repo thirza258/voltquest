@@ -7,12 +7,15 @@ import { Loading, Problem, Warnings, formatBytes } from '../parts.jsx'
 
 /** Nested folders from the flat listing of a container. */
 export function treeOf(entries) {
-  const root = { children: new Map(), entry: null, name: '/' }
+  const root = { children: new Map(), entry: null, name: '/' }, own = entry => `#${entry.id ?? entry.ref}`
   for (const entry of entries) {
     const parts = entry.path.split('/').filter(Boolean)
     let node = root
     parts.forEach((part, index) => {
-      const last = index === parts.length - 1, key = last && entry.deleted ? `${part}#${entry.id ?? entry.ref}` : part
+      const last = index === parts.length - 1, taken = node.children.get(part)
+      // A deleted folder takes the plain name while no other entry has it, so that the files below its path hang under it.
+      const key = last && entry.deleted && (!entry.dir || taken?.entry) ? part + own(entry) : part
+      if (last && !entry.deleted && taken?.entry?.deleted) { node.children.set(part + own(taken.entry), { children: new Map(), entry: taken.entry, name: part }); taken.entry = null }
       if (!node.children.has(key)) node.children.set(key, { children: new Map(), entry: null, name: part })
       node = node.children.get(key)
       if (last) node.entry = entry

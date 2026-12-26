@@ -34,7 +34,7 @@ export const n64 = (b, o, what) => safe(u64(b, o), what)
 
 export function slice(b, offset, length, what) { need(b, offset, length, what); return b.subarray(offset, offset + length) }
 
-const utf8 = new TextDecoder('utf-8'), utf16 = new TextDecoder('utf-16le'), win1252 = new TextDecoder('windows-1252')
+const utf8 = new TextDecoder('utf-8'), utf16 = new TextDecoder('utf-16le', { ignoreBOM: true }), win1252 = new TextDecoder('windows-1252')
 export const text = bytes => utf8.decode(bytes)
 export const text16 = bytes => utf16.decode(bytes)
 export const latin1 = bytes => win1252.decode(bytes)

@@ -16,7 +16,7 @@ record what each request delivered.
 | §9 External tools | 1 of 12 guides (ExifTool) | `scripts/forensics_courses/tools.py` |
 | §10.3 Integrity and custody | SHA-256 of the real bytes, protected originals, working copies, custody log, export | `evidence.test.js`, `core.test.js` |
 | §12 Paths and competencies | 10 paths, 18 competencies | `backend/tests/test_paths.py` |
-| §15 Phase 4 Python lab | Pyodide in a worker; 1 of 12 exercises | `content/digital-forensics-python.json` |
+| §15 Phase 4 Python lab | Pyodide in a worker; 1 of 11 planned exercises | `content/digital-forensics-python.json` |
 | §16 Indonesian content | not started | `scripts/forensics_i18n.py --check` lists it |
 
 The acceptance criteria "all 26 scenarios", "English and Indonesian" and "`make check` passes" are not met. The full list is in [DIGITAL_FORENSICS.md §12](DIGITAL_FORENSICS.md).

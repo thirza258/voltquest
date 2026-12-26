@@ -63,7 +63,7 @@ export const SIGNATURES = [
   { type: 'esp-nvs', label: 'ESP32 NVS partition', mime: 'application/octet-stream', ext: ['bin'], test: isNvs },
   { type: 'esp-otadata', label: 'ESP32 OTA data', mime: 'application/octet-stream', ext: ['bin'], test: isOtadata },
   { type: 'uboot-env', label: 'U-Boot environment', mime: 'application/octet-stream', ext: ['bin'], test: isUbootEnv },
-  { type: 'disk', label: 'Disk or volume image', mime: 'application/octet-stream', ext: ['dd', 'raw', 'img', 'bin', '001'], test: b => b.length >= 2048 && b.length % 512 === 0 && ((b[510] === 0x55 && b[511] === 0xaa) || u16(b, 1080) === 0xef53) },
+  { type: 'disk', label: 'Disk or volume image', mime: 'application/octet-stream', ext: ['dd', 'raw', 'img', 'bin', '001'], test: b => b.length >= 2048 && b.length % 512 === 0 && ((b[510] === 0x55 && b[511] === 0xaa) || u16(b, 1080) === 0xef53 || isAscii(b, 512, 'EFI PART') || isAscii(b, b.length - 509, 'NTFS    ')) },
 ]
 
 const TEXT_TYPES = [
@@ -84,8 +84,9 @@ const NAMED_TYPES = [
   { type: 'sandbox-report', label: 'Sandbox report (CAPE JSON)', mime: 'application/json', ext: ['json'], test: b => b[0] === 0x7b && /"version"\s*:\s*"[\d.]+-CAPE"/.test(text(b.subarray(0, 1 << 20))) },
   { type: 'ios-backup', label: 'iPhone or iPad backup in a ZIP archive', mime: 'application/zip', ext: ['zip'], test: b => zipHas('Manifest.db')(b) && zipHas('Info.plist')(b) },
   { type: 'android-prefs', label: 'Android preferences (shared_prefs)', mime: 'application/xml', ext: ['xml'], test: b => (b[0] === 0x3c || b[0] === 0xef) && /^\uFEFF?\s*<\?xml[^>]*\?>\s*<map[\s>/]/.test(text(b.subarray(0, 400))) },
-  { type: 'recycle-info', label: 'Recycle Bin record ($I)', mime: 'application/octet-stream', ext: [], test: (b, name) => /^\$I/.test(name.split('/').pop()) && b.length >= 28 && b.length <= 2048 && [1, 2].includes(b[0]) && isZero(b.subarray(1, 8)) },
+  { type: 'recycle-info', label: 'Recycle Bin record ($I)', mime: 'application/octet-stream', ext: [], anyExtension: true, test: (b, name) => /^\$I/.test(name.split('/').pop()) && b.length >= 28 && b.length <= 2048 && [1, 2].includes(b[0]) && isZero(b.subarray(1, 8)) },
   { type: 'jumplist-custom', label: 'Jump list, custom destinations (by name)', mime: 'application/octet-stream', ext: ['customdestinations-ms'], test: (b, name) => /\.customdestinations-ms$/i.test(name) },
+  { type: 'usnjrnl', label: 'NTFS change journal ($UsnJrnl:$J)', mime: 'application/octet-stream', ext: [], test: (b, name) => /\$J$/.test(name) },
   { type: 'memory', label: 'Memory image (by name)', mime: 'application/octet-stream', ext: ['mem', 'vmem'], test: (b, name) => /\.v?mem$/i.test(name) },
 ]
 
@@ -110,7 +111,7 @@ export function identify(bytes, name = '') {
   const extension = extensionOf(name)
   const report = found => ({
     type: found.type, label: found.label, mime: found.mime, extension,
-    mismatch: extension !== '' && !found.ext.includes(extension) && Boolean(knownExtension(extension)),
+    mismatch: !found.anyExtension && extension !== '' && !found.ext.includes(extension) && Boolean(knownExtension(extension)),
     expected: knownExtension(extension)?.label ?? null,
   })
   if (!bytes.length) return { type: 'empty', label: 'Empty file', mime: 'application/x-empty', extension, mismatch: false, expected: null }

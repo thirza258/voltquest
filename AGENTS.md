@@ -29,6 +29,7 @@ and what to do next. The specifications in `docs/` remain binding.
 | `docs/ENGINEERING_STUDIO.md` | Shared architecture, assessment and verification for the two studios. |
 | `docs/PCB.md` | Before changing the schematic, solver, layout, ERC/DRC, manufacturing or PCB curriculum. |
 | `docs/DRONE_LAB.md` | Before changing PID, sensor fusion, missions, diagnostics, telemetry, HIL or the drone curriculum. |
+| `docs/forensics-handoff/README.md` | Before continuing the incomplete digital forensics academy: state, order of work, plans of all missing cases, guides and exercises, helper scripts. |
 | `docs/DIGITAL_FORENSICS.md`, `scripts/forensics_cases/README.md` | Before editing the digital forensics academy: courses, evidence formats, cases, scoring, the workbench, the Python lab or its Indonesian overlays. |
 
 ## 1. Current build, not the target product
@@ -221,7 +222,7 @@ numeric output, command dispatch and LED state transitions on all four C++ board
 
 The user asked for all phases of `docs/DIGITAL_FORENSICS_PRD.md`. The platform and the 52 courses are done; the work
 stopped before most evidence packs, tool guides, Python exercises and all translations. **Exact state and how to
-continue: `docs/DIGITAL_FORENSICS.md` §12.** The catalogue is now **429**.
+continue: `docs/forensics-handoff/README.md`** (short state: `docs/DIGITAL_FORENSICS.md` §12). The catalogue is now **429**.
 
 - **Source**: courses in `scripts/forensics_courses/`, cases in `scripts/forensics_cases/`. Both generators write
   JSON and evidence packs under `content/`; never edit those by hand.

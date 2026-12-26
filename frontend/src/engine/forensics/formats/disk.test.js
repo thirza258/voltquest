@@ -96,6 +96,14 @@ const states = view => Object.fromEntries(deletedIn(view).map(entry => [`${entry
 const original = name => Object.fromEntries(golden.samples[name].written.map(item => [item.ref, item.sha256]))
 
 describe('volumes written by lib/disk.py', () => {
+  it('shows every deleted entry, also when its content is gone', () => {
+    const gone = Object.keys(golden.samples).flatMap(name => {
+      const { run } = lab(sample(name))
+      return deletedIn(open(sample(name))).filter(entry => !entry.dir).map(entry => run('fs.stat', { ref: `EV-001:${entry.path}${entry.id === undefined ? '' : `#${entry.id}`}` })).filter(stat => stat.problem)
+    })
+    expect(gone.length).toBeGreaterThan(0)
+    for (const stat of gone) expect(stat).toMatchObject({ kind: { type: 'data', label: 'Content not available' }, dir: false, views: [] })
+  })
   for (const name of ['own-ntfs', 'own-fat12', 'own-fat16', 'own-ext4', 'own-ext4-4k']) it(`${name}: the references of the writer resolve, and a deleted file is called complete only when it is`, () => {
     const { at } = lab(sample(name))
     for (const item of golden.samples[name].written) {

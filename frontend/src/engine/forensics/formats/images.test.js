@@ -97,7 +97,7 @@ describe('E01 content and header fields', () => {
     expect(text(resolve(state.vfs, 'EV-001:/readme.txt').bytes())).toBe('Decoded from an evidence container.\n')
     expect(run('fs.hash', { ref: 'EV-001:/$Image' })).toMatchObject(media('own.E01'))
     expect(view.info).toMatchObject({ 'Acquisition date': '2026-03-02T03:41:00Z', 'Acquisition date in the old header': '2026-03-02T10:41:00 (local time, zone not stored)', 'UTC offset of the acquisition computer': '+07:00 (difference between the two headers)', 'Media type': 'fixed disk, physical device, write blocker used', Chunks: 4, Compression: 'fast', 'Damaged chunks': 0, 'Stored hash matches': 'yes', Content: 'tar archive' })
-    expect(run('fs.stat', { ref: 'EV-001' })).toMatchObject({ kind: { type: 'e01', mismatch: false }, views: ['image'], container: { type: 'e01', entries: 3 }, problem: null })
+    expect(run('fs.stat', { ref: 'EV-001' })).toMatchObject({ kind: { type: 'e01', mismatch: false }, views: ['image', 'layout'], container: { type: 'e01', entries: 3 }, problem: null })
     // The files are listed once: `/$Image` is a plain file for the tree, although its bytes are an archive.
     expect(run('fs.stat', { ref: 'EV-001:/$Image' })).toMatchObject({ kind: { type: 'tar' }, container: null, entry: { completeness: 'complete' } })
     expect(view.entries.find(entry => entry.path === '/$Image').open).toBeUndefined()

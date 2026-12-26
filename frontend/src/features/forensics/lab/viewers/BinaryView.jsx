@@ -579,7 +579,7 @@ function Capability({ target, place, change }) {
 }
 
 function RunReport({ target, focus }) {
-  const { t } = useI18n(), [place, change] = usePlace(target, START_RUN), { value: run, error } = useOp('behaviour.summary', { ref: target }), show = record => change({ hit: record, pid: '', mode: RUN_PARTS[record.split('/')[0]] ?? 'conditions' })
+  const { t } = useI18n(), [place, change] = usePlace(`report ${target}`, START_RUN), { value: run, error } = useOp('behaviour.summary', { ref: target }), show = record => change({ hit: record, pid: '', mode: RUN_PARTS[record.split('/')[0]] ?? 'conditions' })
   useEffect(() => { if (focus === place.focus) return; change({ focus }); const record = parseRef(focus)?.record; if (record) show(record) })
   if (error) return <Problem>{error}</Problem>
   if (!run) return <Loading />

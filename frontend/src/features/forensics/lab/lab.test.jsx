@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // @vitest-environment-options { "url": "http://localhost:5173" }
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -14,6 +14,7 @@ import ForensicsLabPage from './ForensicsLabPage.jsx'
 import { CASE_INDEX, loadManifest, loadTruth } from './packs.js'
 import { readResults } from './results.js'
 import { caseKey, useLab } from './store.js'
+import { treeOf } from './side/EvidenceTree.jsx'
 
 vi.mock('../../../lib/download.js', () => ({ downloadJson: vi.fn(), downloadText: vi.fn(), downloadBlob: vi.fn() }))
 const PACKS = path.resolve(process.cwd(), '../content/digital-forensics/packs')
@@ -160,4 +161,14 @@ it('moves between tools with the keyboard and shows the shortcuts', async () => 
   expect(screen.getByRole('button', { name: 'Questions' }).getAttribute('aria-pressed')).toBe('true')
   press('Slash')
   expect(within(screen.getByRole('dialog')).getByText('Alt+W')).toBeTruthy()
+})
+
+describe('evidence tree', () => {
+  const names = node => [...node.children.values()].map(child => [child.name, Boolean(child.entry?.deleted), child.children.size])
+  it('hangs the files of a deleted folder under it and keeps it apart from a new folder with the same name', () => {
+    const folder = { path: '/Old', id: '81-2', dir: true, deleted: true }, letter = { path: '/Old/letter.txt', id: '82-2', deleted: true }
+    expect(names(treeOf([folder, letter]))).toEqual([['Old', true, 1]])
+    expect(names(treeOf([letter, folder]))).toEqual([['Old', true, 1]])
+    expect(names(treeOf([folder, { path: '/Old', id: '90-1', dir: true }]))).toEqual([['Old', false, 0], ['Old', true, 0]])
+  })
 })

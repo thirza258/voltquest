@@ -1,0 +1,108 @@
+{
+ "golden": {
+  "capture.pcap": "network/fieldlink.pcap",
+  "validation.pcap": "network/damaged-session.pcap"
+ },
+ "wrong": {
+  "every_syn_new": [
+   [
+    "        if flow is None or syn and flow[\"first\"] != first:\n",
+    "        if flow is None or syn:\n"
+   ]
+  ],
+  "fixed_offsets": [
+   [
+    "    start = tcp + (frame[tcp + 12] >> 4) * 4\n",
+    "    start = 54\n"
+   ]
+  ],
+  "float_time": [
+   [
+    "        packets.append({\"number\": len(packets) + 1, \"time\": seconds * 10**9 + fraction * unit, \"length\": length, \"frame\": data[start:start + captured]})\n",
+    "        packets.append({\"number\": len(packets) + 1, \"time\": int((seconds + fraction * unit / 1e9) * 1e9), \"length\": length, \"frame\": data[start:start + captured]})\n"
+   ]
+  ],
+  "fragments": [
+   [
+    "    if fragment or tcp < 34 or len(frame) < tcp + 20 or frame[tcp + 12] < 0x50:\n",
+    "    if tcp < 34 or len(frame) < tcp + 20 or frame[tcp + 12] < 0x50:\n"
+   ]
+  ],
+  "gap_closed": [
+   [
+    "        if not pieces or position > pieces[-1][0] + len(pieces[-1][1]):\n",
+    "        if not pieces:\n"
+   ]
+  ],
+  "last_copy_wins": [
+   [
+    "        held += data[len(known):]\n",
+    "        held[position - start:position - start + len(data)] = data\n"
+   ]
+  ],
+  "little_endian_only": [
+   [
+    "    order, unit = MAGIC[data[:4]]\n",
+    "    order, unit = '<', MAGIC[data[:4]][1]\n"
+   ]
+  ],
+  "no_conflict": [
+   [
+    "        if known != data[:len(known)]:\n",
+    "        if False:\n"
+   ]
+  ],
+  "no_limit": [
+   [
+    "        message = stream[at:at + size] if stream.startswith(magic, at) and length_at + 2 <= size <= limit else b\"\"\n",
+    "        message = stream[at:at + size] if stream.startswith(magic, at) and length_at + 2 <= size else b\"\"\n"
+   ]
+  ],
+  "no_modulo": [
+   [
+    "            flow[\"segments\"].append(((first - flow[\"first\"]) % 2**32, packet[\"number\"], data))\n",
+    "            flow[\"segments\"].append((first - flow[\"first\"], packet[\"number\"], data))\n"
+   ]
+  ],
+  "no_reuse": [
+   [
+    "        if flow is None or syn and flow[\"first\"] != first:\n",
+    "        if flow is None:\n"
+   ]
+  ],
+  "padding": [
+   [
+    "    return (source, sport, target, dport), sequence, bool(frame[tcp + 13] & SYN), frame[start:14 + total]\n",
+    "    return (source, sport, target, dport), sequence, bool(frame[tcp + 13] & SYN), frame[start:]\n"
+   ]
+  ],
+  "silent_skip": [
+   [
+    "        if rest and sum(rest[-1]) == at:\n            rest[-1] = (rest[-1][0], rest[-1][1] + count)\n",
+    "        if False:\n            pass\n"
+   ],
+   [
+    "            rest.append((at, count))\n",
+    "            pass\n"
+   ]
+  ],
+  "stops_at_error": [
+   [
+    "        following = stream.find(magic, at + 1)\n",
+    "        following = -1\n"
+   ]
+  ],
+  "syn_not_counted": [
+   [
+    "        first = (sequence + syn) % 2**32  # a SYN takes one number itself\n",
+    "        first = (sequence + 0) % 2**32  # a SYN takes one number itself\n"
+   ]
+  ],
+  "trusts_record": [
+   [
+    "        if captured > len(data) - start:\n",
+    "        if False:\n"
+   ]
+  ]
+ }
+}

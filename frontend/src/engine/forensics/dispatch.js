@@ -2,7 +2,7 @@
  * Every operation the workbench can ask for. Pure and synchronous: the Web Worker only forwards messages here, and
  * Node tests call it directly. `state` holds the evidence store of one open case.
  */
-import { encode, hexRows, indexOf, text, unhex } from './bytes.js'
+import { FormatError, encode, hexRows, indexOf, text, unhex } from './bytes.js'
 import { decodeSteps } from './decode.js'
 import { EvidenceStore } from './evidence.js'
 import { digests, entropyBlocks, entropy, compareHash } from './hash.js'
@@ -51,7 +51,13 @@ export const OPS = {
   'fs.stat'(state, { ref }) {
     const target = resolve(state.vfs, ref)
     if (target.dir) return { ref: target.ref, name: target.name, dir: true, entry: publicEntry(target.entry) }
-    const bytes = target.bytes(), kind = identify(bytes, target.name)
+    let bytes
+    // The name, times and size of a deleted file can outlive its content. The entry is still evidence, so it is shown without it.
+    try { bytes = target.bytes() } catch (error) {
+      if (!target.entry || !(error instanceof FormatError)) throw error
+      return { ref: target.ref, name: target.name, dir: false, size: target.size, kind: { ...identify(new Uint8Array(0), target.name), type: 'data', label: 'Content not available' }, entry: publicEntry(target.entry), metadata: [], container: null, text: false, views: [], problem: error.message }
+    }
+    const kind = identify(bytes, target.name)
     let metadata = [], problem = null
     try { metadata = embeddedMetadata(bytes, kind.type) } catch (error) { problem = error.message }
     let container = null

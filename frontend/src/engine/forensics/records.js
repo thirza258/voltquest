@@ -37,7 +37,7 @@ export function records(vfs, ref, options = {}) {
 }
 
 const DOCUMENTS = new Set(['docx', 'xlsx', 'apk'])
-const MACB = [['created', 'File created'], ['modified', 'Content modified'], ['accessed', 'Accessed'], ['changed', 'Metadata changed']]
+const MACB = [['created', 'File created'], ['modified', 'Content modified'], ['accessed', 'Accessed'], ['changed', 'Metadata changed'], ['deleted', 'Deleted']]
 /** Timeline events of one reference: filesystem times for containers, records for everything else. */
 export function eventsOf(vfs, ref, options = {}) {
   // A document is a ZIP container only technically: its parts carry no useful times. Formats with their own records

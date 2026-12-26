@@ -4,7 +4,7 @@ import { CopyValue, Warnings, formatBytes } from '../parts.jsx'
 
 const TIMES = [['created', 'Created'], ['modified', 'Modified'], ['accessed', 'Accessed'], ['changed', 'Metadata changed'], ['deleted', 'Deleted']]
 const HIDDEN = new Set(['path', 'name', 'dir', 'size', 'times', 'open', 'implied', 'offset', 'extents'])
-const show = value => value === null || value === undefined ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value)
+const show = value => value === null || value === undefined ? '' : typeof value === 'object' ? value.iso ?? JSON.stringify(value) : String(value)
 
 /** Header fields of a container or filesystem, as the parser read them. */
 function Structure({ info, label, warnings }) {

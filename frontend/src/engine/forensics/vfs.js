@@ -84,9 +84,10 @@ export function resolve(vfs, ref) {
   const path = parsed.steps.at(-1), parentRef = formatRef({ evidence: parsed.evidence, steps: parsed.steps.slice(0, -1) })
   const container = openContainer(vfs, parentRef)
   if (!container) throw new FormatError(`${parentRef} is not a container this workbench can open`)
-  const entry = container.byPath.get(parsed.entry !== null ? `${path}#${parsed.entry}` : path)
+  // A name can contain `#`. What follows it is part of the name when no entry has the shorter one.
+  const plain = container.byPath.get(parsed.entry !== null ? `${path}#${parsed.entry}` : path), whole = plain || parsed.record === null ? null : container.byPath.get(`${path}#${parsed.record}`), entry = plain ?? whole
   if (!entry) throw new FormatError(`${path} does not exist in ${parentRef}`)
-  return { ref: formatRef({ ...parsed, record: null }), name: entry.name, dir: Boolean(entry.dir), size: entry.size, entry, type: entry.open ?? null, bytes: () => entry.read() }
+  return { ref: whole ? childRef(parentRef, entry.path) : formatRef({ ...parsed, record: null }), name: entry.name, dir: Boolean(entry.dir), size: entry.size, entry, type: entry.open ?? null, bytes: () => entry.read() }
 }
 
 export function entryRef(container, entry) { return childRef(container.ref, entry.path, entry.deleted && entry.id !== undefined ? entry.id : null) }

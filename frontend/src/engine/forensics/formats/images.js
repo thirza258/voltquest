@@ -14,6 +14,6 @@ const opener = read => (bytes, name, { open } = {}) => asContainer(read(bytes), 
 export default {
   openers: { e01: opener(readEwf), vmdk: opener(readVmdk), vhdx: opener(readVhdx) },
   readers: { vmsd: readVmsd },
-  views: { e01: ['image'], vmdk: ['image'], vhdx: ['image'] },
+  views: { e01: ['image', 'layout'], vmdk: ['image', 'layout'], vhdx: ['image', 'layout'] },
   ops: { 'image.verify': verifyImage, 'image.map': mapImage, 'image.compare': compareImages, 'image.overlay': overlayDelta },
 }

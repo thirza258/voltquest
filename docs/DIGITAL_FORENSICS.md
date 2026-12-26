@@ -366,7 +366,8 @@ Code, commands, evidence bytes, record text and field names are never translated
 
 ## 12. Status
 
-**Incomplete (2026-12-26).** The platform and all courses exist; most evidence packs, tool guides and Python exercises do not. Nothing is committed. Translation comes last, after everything else works (owner decision of 2026-12-25).
+**Incomplete (2026-12-26).** The platform and all courses exist; most evidence packs, tool guides and Python exercises do not. Translation comes last, after everything else works (owner decision of 2026-12-25).
+**To continue, start with [`docs/forensics-handoff/README.md`](forensics-handoff/README.md):** set-up on a new device, order of work, the plan of every missing case, exercise and guide, known limits and helper scripts.
 
 | Part | State |
 | --- | --- |
@@ -377,7 +378,7 @@ Code, commands, evidence bytes, record text and field names are never translated
 | Laboratories | 6 of 20: `lab-file-room, lab-linux, lab-mail, lab-memory, lab-cloud, lab-containers`. 16 courses have a working laboratory |
 | Investigations | 6 of 26: `suspicious-login, altered-invoice, missing-document, suspicious-email, cloud-identity, container-intrusion` |
 | Tool guides | 1 of 12: ExifTool |
-| Python exercises | 1 of 12: `hash-manifest`. `pcap-utility` is written and tested but needs the pack `lab-packets` (`exercise.draft.json`) |
+| Python exercises | 1 of 11 planned: `hash-manifest`. `pcap-utility` is written and tested but needs the pack `lab-packets` (`exercise.draft.json`) |
 | Learning paths, competencies | done: 10 paths and 18 competencies in `content/paths.json` |
 | Indonesian bodies, interface strings in five languages | not started; the pages show English |
 
@@ -385,4 +386,4 @@ A course whose pack is missing says so on its page and offers no link to the wor
 
 **Tests that fail until the rest exists:** `sourceStrings`, `features/forensics/strings` and `vite-locales` (missing translations), and `test_forensics_content.py` for `generate_forensics_json.py --check` (missing packs) and `forensics_i18n.py --check` (missing translations). They describe the open work, so do not weaken them.
 
-**To continue:** `python3 scripts/generate_forensics_json.py --check` lists every missing pack and exercise; §4 has the plan of each case. After a new pack run `python3 scripts/forensics_cases/build.py CASE`, then `python3 scripts/generate_forensics_json.py --partial`, and without `--partial` when all packs exist. The rules for authors are in `scripts/forensics_cases/README.md`, `scripts/forensics_courses/README.md` and `scripts/forensics_courses/TRANSLATION.md`.
+**To continue:** `python3 scripts/generate_forensics_json.py --check` lists every missing pack and exercise; `docs/forensics-handoff/cases.md` has the plan of each case. After a new pack run `python3 scripts/forensics_cases/build.py CASE`, then `python3 scripts/generate_forensics_json.py --partial`, and without `--partial` when all packs exist. The rules for authors are in `scripts/forensics_cases/README.md`, `scripts/forensics_courses/README.md` and `scripts/forensics_courses/TRANSLATION.md`.

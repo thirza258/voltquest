@@ -137,6 +137,22 @@ describe('viewer tabs on sample evidence', () => {
     }
   }, 20000)
 
+  it('shows what a sandbox recorded, and whether it is about the same program', async () => {
+    show(['binaries/sync-agent-run.json', 'binaries/sync-agent-found.bin', 'binaries/sync-agent.bin'])
+    await tab(VIEW_LABELS.program)
+    await expectTexts(/simulated \(inetsim\)/, /No program was started/)
+    for (const [name, text] of [['Processes', /child of the sample/], ['Events', /CurrentVersion\\Run\\SyncHelper/], ['Network and files', /updates\.kanigara\.example/], ['Signatures', /persistence_autorun/]]) {
+      fireEvent.click(within(panel()).getByRole('tab', { name }))
+      await expectTexts(text)
+    }
+    fireEvent.click(within(panel()).getByRole('tab', { name: 'Compare with a program' }))
+    for (const [program, text] of [['EV-002', /the SHA-256 is equal/], ['EV-003', /the SHA-256 is different/]]) {
+      fireEvent.change(await screen.findByLabelText('Program file'), { target: { value: program } })
+      fireEvent.click(screen.getByRole('button', { name: 'Compare' }))
+      await expectTexts(text)
+    }
+  }, 20000)
+
   it('verifies the hash inside a forensic image and maps its ranges', async () => {
     show(['images/own.E01'])
     await tab(VIEW_LABELS.image)

@@ -8,7 +8,9 @@ import { compareHash, digests, entropy, entropyBlocks, normalizeHash } from './h
 import { gunzip, inflateRaw, inflateZlib } from './inflate.js'
 import { LIMITS } from './limits.js'
 import { childRef, containerOf, evidenceOf, formatRef, parseRef, sourcesOf, recordRef, sameRef, within } from './refs.js'
+import { EvidenceStore } from './evidence.js'
 import { extensionOf, identify } from './signatures.js'
+import { createVfs, resolve } from './vfs.js'
 import { extractStrings, findIndicators } from './strings.js'
 import { readCpio, readTar } from './tar.js'
 import { fromClf, fromCocoa, fromCocoaNs, fromDos, fromFiletime, fromIso, fromRfc5322, fromSyslog, fromUnix, fromUnixMs, fromUnixNs, fromUnixUs, fromWebkit, inZone, interpretNumber, parseOffset, toUtc } from './time.js'
@@ -162,6 +164,9 @@ describe('file identification', () => {
     expect(identify(png, 'photo.png')).toMatchObject({ type: 'png', mismatch: false })
     expect(identify(png, 'photo.unknownext')).toMatchObject({ mismatch: false, expected: null })
     expect(identify(new Uint8Array(0), 'empty.txt').type).toBe('empty')
+    // A Recycle Bin record keeps the extension of the deleted file, so the extension says nothing about it.
+    expect(identify(concat([new Uint8Array([2]), new Uint8Array(27)]), '$Recycle.Bin/S-1-5-21/$I7QK2P9.docx')).toMatchObject({ type: 'recycle-info', mismatch: false })
+    expect(identify(new Uint8Array(4096), '$Extend/$UsnJrnl:$J').type).toBe('usnjrnl')
     expect(identify(encode('SQLite format 3\0'), 'History').type).toBe('sqlite')
     expect(identify(encode('{"a":1}\n{"a":2}\n'), 'events.log').type).toBe('jsonl')
     expect(identify(encode('{"a":[1,2]}'), 'a.json').type).toBe('json')
@@ -214,6 +219,14 @@ describe('archives', () => {
     expect(text(entries[1].read())).toBe('192.0.2.1 a\n')
     data[513] ^= 1
     expect(() => readTar(data)).toThrow(/checksum/)
+  })
+
+  it('opens a member whose name contains a number sign', () => {
+    const store = new EvidenceStore('test')
+    store.load({ id: 'EV-001', name: 'notes.tar' }, concat([tarMember('draft#2.txt', 'second'), tarMember('plan', 'first'), new Uint8Array(1024)])); store.makeCopy('EV-001')
+    const read = ref => { const target = resolve(createVfs(store), ref); return [target.name, text(target.bytes())] }
+    expect(read('EV-001:/draft#2.txt')).toEqual(['draft#2.txt', 'second'])
+    expect(read('EV-001:/plan')).toEqual(['plan', 'first'])
   })
 
   it('reads a cpio newc archive', () => {

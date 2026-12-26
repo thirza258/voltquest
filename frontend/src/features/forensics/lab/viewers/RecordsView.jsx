@@ -72,7 +72,7 @@ export default function RecordsView({ target, type, focus = null }) {
   if (!value && loading) return <Loading />
   if (!value) return <Empty>{t('No record view exists for this format.')}</Empty>
   // `message` repeats what the parsed fields already show, so it is a column only when little else was parsed.
-  const parsed = value.columns.filter(name => !/^(?:time|timestamp|date)$/i.test(name)), columns = (parsed.length > 4 ? parsed.filter(name => name !== 'message') : parsed).slice(0, 9)
+  const parsed = value.columns.filter(name => !/^(?:time|timecreated|timestamp|date)$/i.test(name)), columns = (parsed.length > 4 ? parsed.filter(name => name !== 'message') : parsed).slice(0, 9)
   const apply = next => { setDraft(next); setQuery(next); setOffset(0) }
   return <div>
     <form className="flex flex-wrap items-end gap-2" onSubmit={event => { event.preventDefault(); apply(draft) }}>
@@ -90,7 +90,7 @@ export default function RecordsView({ target, type, focus = null }) {
           <td className="whitespace-nowrap"><button type="button" className="wb-icon-button" aria-expanded={isOpen} aria-label={t('Details of {ref}', { ref: item.ref })} onClick={() => setOpen(isOpen ? null : item.ref)}>{isOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button><BookmarkButton compact refValue={item.ref} label={item.text || item.raw || item.ref} />{item.stamp && <button type="button" className="wb-icon-button" aria-pressed={added} aria-label={added ? t('Remove from case timeline') : t('Add to case timeline')} title={added ? t('Remove from case timeline') : t('Add to case timeline')} onClick={() => toggleEvent(added ? timeline.find(event => sameRef(event.ref, item.ref) && event.ms === item.ms) : { ref: item.ref, ms: item.ms, text: item.text, kind: item.kind, raw: item.stamp.raw })}>{added ? <Star size={13} className="fx-star" /> : <StarOff size={13} />}</button>}</td>
           <td className="wb-mono whitespace-nowrap">{item.id}</td><td>{item.stamp ? <Stamp ms={item.ms} /> : ''}</td>{columns.map(name => <td key={name} className="fx-wrap">{String(item.cells[name] ?? '')}</td>)}
         </tr>
-        {isOpen && <tr><td colSpan={columns.length + 3}><dl className="fx-facts">{Object.entries(item.cells).map(([key, cell]) => <div key={key} className="contents"><dt>{key}</dt><dd className="break-all">{String(cell)}</dd></div>)}{item.stamp && <><dt>{t('Stored value')}</dt><dd className="wb-mono">{item.stamp.raw} ({item.stamp.source}{item.stamp.zone === 'local' ? `, ${t('local time, zone not stored')}` : ''})</dd></>}<dt>{t('Reference')}</dt><dd className="wb-mono">{item.ref}</dd></dl>{item.raw && <pre className="wb-pre mt-2 !whitespace-pre-wrap">{item.raw}</pre>}</td></tr>}
+        {isOpen && <tr><td colSpan={columns.length + 3}><dl className="fx-facts">{item.text && <><dt>{t('Summary')}</dt><dd>{item.text}</dd></>}{Object.entries(item.cells).map(([key, cell]) => <div key={key} className="contents"><dt>{key}</dt><dd className="break-all">{String(cell)}</dd></div>)}{item.stamp && <><dt>{t('Stored value')}</dt><dd className="wb-mono">{item.stamp.raw} ({item.stamp.source}{item.stamp.zone === 'local' ? `, ${t('local time, zone not stored')}` : ''})</dd></>}<dt>{t('Reference')}</dt><dd className="wb-mono">{item.ref}</dd></dl>{item.raw && <pre className="wb-pre mt-2 !whitespace-pre-wrap">{item.raw}</pre>}</td></tr>}
       </Fragment> })}</tbody></table></div>
     {value.matched === 0 && <Empty>{t('No record matches the filter.')}</Empty>}
     <Correlate target={target} columns={value.columns} clocks={clocks} />
